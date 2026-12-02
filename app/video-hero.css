@@ -24,25 +24,36 @@
 .vh-final { pointer-events: none; }
 .vh-media.is-fallback video { visibility: hidden; }
 /* cuando aparece MARWOT el conjunto (círculo + personaje) queda corrido a la derecha: se recentra suavemente */
-.vh-frame { transition: transform 2.4s cubic-bezier(.45, 0, .2, 1); }
+.vh-frame { transition: transform 1.2s cubic-bezier(.45, 0, .2, 1); } /* antes 2.4s */
 .vh-media.is-ext .vh-frame, .vh-media.is-done .vh-frame { transform: translateX(-57%); }
 
-/* slogan: entra palabra por palabra cuando termina el video */
+/* 2-dic-2026: slogan como titular grande a la izquierda (antes píldora pequeña abajo, sin protagonismo).
+   Al terminar el video el conjunto círculo + MARWOT se achica un poco y se corre a la derecha para dejarle espacio. */
+.vh-media.is-done .vh-frame { transform: translateX(calc(-50% + 11vw)) scale(.88); }
 .vh-slogan {
-  position: absolute; left: 50%; bottom: 58px; z-index: 3; transform: translateX(-50%);
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .32em; width: max-content; max-width: calc(100% - 40px);
-  margin: 0; padding: 12px 26px; border-radius: 999px;
-  background: rgba(255, 255, 255, .7); border: 1px solid rgba(255, 255, 255, .9);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 30px rgba(36, 71, 232, .12);
-  font-family: Poppins, sans-serif; font-size: clamp(17px, 1.6vw, 26px); font-weight: 600; line-height: 1.25; color: #10233f;
-  opacity: 0; transition: opacity .5s;
+  position: absolute; z-index: 3; left: max(32px, calc((100% - 1480px) / 2)); top: 64px; bottom: 110px;
+  display: flex; flex-direction: column; justify-content: center; max-width: 40vw;
+  font-family: Poppins, sans-serif; color: #10233f; pointer-events: none;
 }
-.vh-slogan.in { opacity: 1; }
-.vh-slogan span { display: inline-block; opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .7s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(.15s + var(--d)); }
-.vh-slogan.in span { opacity: 1; transform: none; }
-.vh-slogan .b { font-weight: 800; color: #2447e8; }
-.vh-slogan .blue { color: #2447e8; }
-.vh-slogan .red { color: #e52332; }
+/* bodegón: --F es el tamaño de "redes" / "energía"; lo demás va en proporción */
+.vh-lock { --F: clamp(48px, 5.8vw, 112px); display: flex; flex-direction: column; align-items: flex-start; font-size: var(--F); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+.vh-lock-top { display: flex; gap: 0 .28em; margin: 0 0 .3em .05em; font-size: .3em; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #10233f; white-space: nowrap; }
+.vh-lock-row { display: flex; align-items: baseline; gap: .2em; line-height: .84; margin-top: .06em; }
+.vh-lock b { display: block; font-weight: 800; line-height: .84; }
+.vh-lock-row i { font-style: normal; font-size: 1em; line-height: .84; color: #10233f; letter-spacing: 0; }
+.vh-lock .w { display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(6px);
+  transition: opacity .5s, transform .65s cubic-bezier(.2, .75, .15, 1), filter .5s; transition-delay: calc(.15s + var(--d)); }
+.vh-slogan.in .w { opacity: 1; transform: none; filter: none; }
+.vh-lock .blue { color: #2447e8; }
+.vh-lock .red { color: #e52332; }
+/* línea azul → roja que se dibuja debajo, como las fibras del video */
+.vh-sl-bar { display: block; width: clamp(90px, 9vw, 170px); height: 6px; margin-top: clamp(30px, 2.8vw, 52px); border-radius: 6px;
+  background: linear-gradient(90deg, #2447e8, #e52332); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2, .75, .15, 1) .75s; }
+.vh-slogan.in .vh-sl-bar { transform: none; }
+@media (min-width: 1001px) and (max-width: 1280px) {
+  .vh-media.is-done .vh-frame { transform: translateX(calc(-50% + 13vw)) scale(.8); }
+  .vh-slogan { max-width: 36vw; }
+}
 
 /* las 6 líneas en fila */
 .vh-lines { position: relative; z-index: 2; width: min(1480px, calc(100% - 48px)); margin: -36px auto 0; }
@@ -80,10 +91,15 @@
   .vh { height: auto; min-height: 0; max-height: none; padding-top: 64px; }
   /* encuadre casi cuadrado: el círculo con el logo queda grande en celular */
   .vh-media { flex: none; aspect-ratio: 4 / 3; max-height: 70svh; }
-  .vh-frame { -webkit-mask-image: none; mask-image: none; transition: transform 1.6s cubic-bezier(.45, 0, .2, 1); }
+  .vh-frame { -webkit-mask-image: none; mask-image: none; transition: transform 1s cubic-bezier(.45, 0, .2, 1); }
   /* el círculo se corre a la izquierda y MARWOT aparece a la derecha: se centra el conjunto */
   .vh-media.is-ext .vh-frame, .vh-media.is-done .vh-frame { transform: translateX(-57%); }
-  .vh-slogan { bottom: 22px; padding: 8px 16px; font-size: 14px; }
+  /* celular/tablet: el video conserva su encuadre centrado y el slogan va debajo, centrado */
+  .vh-media.is-done .vh-frame { transform: translateX(-57%); }
+  .vh-slogan { position: static; max-width: none; margin: 4px 20px 22px; align-items: center; text-align: center; }
+  .vh-lock { --F: clamp(56px, 19vw, 96px); text-align: left; }
+  .vh-lock .w { transition-delay: calc(.2s + var(--d)); }
+  .vh-sl-bar { margin-top: 34px; transform-origin: center; transition-delay: .7s; }
   /* en celular y tablet: fila deslizable */
   .vh-lines { width: 100%; margin-top: -12px; }
   .vh-lines ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 4px 20px 10px; scrollbar-width: none; }
@@ -94,6 +110,7 @@
   .vh-txt b { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .vh-lock .w, .vh-sl-bar, .vh-frame { transition: none !important; }
   .vh-lines li { opacity: 1; transform: none; animation: none; }
 }
 

@@ -20,8 +20,11 @@ const lines = [
 ];
 
 /* Slogan de marca (1-dic-2026): texto real encima del video, no generado por la IA, para que se vea nítido */
-const MARWOT_AT = 10.05; // segundo en que empieza la parte de MARWOT dentro del video unido
-const SLOGAN: [string, string][] = [['MARWA,', 'b'], ['somos', ''], ['tu', ''], ['aliado', ''], ['en', ''], ['redes', 'blue'], ['y', ''], ['energía', 'red']];
+/* 2-dic-2026: video re-editado (v3, 7,7 s; antes 15 s): los tramos quietos van a 2,5–3,5x y los de acción a 1,5x.
+   La v2 queda como respaldo en public/videos. */
+const MARWOT_AT = 5.05; // segundo en que MARWOT empieza a asomar
+const EARLY = 1; // el slogan y el corrimiento arrancan 1 s antes de que termine el video
+const TOP = ['MARWA,', 'SOMOS', 'TU', 'ALIADO', 'EN'];
 
 export function VideoHero() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -41,7 +44,9 @@ export function VideoHero() {
   // MARWOT empieza a asomar en el segundo 10: ahí se recentra el encuadre.
   const onTime = () => {
     const v = ref.current;
-    if (v && v.currentTime >= MARWOT_AT && stage === 'intro') setStage('ext');
+    if (!v) return;
+    if (v.duration && v.currentTime >= v.duration - EARLY) setStage('done');
+    else if (v.currentTime >= MARWOT_AT && stage === 'intro') setStage('ext');
   };
 
   return (
@@ -52,7 +57,7 @@ export function VideoHero() {
         <div className="vh-frame">
           <video
             ref={ref}
-            src="/videos/marwa-intro-marwot-v2.mp4"
+            src="/videos/marwa-intro-marwot-v3.mp4"
             poster="/videos/marwa-luz-circulo-poster.jpg"
             muted
             playsInline
@@ -68,11 +73,24 @@ export function VideoHero() {
           {fallback && <img src="/videos/marwa-marwot-final-v3.jpg" alt="" className="vh-final"/>}
         </div>
 
-        <p className={`vh-slogan${stage === 'done' ? ' in' : ''}`} aria-label="MARWA, somos tu aliado en redes y energía">
-          {SLOGAN.map(([w, c], i) => (
-            <span key={i} className={c || undefined} style={{['--d' as string]: `${i * 0.07}s`}} aria-hidden="true">{w}</span>
-          ))}
-        </p>
+      </div>
+
+      {/* 2-dic-2026: el slogan pasa de píldora pequeña a titular grande a la izquierda; el círculo y MARWOT
+          se corren a la derecha al terminar el video para darle espacio (en celular va debajo del video) */}
+      <div className={`vh-slogan${stage === 'done' ? ' in' : ''}`} aria-hidden="true">
+        {/* 2-dic-2026: armado tipo bodegón, como "Respaldo de 12+ años" de la tienda: líneas apretadas y "redes" arriba
+            y "y energía" abajo */}
+        <div className="vh-lock">
+          <small className="vh-lock-top">
+            {TOP.map((w, i) => <span key={i} className={`w${i === 0 ? ' blue' : ''}`} style={{['--d' as string]: `${i * 0.04}s`}}>{w}</span>)}
+          </small>
+          <b className="w blue" style={{['--d' as string]: '.22s'}}>redes</b>
+          <span className="vh-lock-row">
+            <i className="w" style={{['--d' as string]: '.32s'}}>y</i>
+            <b className="w red" style={{['--d' as string]: '.4s'}}>energía</b>
+          </span>
+        </div>
+        <i className="vh-sl-bar"/>
       </div>
 
       <nav className="vh-lines" aria-label="Líneas de negocio MARWA">

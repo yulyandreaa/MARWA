@@ -1681,3 +1681,12 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 767px) { .pm.hv .hv-char.is-strip .hv-char-copy p, .pm.hv .hv-char.is-boxed .hv-char-copy p { font-size: 15px !important; } }
 /* Botones de las líneas del ecosistema en celular: esquinas como los botones del sitio, no píldora (27-nov-2026) */
 @media (max-width: 767px) { .pm.hv .eh-list a { border-radius: 10px; } }
+
+/* 1-dic-2026: menos aire entre "Ver todos los productos" y "El equipo detrás de las redes de Colombia"
+   (antes 100 + 126 = 226px; ahora 64 + 80 = 144px) */
+.pm.hv .hv-best2 .hv-best { padding-bottom: 64px; }
+.pm.hv .hv-ab3.is-video { padding-top: 80px; }
+@media (max-width: 767px) {
+  .pm.hv .hv-best2 .hv-best { padding-bottom: 40px; }
+  .pm.hv .hv-ab3.is-video { padding-top: 56px; }
+}

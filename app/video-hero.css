@@ -1,0 +1,112 @@
+/* Portada con video (1-dic-2026). Componente: components/premium/VideoHero.tsx */
+.vh {
+  --vh-bg: #e6e9f6; /* color del fondo del video: así el borde no se nota */
+  position: relative; display: flex; flex-direction: column;
+  height: 100svh; min-height: 680px; max-height: 1200px; padding: 64px 0 28px;
+  background: var(--vh-bg); overflow: hidden;
+}
+/* el video ocupa todo el alto disponible (también detrás del menú flotante) y se centra; si la pantalla es
+   más angosta que 16:9, se recortan los lados, que solo tienen fondo */
+.vh-media { position: relative; flex: 1 1 auto; min-height: 0; }
+/* marco con la proporción exacta del video (1924x1076), centrado: video e imagen de respaldo lo llenan igual */
+.vh-frame {
+  position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1924 / 1076; transform: translateX(-50%);
+  /* bordes difuminados para fundirse con el fondo de la página */
+  /* 1-dic-2026: fundido solo en los bordes (antes era ovalado y difuminaba las piernas de MARWOT) */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 20%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+.vh .vh-frame > video, .vh .vh-frame > .vh-final {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; transform: none;
+}
+.vh-final { pointer-events: none; }
+.vh-media.is-fallback video { visibility: hidden; }
+/* cuando aparece MARWOT el conjunto (círculo + personaje) queda corrido a la derecha: se recentra suavemente */
+.vh-frame { transition: transform 2.4s cubic-bezier(.45, 0, .2, 1); }
+.vh-media.is-ext .vh-frame, .vh-media.is-done .vh-frame { transform: translateX(-57%); }
+
+/* slogan: entra palabra por palabra cuando termina el video */
+.vh-slogan {
+  position: absolute; left: 50%; bottom: 58px; z-index: 3; transform: translateX(-50%);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .32em; width: max-content; max-width: calc(100% - 40px);
+  margin: 0; padding: 12px 26px; border-radius: 999px;
+  background: rgba(255, 255, 255, .7); border: 1px solid rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 30px rgba(36, 71, 232, .12);
+  font-family: Poppins, sans-serif; font-size: clamp(17px, 1.6vw, 26px); font-weight: 600; line-height: 1.25; color: #10233f;
+  opacity: 0; transition: opacity .5s;
+}
+.vh-slogan.in { opacity: 1; }
+.vh-slogan span { display: inline-block; opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .7s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(.15s + var(--d)); }
+.vh-slogan.in span { opacity: 1; transform: none; }
+.vh-slogan .b { font-weight: 800; color: #2447e8; }
+.vh-slogan .blue { color: #2447e8; }
+.vh-slogan .red { color: #e52332; }
+
+/* las 6 líneas en fila */
+.vh-lines { position: relative; z-index: 2; width: min(1480px, calc(100% - 48px)); margin: -36px auto 0; }
+.vh-lines ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.vh-lines li { opacity: 0; transform: translateY(24px); animation: vh-in .8s cubic-bezier(.2, .75, .15, 1) forwards; animation-delay: calc(1.2s + var(--i) * .09s); }
+@keyframes vh-in { to { opacity: 1; transform: none; } }
+.vh-lines a {
+  position: relative; display: flex; align-items: center; gap: 12px; height: 100%;
+  padding: 10px 14px 10px 10px; border-radius: 18px;
+  background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(36, 71, 232, .08);
+  color: #10233f; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, background .3s;
+}
+.vh-lines a::after { /* línea azul → roja que se dibuja al pasar el cursor */
+  content: ''; position: absolute; left: 18px; right: 18px; bottom: 0; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #2447e8, #e52332); transform: scaleX(0); transform-origin: left; transition: transform .35s;
+}
+.vh-lines a:hover, .vh-lines a:focus-visible { transform: translateY(-4px); background: #fff; box-shadow: 0 16px 36px rgba(36, 71, 232, .16); }
+.vh-lines a:hover::after, .vh-lines a:focus-visible::after { transform: scaleX(1); }
+.vh-thumb { position: relative; flex: 0 0 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #f1f3fa; }
+.vh-thumb img { object-fit: cover; transition: transform .5s; }
+.vh-lines a:hover .vh-thumb img { transform: scale(1.08); }
+.vh-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.vh-txt b { font-family: Poppins, sans-serif; font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+.vh-txt small { font-size: 12px; line-height: 1.3; color: #5b6478; }
+.vh-go { margin-left: auto; font-size: 16px; color: #2447e8; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; }
+.vh-lines a:hover .vh-go { opacity: 1; transform: none; }
+
+@media (max-width: 1280px) {
+  .vh-txt small { display: none; }
+  .vh-go { display: none; }
+}
+@media (max-width: 1000px) {
+  .vh { height: auto; min-height: 0; max-height: none; padding-top: 64px; }
+  /* encuadre casi cuadrado: el círculo con el logo queda grande en celular */
+  .vh-media { flex: none; aspect-ratio: 4 / 3; max-height: 70svh; }
+  .vh-frame { -webkit-mask-image: none; mask-image: none; transition: transform 1.6s cubic-bezier(.45, 0, .2, 1); }
+  /* el círculo se corre a la izquierda y MARWOT aparece a la derecha: se centra el conjunto */
+  .vh-media.is-ext .vh-frame, .vh-media.is-done .vh-frame { transform: translateX(-57%); }
+  .vh-slogan { bottom: 22px; padding: 8px 16px; font-size: 14px; }
+  /* en celular y tablet: fila deslizable */
+  .vh-lines { width: 100%; margin-top: -12px; }
+  .vh-lines ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 4px 20px 10px; scrollbar-width: none; }
+  .vh-lines ul::-webkit-scrollbar { display: none; }
+  .vh-lines li { flex: 0 0 auto; scroll-snap-align: start; animation-delay: calc(.3s + var(--i) * .06s); }
+  .vh-lines a { flex-direction: column; align-items: flex-start; width: 136px; padding: 8px 8px 12px; gap: 8px; }
+  .vh-thumb { flex: none; width: 100%; height: 96px; }
+  .vh-txt b { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh-lines li { opacity: 1; transform: none; animation: none; }
+}
+
+/* Banner rojo debajo de la portada (texto dentro de la imagen): dentro de las márgenes de la página */
+.hb { padding: 52px 0 28px; background: linear-gradient(180deg, var(--vh-bg, #e6e9f6) 0%, #f1f4fd 100%); }
+.hb-frame { overflow: hidden; border-radius: 22px; line-height: 0; box-shadow: 0 18px 40px rgba(16, 35, 63, .12); }
+.hb-frame img { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .hb { padding-top: 16px; }
+  .hb-frame { border-radius: 16px; }
+}
+/* 1-dic-2026: banda un poco más baja (antes 1312x410, proporción original 1920x600; ahora 1920x520 recortando
+   arriba y abajo por igual — el texto y el logo quedan completos) */
+@media (min-width: 768px) {
+  .hb-frame img { aspect-ratio: 1920 / 520; object-fit: cover; object-position: center 45%; }
+}

@@ -3,8 +3,10 @@ import './premium.css';
 import './home-v3.css';
 import './best-sellers.css';
 import './responsive-type.css';
+import './video-hero.css';
 import {PmFooter, PmSiteHeader} from '@/components/premium/SiteChrome';
 import {EcoHero} from '@/components/premium/EcoHero';
+import {HomeIntroBanner, VideoHero} from '@/components/premium/VideoHero';
 import {HvAbout, HvBestSellers, HvPolicies, HvBrandVideo, HvCharacter, HvContact, HvService, HvStats} from '@/components/premium/HomeV3';
 import {HomeFX} from '@/components/premium/HomeFX';
 import {WhatsAppButton} from '@/components/WhatsAppButton';
@@ -16,12 +18,19 @@ import {RevealOnScroll} from '@/components/HomeMotion';
  * 5 Soluciones por proyecto · 6 Calidad y respaldo · 7 Personaje · 8 Quiénes somos · 9 Contacto (sin productos: pedido del usuario).
  * La versión anterior quedó en _backup/home-antes-v3/page.tsx.
  */
-export default function Home() {
+/* Portada: 'video' (1-dic-2026, pedido del cliente) o 'ecosistema' (la ilustración anterior, guardada como opción).
+   Para comparar sin tocar código: /?portada=ecosistema o /?portada=video */
+const HOME_HERO: 'video' | 'ecosistema' = 'video';
+
+export default function Home({searchParams}: {searchParams?: {portada?: string}}) {
+  const hero = searchParams?.portada === 'ecosistema' || searchParams?.portada === 'video' ? searchParams.portada : HOME_HERO;
   return (
     <div className="pm hv">
       <PmSiteHeader/>
       <main id="inicio">
-        <EcoHero/>
+        {hero === 'video' ? <VideoHero/> : <EcoHero/>}
+        {/* 1-dic-2026: banner rojo del cliente entre la portada y Lo más vendido */}
+        <HomeIntroBanner/>
         {/* Lo más vendido justo después de la portada (19-nov-2026): las líneas del ecosistema y enseguida los productos */}
         <HvBestSellers/>
         <HvAbout/>

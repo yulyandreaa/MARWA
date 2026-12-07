@@ -421,3 +421,10 @@
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 /* 4-dic-2026: la usuaria pidió las líneas de producto en blanco plano (sin degradado) */
 .hb-frame.hb-x.hb-tM.hb-g1 .hb-h .e2, .hb-frame.hb-x.hb-tM .hb-h .e2 { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #fff; color: #fff; filter: none; }
+/* 7-dic-2026: "no admite fallas." con el mismo neón que "necesitas" de la tienda (contorno BLANCO + resplandor rojo), se lee mejor que el contorno rojo */
+.hb-frame.hb-x.hb-tM .hb-h .g3 em { -webkit-text-stroke: 2px #fff;
+  filter: drop-shadow(0 0 2px rgba(255, 70, 85, 1)) drop-shadow(0 0 7px rgba(240, 40, 55, .95)) drop-shadow(0 0 18px rgba(229, 35, 50, .8)) drop-shadow(0 0 40px rgba(229, 35, 50, .55)); }
+@media (max-width: 767px) {
+  .hb-frame.hb-x.hb-tM .hb-h .g3 em { -webkit-text-stroke: 1.2px #fff;
+    filter: drop-shadow(0 0 1px rgba(255, 60, 75, 1)) drop-shadow(0 0 5px rgba(229, 35, 50, .95)) drop-shadow(0 0 14px rgba(229, 35, 50, .6)); }
+}

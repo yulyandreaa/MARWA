@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {EcoHero} from './EcoHero';
 
 /**
  * Portada con video (1-dic-2026, pedido del cliente): la ilustración del ecosistema ya no le gustaba,
@@ -22,14 +23,22 @@ const lines = [
 /* Slogan de marca (1-dic-2026): texto real encima del video, no generado por la IA, para que se vea nítido */
 /* 2-dic-2026: video re-editado (v3, 7,7 s; antes 15 s): los tramos quietos van a 2,5–3,5x y los de acción a 1,5x.
    La v2 queda como respaldo en public/videos. */
-const MARWOT_AT = 5.05; // segundo en que MARWOT empieza a asomar
+/* 3-dic-2026: v4 rearmado desde los dos originales: una sola velocidad (1,6x), sin los 2 s quietos del final del círculo,
+   fundido de 0,25 s en la unión (sin salto de color), 30 fps constantes, 3,5 MB (v3: 9,3 MB, 47 fps, velocidades mezcladas).
+   La parte de MARWOT es la toma de la v2 (desde el s 10) en la que asoma por detrás del círculo; su tono arranca igualado
+   al del círculo y vuelve a su color en 2 s. */
+const MARWOT_AT = 5.0; // segundo en que MARWOT empieza a asomar (v4)
 const EARLY = 1; // el slogan y el corrimiento arrancan 1 s antes de que termine el video
 const TOP = ['MARWA,', 'SOMOS', 'TU', 'ALIADO', 'EN'];
+/* 3-dic-2026: después del video, el cuadro final (logo + MARWOT + slogan) se queda HOLD ms y luego
+   la portada pasa al ecosistema (la ilustración anterior, EcoHero) con un fundido */
+const HOLD = 2000; // 3-dic-2026: antes 3500, el usuario lo pidió más rápido
 
 export function VideoHero() {
   const ref = useRef<HTMLVideoElement>(null);
   // intro: círculo · ext: entra MARWOT (se recentra el encuadre) · done: terminó, se ve el slogan
-  const [stage, setStage] = useState<'intro' | 'ext' | 'done'>('intro');
+  // eco: pasados HOLD ms del final, se muestra el ecosistema
+  const [stage, setStage] = useState<'intro' | 'ext' | 'done' | 'eco'>('intro');
   const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
@@ -40,30 +49,38 @@ export function VideoHero() {
     v.play().catch(() => { setFallback(true); setStage('done'); });
   }, []);
 
+  useEffect(() => {
+    if (stage !== 'done') return;
+    const t = window.setTimeout(() => setStage('eco'), HOLD);
+    return () => window.clearTimeout(t);
+  }, [stage]);
+  const ended = stage === 'done' || stage === 'eco';
+
   // 1-dic-2026: un solo archivo (círculo 10 s + MARWOT 5 s unidos) → sin pausa ni corte entre los dos videos.
   // MARWOT empieza a asomar en el segundo 10: ahí se recentra el encuadre.
   const onTime = () => {
     const v = ref.current;
     if (!v) return;
+    if (stage === 'done' || stage === 'eco') return;
     if (v.duration && v.currentTime >= v.duration - EARLY) setStage('done');
     else if (v.currentTime >= MARWOT_AT && stage === 'intro') setStage('ext');
   };
 
   return (
-    <section className="vh" id="ecosistema" aria-labelledby="vh-title">
+    <section className={`vh${stage === 'eco' ? ' is-eco' : ''}`} id="ecosistema" aria-labelledby="vh-title">
       <h1 id="vh-title" className="eh-sr">MARWA Redes y Energía: somos tu aliado en redes y energía</h1>
 
-      <div className={`vh-media is-${stage}${fallback ? ' is-fallback' : ''}`}>
+      <div className={`vh-media is-${stage === 'eco' ? 'done' : stage}${fallback ? ' is-fallback' : ''}`}>
         <div className="vh-frame">
           <video
             ref={ref}
-            src="/videos/marwa-intro-marwot-v3.mp4"
+            src="/videos/marwa-intro-marwot-v4.mp4"
             poster="/videos/marwa-luz-circulo-poster.jpg"
             muted
             playsInline
             preload="auto"
             onTimeUpdate={onTime}
-            onEnded={() => setStage('done')}
+            onEnded={() => setStage(s => (s === 'eco' ? s : 'done'))}
             onError={() => { setFallback(true); setStage('done'); }}
             aria-hidden="true"
           />
@@ -77,7 +94,7 @@ export function VideoHero() {
 
       {/* 2-dic-2026: el slogan pasa de píldora pequeña a titular grande a la izquierda; el círculo y MARWOT
           se corren a la derecha al terminar el video para darle espacio (en celular va debajo del video) */}
-      <div className={`vh-slogan${stage === 'done' ? ' in' : ''}`} aria-hidden="true">
+      <div className={`vh-slogan${ended ? ' in' : ''}`} aria-hidden="true">
         {/* 2-dic-2026: armado tipo bodegón, como "Respaldo de 12+ años" de la tienda: líneas apretadas y "redes" arriba
             y "y energía" abajo */}
         <div className="vh-lock">
@@ -109,25 +126,120 @@ export function VideoHero() {
           ))}
         </ul>
       </nav>
+
+      {/* 3-dic-2026: el ecosistema aparece encima al terminar. Se monta al acabar el video (la imagen alcanza
+          a cargar durante la pausa) y sus animaciones (logo del hexágono) esperan a que se haga visible. */}
+      {ended && (
+        <div className={`vh-eco${stage === 'eco' ? ' in' : ''}`} aria-hidden={stage !== 'eco'}>
+          <EcoHero embedded/>
+        </div>
+      )}
     </section>
   );
 }
 
 /**
- * Banner rojo debajo de la portada (1-dic-2026, diseño del cliente: WEB/BANNERS/BANNERS HOME).
- * El texto viene dentro de la imagen; se repite en el alt para buscadores y lectores de pantalla.
+ * Banner debajo de la portada (1-dic-2026, diseño del cliente: WEB/BANNERS/BANNERS HOME).
+ * 4-dic-2026: el cliente sentía el texto plano (venía dentro de la imagen). Ahora la foto va sin texto
+ * (banner-importadores-limpio-v1.jpg, texto borrado con Magnific) y el texto es HTML, con juego de pesos y color
+ * como los banners del home. 3 diagramaciones para comparar: /?hb=A|B|C.
  */
+const HB_TEXTO = 'M'; // escogida por la usuaria (4-dic-2026): H con esquinas de luz (marco tecnológico)
+const HB_GRAD = '1'; // degradado de las líneas de producto: 1 diagonal · 2 por línea · 3 metálico (/?grad=N)
+/* El copy es del cliente y NO se puede cambiar (4-dic-2026): las 3 versiones usan exactamente el mismo texto,
+   en el mismo orden; solo cambia la tipografía (pesos, tamaños, color, neón). El fondo se queda azul. */
+const hbTextos: Record<string, ReactNode> = {
+  // A · tres niveles: inicio fino, las líneas en negrilla (cada una con su color) y "no admite fallas." en rojo neón
+  A: <h2 className="hb-h">
+    <span className="a1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="a2"><b className="c1">cableado estructurado,</b> <b className="c2">fibra óptica</b> y <b className="c3">networking,</b></span>
+    <span className="a3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  // B · contraste de peso: el arranque grande en negrilla, el medio fino y el cierre en contorno neón
+  B: <h2 className="hb-h">
+    <span className="b1">Somos importadores y distribuidores mayoristas</span>
+    <span className="b2">de cableado estructurado, fibra óptica y networking,</span>
+    <span className="b3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  // C · el mismo párrafo con resaltados: bloque azul en "importadores y distribuidores mayoristas" y subrayado de luz roja al final
+  C: <h2 className="hb-h hb-par">
+    Somos <mark>importadores y distribuidores mayoristas</mark> de cableado estructurado, fibra óptica y networking, con calidad que <em>no admite fallas.</em>
+  </h2>,
+  // D · tarjeta de vidrio con filo azul → rojo (como la barra de categorías de la tienda); mismo juego de color que A
+  D: <h2 className="hb-h hb-card">
+    <span className="a1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="a2"><b className="c1">cableado estructurado,</b> <b className="c2">fibra óptica</b> y <b className="c3">networking,</b></span>
+    <span className="a3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  // E · escala editorial: las líneas de producto gigantes con degradado azul → blanco → rojo y el cierre como sticker rojo
+  E: <h2 className="hb-h">
+    <span className="e1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="e2">cableado estructurado, fibra óptica y networking,</span>
+    <span className="e3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  // F · letrero de neón: el cierre manda, enorme en contorno rojo luminoso
+  F: <h2 className="hb-h">
+    <span className="f1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="f2"><b>cableado estructurado, fibra óptica y networking,</b> con calidad que</span>
+    <span className="f3"><em>no admite fallas.</em></span>
+  </h2>,
+  // G · (escogida 4-dic-2026) formato de E (degradado azul → blanco → rojo en las líneas) + cierre en neón como F
+  G: <h2 className="hb-h">
+    <span className="e1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="e2">cableado estructurado, fibra óptica y networking,</span>
+    <span className="g3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  // H, I, J (4-dic-2026): mismo texto y mismos colores que G, cambia la composición
+  H: <h2 className="hb-h">
+    <span className="e1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="e2">cableado estructurado, fibra óptica y networking,</span>
+    <span className="g3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  I: <h2 className="hb-h">
+    <span className="e1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="e2">cableado estructurado, fibra óptica y networking,</span>
+    <span className="g3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  J: <h2 className="hb-h">
+    <span className="e1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="e2">cableado estructurado, fibra óptica y networking,</span>
+    <span className="g3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  // K, L, M (4-dic-2026): variaciones sobre H (mismo texto y colores)
+  K: <h2 className="hb-h">
+    <span className="e1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="e2">cableado estructurado, fibra óptica y networking,</span>
+    <span className="g3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  L: <h2 className="hb-h">
+    <span className="e1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="e2">cableado estructurado, fibra óptica y networking,</span>
+    <span className="g3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+  M: <h2 className="hb-h">
+    <span className="e1">Somos importadores y distribuidores mayoristas de</span>
+    <span className="e2"><i className="p1">cableado estructurado,</i> <i className="p2">fibra óptica y networking,</i></span>
+    <span className="g3">con calidad que <em>no admite fallas.</em></span>
+  </h2>,
+};
+/* H, I y J heredan los estilos de G (clase hb-tG) y suman los suyos */
+const HB_BASE_G = ['G', 'H', 'I', 'J', 'K', 'L', 'M'];
+const HB_BASE_H = ['K', 'L', 'M']; // también heredan la composición de H
+
 export function HomeIntroBanner() {
+  const [t, setT] = useState(HB_TEXTO);
+  const [g, setG] = useState(HB_GRAD);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search), a = q.get('hb')?.toUpperCase(), b = q.get('grad');
+    if (a && hbTextos[a]) setT(a);
+    if (b && ['1', '2', '3'].includes(b)) setG(b);
+  }, []);
   return (
     <section className="hb" aria-label="Quiénes somos">
-      <div className="pm-wrap hb-frame">
-      <Image
-        src="/assets/banner-importadores-home-v2.jpg"
-        alt="Somos importadores y distribuidores mayoristas de cableado estructurado, fibra óptica y networking, con calidad que no admite fallas. MARWA Redes y Energía"
-        width={1920}
-        height={600}
-        unoptimized /* se sirve el archivo original, sin volver a comprimir */
-      />
+      <div className={`pm-wrap hb-frame hb-x hb-azul hb-t${t}${HB_BASE_G.includes(t) && t !== 'G' ? ' hb-tG' : ''}${HB_BASE_H.includes(t) ? ' hb-tH' : ''} hb-g${g}`}>
+        <Image className="hb-bg" src="/assets/banner-importadores-limpio-v1.jpg" alt="" fill sizes="(max-width: 767px) 100vw, 1280px" quality={90}/>
+        <div className="hb-copy">{hbTextos[t]}</div>
+        <Image className="hb-logo" src="/assets/marwa-logo-blanco.png" alt="MARWA Redes y Energía" width={1200} height={602}/>
       </div>
     </section>
   );

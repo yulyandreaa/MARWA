@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import {LOGO_BARS} from '@/data/logoMarwa';
-import {Fragment, useEffect, useRef, useState} from 'react';
+import {Fragment, type ReactNode, useEffect, useRef, useState} from 'react';
 import {Icon} from '@/components/premium/Icons';
 import {waLink} from '@/components/premium/SiteChrome';
 import {ProductTile} from '@/components/premium/Sections';
@@ -43,11 +43,20 @@ export function StoreLanding() {
 
 /* 1 · Hero en carrusel: 16:9, alto min(82svh, 768px) */
 /* Fotos de producto sin empaque (Magnific, con fotos reales de MARWA como referencia). theme = color del texto */
-const heroSlides: {image: string; mobile?: string; theme: string; bg: string; pos: string; eyebrow: string; title: string; text: string; cta: string; href: string; layout?: string}[] = [
-  {image: '/assets/hero-p-fibra-personaje-v2.jpg', mobile: '/assets/tienda-marwot-movil-v1.jpg', theme: 'dark', bg: 'linear-gradient(180deg, rgb(4,14,44) 0%, rgb(6,20,58) 50%, rgb(8,26,70) 100%)', pos: '70% 50%', eyebrow: '', title: 'MARWOT te conecta~con todo lo~que necesitas', text: 'Cableado, fibra óptica, canalización y más, con despacho a los 32 departamentos.', cta: 'Explorar la tienda', href: '/tienda?vista=todos'},
+const heroSlides: {image: string; mobile?: string; theme: string; bg: string; pos: string; eyebrow: string; title: string; text: string; cta: string; href: string; layout?: string; chips?: boolean | 'float'; cards?: boolean; titleNode?: 'marwot' | 'aliado'}[] = [
+  {image: '/assets/hero-p-fibra-personaje-v2.jpg', mobile: '/assets/tienda-marwot-movil-v1.jpg', theme: 'dark', bg: 'linear-gradient(180deg, rgb(4,14,44) 0%, rgb(6,20,58) 50%, rgb(8,26,70) 100%)', pos: '70% 50%', eyebrow: '', title: 'MARWOT te conecta con todo lo que necesitas',
+    /* 3-dic-2026: juego tipográfico (referencias del usuario). 3 diseños para escoger: /tienda?tipo=1|2|3 */
+    titleNode: 'marwot', text: 'Cableado, fibra óptica, canalización y más, con despacho a los 32 departamentos.', cta: 'Explorar la tienda', href: '/tienda?vista=todos'},
   /* 24-nov-2026: el bodegón del portafolio pasa a ser banner principal, con más luz (Magnific, productos reales con su marca).
      Los otros 3 banners quedan guardados abajo por si se quieren volver a usar. */
-  {image: '/assets/hero-p-bodegon-v5.jpg', mobile: '/assets/tienda-bodegon-movil-v1.jpg', theme: 'light', bg: 'linear-gradient(180deg, rgb(211,223,248) 0%, rgb(218,226,248) 25%, rgb(219,227,249) 50%, rgb(207,215,245) 75%, rgb(218,227,247) 100%)', pos: '70% 50%', eyebrow: '', title: 'Un portafolio.|Infinitas conexiones.', text: 'Soluciones en conectividad, infraestructura y energía para proyectos que no se detienen.', cta: 'Explorar portafolio', href: '/tienda?vista=todos'},
+  /* 3-dic-2026: el mismo bodegón v5 (fondo con luces que le gusta al cliente) + el arco con puntos azul → rojo del banner
+     de referencia, agregado con Magnific; los productos son los del v5 pegados encima (la IA alteraba los textos de los carretes).
+     Hay 4 variantes del arco: hero-p-bodegon-v7-1 … v7-4; la v8 es la v7-4 con el arco más difuminado (pedido del usuario).
+     Las categorías alrededor del arco van en código (BodegonChips). La v5 queda de respaldo. */
+  {image: '/assets/hero-p-bodegon-v8.jpg', chips: true, mobile: '/assets/tienda-bodegon-movil-v1.jpg', layout: 'shrink', theme: 'light', bg: 'linear-gradient(180deg, rgb(211,223,248) 0%, rgb(218,226,248) 25%, rgb(219,227,249) 50%, rgb(207,215,245) 75%, rgb(218,227,247) 100%)', pos: '70% 50%', eyebrow: '', title: 'Un portafolio.|*Infinitas~conexiones.', text: 'Soluciones en conectividad, infraestructura y energía para proyectos que no se detienen.', cta: 'Explorar portafolio', href: '/tienda?vista=todos'},
+  /* 3-dic-2026: 3ª propuesta = MARWOT protagonista con pocos productos (Magnific, opción 3) y categorías flotando a su alrededor.
+     La v1 (MARWOT montado sobre el bodegón v8) se sintió muy cargada. */
+  {image: '/assets/hero-p-bodegon-marwot-v5.jpg', cards: true, mobile: '/assets/tienda-marwot-categorias-movil-v1.jpg', layout: 'shrink', theme: 'light', bg: 'linear-gradient(180deg, rgb(211,223,248) 0%, rgb(218,226,248) 25%, rgb(219,227,249) 50%, rgb(207,215,245) 75%, rgb(218,227,247) 100%)', pos: '70% 50%', eyebrow: '', title: 'Seis líneas. Un solo aliado.', titleNode: 'aliado', text: 'Todo lo que tu proyecto necesita, con el respaldo y la asesoría de MARWA.', cta: 'Ver categorías', href: '/tienda?vista=todos'},
 ];
 /* banners anteriores, guardados (24-nov-2026):
   {image: '/assets/hero-p-patch-cord-v2-hq.jpg', theme: 'light', bg: 'linear-gradient(180deg, rgb(237,246,252) 0%, rgb(240,247,252) 30%, rgb(227,240,250) 55%, rgb(224,237,249) 75%, rgb(228,241,250) 100%)', pos: '70% 50%', eyebrow: 'Cableado estructurado', title: 'Cada punto de tu red, bien conectado', text: 'Cable UTP, patch cord, patch panel y accesorios.', cta: 'Comprar cableado', href: '/tienda?categoria=cableado'},
@@ -56,17 +65,148 @@ const heroSlides: {image: string; mobile?: string; theme: string; bg: string; po
 */
 
 
+/* 3-dic-2026: categorías alrededor del arco del bodegón (como el banner de referencia del cliente).
+   El arco de hero-p-bodegon-v8.jpg es un círculo medido en la imagen: centro (65.35 %, 57.55 %) del ancho/alto y
+   radio 28.69 % del ancho (= 57.38 % del alto, la imagen es 2:1). Cada categoría lleva un punto sobre el arco
+   (azul a la izquierda, rojo a la derecha, como el arco) y su píldora por fuera. Solo computador (≥1200 px). */
+const BODEGON_ARC = {cx: 65.35, cy: 57.55, rx: 28.69, ry: 57.38};
+const bodegonChips: {id: string; name: [string, string?]; deg: number; icon: string}[] = [
+  {id: 'cableado', name: ['Cableado', 'estructurado'], deg: 128, icon: 'M12 4.5a2 2 0 1 0 0 .01M5.5 18a2 2 0 1 0 0 .01M18.5 18a2 2 0 1 0 0 .01M12 6.5v4.5M12 11l-5.2 5.4M12 11l5.2 5.4'},
+  {id: 'fibra', name: ['Fibra', 'óptica'], deg: 164, icon: 'M12 20V10M12 10 7 4M12 10l5-6M12 10 4.5 7.5M12 10l7.5-2.5M12 10 9.5 3.5M12 10l2.5-6.5'},
+  {id: 'hdtv', name: ['HDTV'], deg: 194, icon: 'M4 5.5h16v10H4zM9 19h6M12 15.5V19'},
+  {id: 'metalmecanica', name: ['Metalmecánica'], deg: 52, icon: 'M6 3.5h12v17H6zM9 7.5h6M9 11h6M9 14.5h6'},
+  {id: 'plastica', name: ['Línea', 'plástica'], deg: 16, icon: 'M4 8.5 12 4l8 4.5-8 4.5zM4 8.5V15l8 4.5 8-4.5V8.5M12 13v6.5'},
+  {id: 'canalizacion', name: ['Canalización', 'y ductería'], deg: -14, icon: 'M3.5 8h17M3.5 12h17M3.5 16h17M3.5 6v12M20.5 6v12'},
+];
+
+/* Categorías sueltas alrededor de MARWOT (banner 3, hero-p-bodegon-marwot-v2.jpg): punto de anclaje en % de la imagen
+   y lado del chip; alturas distintas a cada lado para que se vea dinámico. */
+const FLOAT_CHIPS: Record<string, [number, number, 'l' | 'r', number]> = { // x %, y %, lado, inclinación (°) — hero-p-bodegon-marwot-v3.jpg
+  cableado: [45, 15, 'l', -6], fibra: [42, 40, 'l', 4], hdtv: [36, 58, 'l', -4],
+  metalmecanica: [70, 11, 'r', 5], plastica: [77, 35, 'r', -5], canalizacion: [79, 60, 'r', 4],
+};
+
+function BodegonChips({float = false}: {float?: boolean}) {
+  return (
+    <span className={`lx-hero-chips${float ? ' is-float' : ''}`}>
+      {bodegonChips.map((c, k) => {
+        const a = (c.deg * Math.PI) / 180;
+        let x = BODEGON_ARC.cx + BODEGON_ARC.rx * Math.cos(a), y = BODEGON_ARC.cy - BODEGON_ARC.ry * Math.sin(a);
+        let side = Math.cos(a) < 0 ? 'l' : 'r';
+        let tilt = 0;
+        if (float) [x, y, side, tilt] = FLOAT_CHIPS[c.id];
+        return (
+          <Fragment key={c.id}>
+            <i className={`bc-dot is-${side}`} style={{left: `${x}%`, top: `${y}%`, ['--k' as string]: k}} aria-hidden="true"/>
+            <a className={`bc-chip is-${side}`} href={`/tienda?categoria=${c.id}`} style={{left: `${x}%`, top: `${y}%`, ['--k' as string]: k, ['--tilt' as string]: `${tilt}deg`}}>
+              <span className="bc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={c.icon}/></svg></span>
+              <b>{c.name[0]}{c.name[1] && <><br/>{c.name[1]}</>}</b>
+            </a>
+          </Fragment>
+        );
+      })}
+    </span>
+  );
+}
+
+/* 4-dic-2026: banner 3 — el cliente pidió quitar los stickers alrededor de MARWOT y poner las 6 líneas como una fila
+   de tarjetas abajo (foto + nombre + qué incluye). Solo computador (≥1200 px); en celular sigue la imagen vertical. */
+const bannerCards: {id: string; name: string; text: string}[] = [
+  {id: 'cableado', name: 'Cableado estructurado', text: 'UTP, FTP, LSZH y conectividad'},
+  {id: 'fibra', name: 'Fibra óptica', text: 'Monomodo, multimodo y herrajería'},
+  {id: 'metalmecanica', name: 'Metalmecánica', text: 'Racks y gabinetes'},
+  {id: 'plastica', name: 'Línea plástica', text: 'Amarres, cajas y organizadores'},
+  {id: 'canalizacion', name: 'Canalización y ductería', text: 'Canaletas, tubería y bandejas'},
+  {id: 'hdtv', name: 'HDTV', text: 'Cables, extender y splitter'},
+];
+/* 4 formas de integrar las categorías para comparar (4-dic-2026): /tienda?banner=3&cats=1|2|3|4
+   1 · barra de vidrio · 2 · bajo el texto (columna izquierda) · 3 · sin caja, sobre una línea de luz · 4 · base del banner a todo lo ancho */
+const CATS_ESTILO = '3'; // escogida por la usuaria (4-dic-2026): sin caja, productos sobre una línea de luz azul → rojo
+function BannerCards() {
+  return (
+    <span className="pm-wrap lx-hero-cards">
+      <span className="hc-bar" onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()}>{/* deslizar los chips en celular no cambia de banner */}
+        {bannerCards.map((c, k) => (
+          <a key={c.id} className={`hc-card is-${k < 3 ? 'l' : 'r'}`} href={`/tienda?categoria=${c.id}`}>
+            {/* 4-dic-2026: íconos de línea en vez de fotos (pedido de la usuaria); las fotos recortadas siguen en /assets/linea-*-recorte.png */}
+            <span className="hc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={bodegonChips.find(b => b.id === c.id)!.icon}/></svg></span>
+            <span className="hc-t"><b>{c.name}</b><small>{c.text}</small></span>
+          </a>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/* Título de MARWOT: 3 diseños tipográficos (3-dic-2026). Se escoge con MARWOT_TIPO o /tienda?tipo=N para comparar. */
+const MARWOT_TIPO = '3'; // escogido por el usuario (3-dic-2026), con "necesitas" en neón rojo
+const marwotTitles: Record<string, ReactNode> = {
+  // 1 · bloques de resaltado: MARWOT gigante, "te conecta" en bloque azul
+  '1': <><b className="mt1-name">MARWOT</b><i className="mt1-row"><b className="mt1-hl">te conecta</b></i><i className="mt1-row">con todo lo que</i><i className="mt1-row">necesitas</i></>,
+  // 2 · titular limpio con "necesitas" en rojo y trazo de pincel debajo
+  '2': <><i className="mt2-name">MARWOT</i><i>te conecta con</i><i>todo lo que</i><i className="mt2-key">necesitas<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C70 6 160 4 296 10c-60 2-150 6-230 12" fill="none" stroke="#e52332" strokeWidth="7" strokeLinecap="round"/></svg></i></>,
+  // 3 · píldora pequeña + titular gigante, "necesitas" en contorno
+  '3': <></>, // se arma en marwotTitle(): depende de la opción de arriba
+};
+/* Parte de arriba del diseño 3 ("MARWOT te conecta"): 3 opciones (3-dic-2026). Se escoge con MARWOT_ARRIBA o /tienda?arriba=N.
+   La píldora original con punto rojo no convenció. */
+const MARWOT_ARRIBA = '3'; // escogida por el usuario (3-dic-2026): isotipo MARWA + divisor
+const marwotTitle = (tipo: string, arriba: string) => tipo === '3'
+  ? <><MarwotTop arriba={arriba}/><i className="mt3-big">Todo lo que</i><i className="mt3-big mt3-out">necesitas</i></>
+  : marwotTitles[tipo];
+/* Banner 3 (3-dic-2026): diagramación distinta al bodegón — "Seis líneas" como sticker rojo inclinado (igual que las
+   etiquetas de categorías), "Un solo" en azul oscuro y "aliado." grande en degradado azul con subrayado de luz. */
+/* 3 estilos para comparar (3-dic-2026): /tienda?banner=3&aliado=1|2|3; el escogido queda en ALIADO_ESTILO. */
+const ALIADO_ESTILO = '4'; // escogido por el usuario (3-dic-2026): "Seis líneas, / un solo aliado." (aliado arriba)
+const aliadoTitles: Record<string, ReactNode> = {
+  // 1 · número protagonista: un "6" gigante rojo junto al texto
+  '1': <i className="ma1"><b className="ma1-n">6</b><i className="ma1-t"><i className="ma1-a">líneas.</i><i className="ma1-b">Un solo aliado.</i></i></i>,
+  // 2 · bloque de resaltado: "aliado." en blanco sobre bloque azul
+  '2': <i className="ma2"><i>Seis líneas,</i><i>un solo <b>aliado.</b></i></i>,
+  // 3 · contraste de peso: "Seis líneas" fino y "un solo aliado." en negrilla, "aliado." rojo
+  '3': <i className="ma3"><i className="ma3-a">Seis líneas,</i><i className="ma3-b">un solo</i><i className="ma3-b ma3-c">aliado.</i></i>,
+  // 4 · igual que la 3 pero con "aliado." arriba, en la línea de "un solo" (para comparar)
+  '4': <i className="ma3"><i className="ma3-a">Seis líneas,</i><i className="ma3-b ma3-in">un solo <b>aliado.</b></i></i>,
+};
+
+function MarwotTop({arriba}: {arriba: string}) {
+  if (arriba === '2') // línea roja que brilla + texto
+    return <i className="mt3-top mt3-top2"><b className="mt3-line"/><b className="mt3-n">MARWOT</b>te conecta</i>;
+  if (arriba === '3') // isotipo MARWA + divisor
+    return <i className="mt3-top mt3-top3"><svg viewBox="380 355 320 155" aria-hidden="true">{LOGO_BARS.map((b, k) => <path key={k} d={b.d} fill={b.fill}/>)}</svg><b className="mt3-div"/><b className="mt3-n">MARWOT</b>te conecta</i>;
+  // 1 · etiqueta roja con el nombre + texto al lado
+  return <i className="mt3-top mt3-top1"><b className="mt3-tag">MARWOT</b>te conecta</i>;
+}
+
 function HeroSlides() {
   const [i, setI] = useState(0);
   const touchX = useRef(0), touchY = useRef(0);
   const [paused] = useState(false); // 24-nov-2026: sin botón de pausa; cambia sola cada 5 s
+  const [tipo, setTipo] = useState(MARWOT_TIPO);
+  const [arriba, setArriba] = useState(MARWOT_ARRIBA);
+  const [aliado, setAliado] = useState(ALIADO_ESTILO);
+  const [cats, setCats] = useState(CATS_ESTILO);
+  useEffect(() => {
+    const c = new URLSearchParams(location.search).get('cats'); if (c && ['1', '2', '3', '4'].includes(c)) setCats(c);
+  }, []);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search), t = q.get('tipo'), a = q.get('arriba');
+    if (t && marwotTitles[t]) setTipo(t);
+    if (a && ['1', '2', '3'].includes(a)) setArriba(a);
+    const al = q.get('aliado'); if (al && aliadoTitles[al]) setAliado(al);
+  }, []);
+  // 3-dic-2026: /tienda?banner=2 abre directo en ese banner (para revisar diseños)
+  useEffect(() => {
+    const n = Number(new URLSearchParams(location.search).get('banner'));
+    if (n >= 1 && n <= heroSlides.length) setI(n - 1);
+  }, []);
   useEffect(() => {
     if (paused) return;
     const t = setTimeout(() => setI(n => (n + 1) % heroSlides.length), 5000);
     return () => clearTimeout(t);
   }, [i, paused]);
   return (
-    <section className={`lx-hero${heroSlides[i].theme === 'light' ? ' lx-light' : ''}${heroSlides[i].layout === 'center' ? ' lx-center' : ''}`} aria-roledescription="carrusel" aria-label="Destacados de la tienda"
+    <section data-cats={cats} className={`lx-hero${heroSlides[i].theme === 'light' ? ' lx-light' : ''}${heroSlides[i].layout === 'center' ? ' lx-center' : ''}`} aria-roledescription="carrusel" aria-label="Destacados de la tienda"
       /* 27-nov-2026: deslizar con el dedo a izquierda o derecha cambia de banner */
       onTouchStart={e => { touchX.current = e.touches[0].clientX; touchY.current = e.touches[0].clientY; }}
       onTouchEnd={e => {
@@ -74,18 +214,20 @@ function HeroSlides() {
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) setI(n => (n + (dx < 0 ? 1 : heroSlides.length - 1)) % heroSlides.length);
       }}>
       {heroSlides.map((s, n) => (
-        <div key={s.image} className={`lx-hero-slide${n === i ? ' on' : ''}${s.layout === 'center' ? ' is-center' : ''}`} aria-hidden={n !== i} style={{background: s.bg}}>
+        <div key={s.image} className={`lx-hero-slide${n === i ? ' on' : ''}${s.layout === 'center' ? ' is-center' : ''}${s.layout === 'shrink' ? ' is-shrink' : ''}${s.cards ? ' has-cards' : ''}`} aria-hidden={n !== i} style={{background: s.bg}}>
           {/* La foto 2:1 en 4K va anclada a la derecha con el alto del banner (nunca se amplía);
               el espacio libre a la izquierda es un degradado con los colores del borde de la foto. */}
           <span className="lx-hero-main"><Image className={s.mobile ? 'dsk-art' : undefined} src={s.image} alt="" fill sizes="(max-width: 1199px) 100vw, 75vw" quality={92} priority={n === 0} style={{objectPosition: s.pos}}/>
             {/* 27-nov-2026: versión vertical para celular (Magnific) */}
             {s.mobile && <Image className="mob-art" src={s.mobile} alt="" fill sizes="100vw" quality={90} priority={n === 0}/>}</span>
+          {s.chips && <BodegonChips float={s.chips === 'float'}/>}
+          {s.cards && <BannerCards/>}
         </div>
       ))}
       <div className="pm-wrap lx-hero-text" key={i}>
         {heroSlides[i].eyebrow && <span>{heroSlides[i].eyebrow}</span>}
-        {/* "~" = salto de línea fijo (título del robot en 3 líneas, 24-nov-2026); "|" = segunda parte en rojo */}
-        <h1>{heroSlides[i].title.split('|')[0].split('~').map((l, k) => <Fragment key={k}>{k > 0 && <br/>}{l}</Fragment>)}{heroSlides[i].title.includes('|') && <em>{heroSlides[i].title.split('|')[1]}</em>}</h1>
+        {/* "~" = salto de línea fijo (título del robot en 3 líneas, 24-nov-2026; también en la parte roja, 3-dic-2026); "|" = segunda parte en rojo; "*" al inicio de una línea roja = esa línea en azul; "#" al inicio de una línea = va dentro de un bloque (MARWOT) */}
+        <h1 className={heroSlides[i].titleNode === 'aliado' ? `lx-type ma ma-v${aliado}${aliado === '4' ? ' ma-v3' : ''}` : heroSlides[i].titleNode ? `lx-type mt${tipo}` : undefined} aria-label={heroSlides[i].titleNode ? heroSlides[i].title : undefined}>{heroSlides[i].titleNode === 'aliado' ? aliadoTitles[aliado] : heroSlides[i].titleNode ? marwotTitle(tipo, arriba) : <>{heroSlides[i].title.split('|')[0].split('~').map((l, k) => <Fragment key={k}>{k > 0 && !heroSlides[i].title.split('~')[k - 1].startsWith('#') && <br/>}{l.startsWith('#') ? <b className="lx-tag">{l.slice(1)}</b> : l}</Fragment>)}{heroSlides[i].title.includes('|') && <em>{heroSlides[i].title.split('|')[1].split('~').map((l, k) => <Fragment key={k}>{k > 0 && <br/>}{l.startsWith('*') ? <i className="lx-blue">{l.slice(1)}</i> : l}</Fragment>)}</em>}</>}</h1>
         <p>{heroSlides[i].text}</p>
         <a href={heroSlides[i].href}>{heroSlides[i].cta} <Icon name="arrow"/></a>
       </div>

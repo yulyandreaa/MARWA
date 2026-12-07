@@ -55,18 +55,21 @@ function HexLogo() {
   );
 }
 
-export function EcoHero() {
+/* embedded (3-dic-2026): se usa dentro de la portada con video (VideoHero), que lo muestra al terminar el video.
+   Ahí va como <div> sin id ni <h1> propios (los pone la portada). */
+export function EcoHero({embedded = false}: {embedded?: boolean}) {
   const [on, setOn] = useState<string | null>(null);
+  const Tag = embedded ? 'div' : 'section';
   return (
-    <section className="eh" id="ecosistema" aria-labelledby="eh-title">
+    <Tag className="eh" {...(embedded ? {} : {id: 'ecosistema', 'aria-labelledby': 'eh-title'})}>
       {/* título solo para lectores de pantalla y buscadores: en pantalla se quitó para no saturar (19-nov-2026) */}
-      <h1 id="eh-title" className="eh-sr">MARWA Redes y Energía: seis líneas de producto, una sola conexión</h1>
+      {!embedded && <h1 id="eh-title" className="eh-sr">MARWA Redes y Energía: seis líneas de producto, una sola conexión</h1>}
 
       <div className={`eh-stage${on ? ' has-on' : ''}`}>
         <div className="eh-img">
-          <Image src="/assets/ecosistema-marwa-v30.jpg" alt="Ecosistema MARWA Redes y Energía: el logo MARWA sobre un círculo rodeado de fibra óptica al centro, conectado a cableado estructurado, fibra óptica, metalmecánica, línea plástica, canalización y ductería y HDTV" fill priority quality={92} sizes="(max-width: 767px) 100vw, 1600px" className="eco-dsk"/>
+          <Image src="/assets/ecosistema-marwa-v30.jpg" alt="Ecosistema MARWA Redes y Energía: el logo MARWA sobre un círculo rodeado de fibra óptica al centro, conectado a cableado estructurado, fibra óptica, metalmecánica, línea plástica, canalización y ductería y HDTV" fill priority={!embedded} quality={92} sizes="(max-width: 767px) 100vw, 1600px" className="eco-dsk"/>
           {/* 27-nov-2026: versión vertical 4:5 para celular (Magnific): plataformas alrededor del disco, más grandes */}
-          <Image src="/assets/ecosistema-movil-v1.jpg" alt="" fill priority quality={90} sizes="100vw" className="eco-mob"/>
+          <Image src="/assets/ecosistema-movil-v1.jpg" alt="" fill priority={!embedded} quality={90} sizes="100vw" className="eco-mob"/>
         </div>
 
         {/* logo oficial del manual dentro del hexágono (no lo dibuja la IA); entra animado una sola vez */}
@@ -113,6 +116,6 @@ export function EcoHero() {
       <nav className="eh-list pm-wrap" aria-label="Líneas MARWA">
         {zones.filter(z => z.href).map(z => <a key={z.id} href={z.href} target="_blank" rel="noopener">{z.title.filter(Boolean).join(' ')}</a>)}
       </nav>
-    </section>
+    </Tag>
   );
 }

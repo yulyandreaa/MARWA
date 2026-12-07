@@ -2994,3 +2994,434 @@ form.form.pa-form:not(.pa-section) { gap: 20px; }
 /* Prueba piloto (27-nov-2026) */
 .pa-pilot.is-on { border-color: #f3c24a; background: #fffaf0; }
 .mh-pilot { position: relative; z-index: 2; padding: 6px 16px; background: #f3c24a; color: #3d2c00; font-size: 12.5px; font-weight: 600; text-align: center; }
+
+/* 3-dic-2026: bodegón v6 (arco azul → rojo): la foto va algo más pequeña y abajo para que el arco no cruce el título */
+@media (min-width: 1200px) {
+  .lx-hero-slide.is-shrink .lx-hero-main { top: auto; bottom: 1%; height: 80%;
+    /* fundido a la izquierda y arriba: la foto no deja borde recto sobre el fondo blanco */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(180deg, transparent 0, #000 24%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(180deg, transparent 0, #000 24%);
+    mask-composite: intersect; }
+}
+
+/* 3-dic-2026: categorías alrededor del arco del bodegón (StoreLanding → BodegonChips) */
+.lx-hero-chips { display: none; }
+@media (min-width: 1200px) {
+  /* centrado vertical (3-dic-2026): antes iba abajo y quedaba mucho aire arriba */
+  .lx-hero-slide.is-shrink .lx-hero-main, .lx-hero-slide.is-shrink .lx-hero-chips { top: 15%; bottom: auto; right: 11.5vw; height: 70%; }
+  /* la foto se funde por los cuatro lados: ya no va pegada al borde derecho */
+  .lx-hero-slide.is-shrink .lx-hero-main {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 92%, transparent 100%); }
+  .lx-hero-chips { position: absolute; z-index: 3; display: block; aspect-ratio: 2 / 1; pointer-events: none; }
+  .lx-hero-slide:not(.on) .lx-hero-chips { visibility: hidden; }
+  .bc-dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #2447e8; border: 3px solid #fff;
+    box-shadow: 0 0 0 6px rgba(36, 71, 232, .16), 0 0 14px rgba(36, 71, 232, .6); }
+  .bc-dot.is-r { background: #e52332; box-shadow: 0 0 0 6px rgba(229, 35, 50, .16), 0 0 14px rgba(229, 35, 50, .55); }
+  .bc-chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 7px 20px 7px 7px; border-radius: 999px; pointer-events: auto;
+    background: rgba(255, 255, 255, .9); border: 1px solid #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 10px 28px rgba(30, 50, 120, .14); font-family: Poppins, sans-serif; color: #10233f; white-space: nowrap;
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+  .bc-chip.is-l { transform: translate(calc(-100% - 26px), -50%); }
+  .bc-chip.is-r { transform: translate(26px, -50%); }
+  .bc-chip.is-l:hover { transform: translate(calc(-100% - 26px), calc(-50% - 3px)); }
+  .bc-chip.is-r:hover { transform: translate(26px, calc(-50% - 3px)); }
+  .bc-chip:hover { box-shadow: 0 14px 32px rgba(36, 71, 232, .24); }
+  .bc-chip b { font-size: clamp(12.5px, .82vw, 15.5px); font-weight: 600; line-height: 1.15; }
+  .bc-ic { display: grid; place-items: center; flex: none; width: clamp(34px, 2.2vw, 42px); aspect-ratio: 1; border-radius: 50%;
+    background: linear-gradient(140deg, #3d63ff, #1c3bd6); box-shadow: 0 6px 14px rgba(36, 71, 232, .35); }
+  .bc-chip.is-r .bc-ic { background: linear-gradient(140deg, #ff4a57, #d01d2b); box-shadow: 0 6px 14px rgba(229, 35, 50, .32); }
+  .bc-ic svg { width: 54%; height: 54%; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  /* 3-dic-2026: sin entrada escalonada; las categorías aparecen de una vez con el banner (pedido del usuario) */
+}
+@media (min-width: 1200px) and (max-width: 1560px) {
+  .lx-hero-slide.is-shrink .lx-hero-main, .lx-hero-slide.is-shrink .lx-hero-chips { right: 15vw; top: 18%; height: 64%; }
+  .bc-chip { gap: 9px; padding: 5px 15px 5px 5px; }
+  .bc-chip.is-l { transform: translate(calc(-100% - 20px), -50%); }
+  .bc-chip.is-r { transform: translate(20px, -50%); }
+  .bc-chip.is-l:hover { transform: translate(calc(-100% - 20px), calc(-50% - 3px)); }
+  .bc-chip.is-r:hover { transform: translate(20px, calc(-50% - 3px)); }
+}
+/* 3-dic-2026: línea del título en azul MARWA dentro de la parte roja ("*" en el título del banner) */
+.lx-hero-text h1 em .lx-blue { font-style: normal; color: #2447e8; }
+/* 3-dic-2026: el título del banner de MARWOT vuelve al mismo tamaño que el del bodegón (pedido del usuario;
+   el 24-nov se había achicado a clamp(30px, 2.7vw, 45px)) */
+@media (min-width: 1200px) {
+  .pm .lx-hero:not(.lx-light) .lx-hero-text h1 { font-size: clamp(38px, 3.5vw, 66px); }
+}
+/* 3-dic-2026: nombre del personaje en bloque dentro del título del banner ("#" en el título) */
+.lx-hero-text h1 .lx-tag { display: table; margin: 0 0 .2em; padding: .08em .3em .1em; border-radius: .16em; background: #e52332; color: #fff; font-weight: 800; letter-spacing: .01em; line-height: 1; box-shadow: 0 .18em .5em rgba(229, 35, 50, .35); }
+/* 3-dic-2026: título de MARWOT con juego tipográfico (titleNode: 3 diseños, .mt1 / .mt2 / .mt3) */
+.lx-hero-text h1.lx-type { display: flex; flex-direction: column; align-items: flex-start; max-width: none; }
+.lx-type i { display: block; font-style: normal; }
+/* 1 · bloques de resaltado */
+.mt1 { gap: .1em; }
+.mt1 .mt1-name { font-size: 1.28em; font-weight: 800; line-height: .9; letter-spacing: -.03em; color: #fff; margin-bottom: .08em; }
+.mt1 .mt1-row { font-size: .64em; font-weight: 700; line-height: 1.12; letter-spacing: -.01em; color: #fff; }
+.mt1 .mt1-hl { display: inline-block; padding: .02em .28em .08em; border-radius: .12em; background: #2447e8; box-shadow: 0 .25em .7em rgba(36, 71, 232, .45); }
+/* 2 · titular limpio + pincel rojo */
+.mt2 { gap: 0; line-height: 1.02; letter-spacing: -.025em; font-weight: 700; }
+.mt2 .mt2-name { font-size: 1.18em; font-weight: 800; letter-spacing: -.035em; margin-bottom: .04em; }
+.mt2 .mt2-key { position: relative; color: #ff4655; font-weight: 800; padding-bottom: .12em; }
+.mt2 .mt2-key svg { position: absolute; left: -.04em; right: -.06em; bottom: -.04em; width: calc(100% + .1em); height: .26em; }
+/* 3 · píldora + titular gigante con contorno */
+.mt3 { gap: 0; }
+.mt3 .mt3-pill { display: inline-flex; align-items: center; gap: .6em; margin-bottom: .55em; padding: .55em 1.1em; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px;
+  font-size: .27em; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: rgba(255, 255, 255, .06); }
+.mt3 .mt3-pill b { width: .7em; height: .7em; border-radius: 50%; background: #e52332; box-shadow: 0 0 .8em #e52332; }
+.mt3 .mt3-big { font-size: 1.12em; font-weight: 800; line-height: .98; letter-spacing: -.035em; color: #fff; }
+.mt3 .mt3-out { color: transparent; -webkit-text-stroke: 2px #fff; text-shadow: none; }
+/* 3-dic-2026: "necesitas" en contorno blanco con resplandor rojo MARWA (centro blanco + brillo rojo, como el arco del bodegón) */
+.mt3 .mt3-out { -webkit-text-stroke: 2px #fff;
+  filter: drop-shadow(0 0 2px rgba(255, 60, 75, .95)) drop-shadow(0 0 9px rgba(229, 35, 50, .85)) drop-shadow(0 0 24px rgba(229, 35, 50, .5)); }
+.mt2 > i:not(.mt2-name):not(.mt2-key) { font-size: .84em; }
+/* celular: borde del neón más fino y píldora legible */
+@media (max-width: 767px) {
+  .mt3 .mt3-out { -webkit-text-stroke: 1.2px #fff; filter: drop-shadow(0 0 1px #ff2a3a) drop-shadow(0 0 5px rgba(229, 35, 50, .85)) drop-shadow(0 0 12px rgba(229, 35, 50, .45)); }
+  .mt3 .mt3-pill { font-size: 11px; padding: 6px 12px; margin-bottom: 10px; }
+}
+/* 3-dic-2026: diseño 3 en Poppins (tipografía de MARWA) + 3 opciones para "MARWOT te conecta" */
+.lx-hero-text h1.mt3 { font-family: Poppins, sans-serif; }
+.mt3 .mt3-big { font-weight: 800; letter-spacing: -.03em; }
+.mt3 .mt3-top { display: inline-flex; align-items: center; margin-bottom: .45em; font-size: .36em; font-weight: 400; letter-spacing: .005em; line-height: 1; color: rgba(255, 255, 255, .9); }
+.mt3 .mt3-n { font-weight: 700; color: #fff; margin-right: .3em; letter-spacing: .02em; }
+/* 1 · etiqueta roja */
+.mt3 .mt3-top1 { gap: .5em; }
+.mt3 .mt3-tag { padding: .28em .55em .3em; border-radius: .3em; background: #e52332; color: #fff; font-weight: 700; letter-spacing: .04em; box-shadow: 0 0 1.2em rgba(229, 35, 50, .55); }
+/* 2 · línea roja con brillo */
+.mt3 .mt3-line { width: 2.2em; height: .16em; margin-right: .7em; border-radius: 1em; background: linear-gradient(90deg, rgba(255, 90, 100, 0), #ff4a57); box-shadow: 0 0 .6em rgba(229, 35, 50, .9), 0 0 1.4em rgba(229, 35, 50, .5); }
+/* 3 · isotipo MARWA + divisor */
+.mt3 .mt3-top3 svg { width: 2.1em; height: auto; margin-right: .6em; filter: drop-shadow(0 0 .5em rgba(80, 120, 255, .35)); }
+.mt3 .mt3-div { width: 1px; height: 1.3em; margin-right: .7em; background: rgba(255, 255, 255, .35); }
+@media (max-width: 767px) { .mt3 .mt3-top { font-size: 14px; } }
+/* 3-dic-2026: "necesitas" más grande (mismo ancho que "Todo lo que": 1.12em × 1.152) y con más luz roja */
+.mt3 .mt3-big.mt3-out { font-size: 1.29em; line-height: .96; margin-top: .02em;
+  filter: drop-shadow(0 0 2px rgba(255, 70, 85, 1)) drop-shadow(0 0 7px rgba(240, 40, 55, .95)) drop-shadow(0 0 18px rgba(229, 35, 50, .8)) drop-shadow(0 0 40px rgba(229, 35, 50, .55)); }
+@media (max-width: 767px) {
+  .mt3 .mt3-big.mt3-out { filter: drop-shadow(0 0 1px rgba(255, 60, 75, 1)) drop-shadow(0 0 5px rgba(229, 35, 50, .95)) drop-shadow(0 0 14px rgba(229, 35, 50, .6)); }
+}
+/* 3-dic-2026: "MARWOT te conecta" (isotipo) más grande */
+.mt3 .mt3-top { font-size: .46em; margin-bottom: .4em; }
+@media (max-width: 767px) { .mt3 .mt3-top { font-size: 17px; } }
+/* 3-dic-2026: alinear el borde derecho de "MARWOT te conecta" con "Todo lo que" / "necesitas" (medido: .442em) */
+.mt3 .mt3-top { font-size: .442em; }
+@media (max-width: 767px) { .pm .lx-hero .lx-hero-text h1.lx-type.mt3 { font-size: 40px !important; } .mt3 .mt3-top { font-size: .442em; } }
+/* 3-dic-2026: banner 3 — categorías flotando alrededor de MARWOT (sin puntos sobre el arco), cada una con su propio ritmo */
+@media (min-width: 1200px) {
+  .lx-hero-chips.is-float .bc-dot { display: none; }
+  .lx-hero-chips.is-float .bc-chip { animation: bc-float 5.2s ease-in-out infinite; animation-delay: calc(var(--k) * -.9s); }
+  .lx-hero-chips.is-float .bc-chip:nth-of-type(even) { animation-duration: 6.4s; }
+  .lx-hero-chips.is-float .bc-chip.is-l { --tx: calc(-100% - 8px); }
+  .lx-hero-chips.is-float .bc-chip.is-r { --tx: 8px; }
+  .lx-hero-chips.is-float .bc-chip, .lx-hero-chips.is-float .bc-chip:hover { transform: translate(var(--tx), calc(-50% + var(--fy, 0px))) rotate(var(--rot, 0deg)); }
+  .lx-hero-chips.is-float .bc-chip:hover { animation-play-state: paused; }
+}
+@keyframes bc-float {
+  0%, 100% { --fy: 0px; --rot: 0deg; }
+  50% { --fy: -10px; --rot: -1.5deg; }
+}
+@property --fy { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --rot { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+/* 3-dic-2026: banner 3 v3 — categorías como stickers (bloque de color sólido, texto blanco en negrilla, inclinadas;
+   referencia "EN STOCK" del usuario) y escena más grande */
+@media (min-width: 1200px) {
+  .lx-hero-slide.is-shrink:has(.is-float) .lx-hero-main, .lx-hero-slide.is-shrink:has(.is-float) .lx-hero-chips { top: 9%; height: 80%; right: 2vw; }
+  .lx-hero-chips.is-float .bc-chip { gap: 12px; padding: 10px 22px 10px 10px; border: 0; border-radius: 16px; background: #2447e8; color: #fff;
+    box-shadow: 0 14px 30px rgba(36, 71, 232, .35), 0 3px 8px rgba(11, 26, 74, .18); backdrop-filter: none; }
+  .lx-hero-chips.is-float .bc-chip.is-r { background: #e52332; box-shadow: 0 14px 30px rgba(229, 35, 50, .35), 0 3px 8px rgba(11, 26, 74, .18); }
+  .lx-hero-chips.is-float .bc-chip b { font-size: clamp(14px, .98vw, 18px); font-weight: 800; letter-spacing: -.005em; line-height: 1.08; color: #fff; }
+  .lx-hero-chips.is-float .bc-chip .bc-ic, .lx-hero-chips.is-float .bc-chip.is-r .bc-ic { background: #fff; box-shadow: none; }
+  .lx-hero-chips.is-float .bc-chip .bc-ic svg { stroke: #2447e8; }
+  .lx-hero-chips.is-float .bc-chip.is-r .bc-ic svg { stroke: #e52332; }
+  .lx-hero-chips.is-float .bc-chip, .lx-hero-chips.is-float .bc-chip:hover { transform: translate(var(--tx), calc(-50% + var(--fy, 0px))) rotate(calc(var(--tilt, 0deg) + var(--rot, 0deg))); }
+  .lx-hero-chips.is-float .bc-chip:hover { box-shadow: 0 18px 36px rgba(11, 26, 74, .3); }
+}
+@media (min-width: 1200px) and (max-width: 1560px) {
+  .lx-hero-slide.is-shrink:has(.is-float) .lx-hero-main, .lx-hero-slide.is-shrink:has(.is-float) .lx-hero-chips { top: 13%; height: 72%; right: 2vw; }
+  .lx-hero-chips.is-float .bc-chip { gap: 9px; padding: 7px 16px 7px 7px; border-radius: 13px; }
+}
+/* 3-dic-2026: banner 3 — sin franja clara abajo: el piso se funde más largo hacia el fondo */
+@media (min-width: 1200px) {
+  .lx-hero-slide.is-shrink:has(.is-float) .lx-hero-main {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 91%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 91%, transparent 100%); }
+}
+/* 3-dic-2026: las etiquetas del banner 3 quedan quietas (sin flotar); se mantiene solo su inclinación */
+@media (min-width: 1200px) {
+  .lx-hero-chips.is-float .bc-chip { animation: none; --fy: 0px; --rot: 0deg; }
+  .lx-hero-chips.is-float .bc-chip:hover { --fy: -3px; }
+}
+/* 3-dic-2026: banner 3 un poco más a la izquierda (el arco rojo quedaba pegado al borde derecho) */
+@media (min-width: 1200px) {
+  .lx-hero-slide.is-shrink:has(.is-float) .lx-hero-main, .lx-hero-slide.is-shrink:has(.is-float) .lx-hero-chips { right: 5.5vw; }
+}
+/* 3-dic-2026: título del banner 3 (ALIADO_TITLE) */
+.lx-hero-text h1.ma { font-family: Poppins, sans-serif; gap: 0; letter-spacing: -.035em; }
+.ma .ma-tag { display: inline-block; margin: 0 0 .28em .05em; padding: .22em .55em .26em; border-radius: .32em; background: #e52332; color: #fff;
+  font-size: .5em; font-weight: 800; letter-spacing: -.005em; line-height: 1; transform: rotate(-4deg); transform-origin: left center;
+  box-shadow: 0 .35em .8em rgba(229, 35, 50, .35); }
+.ma .ma-l1 { font-size: 1em; font-weight: 700; line-height: 1; color: #0b1a4a; }
+.ma .ma-l2 { position: relative; font-size: 1.42em; font-weight: 800; line-height: 1; padding-bottom: .1em;
+  background: linear-gradient(90deg, #2447e8, #4d8dff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.ma .ma-l2::after { content: ''; position: absolute; left: .04em; right: .12em; bottom: .02em; height: .09em; border-radius: 1em;
+  background: linear-gradient(90deg, #2447e8, #e52332); box-shadow: 0 0 .35em rgba(36, 71, 232, .45); }
+/* 3-dic-2026: banner 3 — "Seis líneas" derecho (sin inclinar) y botón rojo (el banner del bodegón lo lleva azul) */
+.ma .ma-tag { transform: none; }
+.pm .lx-hero-text:has(h1.ma) a { background: #e52332; color: #fff; box-shadow: 0 10px 24px rgba(229, 35, 50, .3); }
+.pm .lx-hero-text:has(h1.ma) a:hover { background: #c81c2a; color: #fff; }
+/* 3-dic-2026: sin la línea de luz bajo "aliado." */
+.ma .ma-l2::after { content: none; }
+.ma .ma-l2 { padding-bottom: .04em; }
+/* 3-dic-2026: "Seis líneas" sin recuadro, solo letras rojas */
+.ma .ma-tag { margin: 0 0 .12em .02em; padding: 0; border-radius: 0; background: none; box-shadow: none; color: #e52332; font-size: .56em; }
+/* 3-dic-2026: 3 estilos para el título del banner 3 */
+.lx-hero-text h1.ma { display: block; }
+/* 1 · número protagonista */
+.lx-type .ma1 { display: flex; align-items: center; gap: .14em; }
+.ma1-n { font-size: 3.1em; font-weight: 800; line-height: .8; letter-spacing: -.06em; color: #e52332; text-shadow: 0 .08em .25em rgba(229, 35, 50, .25); }
+.lx-type .ma1-t { display: flex; flex-direction: column; }
+.ma1 i { display: block; font-style: normal; }
+.ma1-a { font-size: 1em; font-weight: 800; line-height: 1; color: #0b1a4a; }
+.ma1-b { font-size: .62em; font-weight: 600; line-height: 1.15; color: #2447e8; letter-spacing: -.02em; margin-top: .12em; }
+/* 2 · bloque de resaltado */
+.lx-type .ma2 { display: flex; flex-direction: column; align-items: flex-start; gap: .06em; font-weight: 800; color: #0b1a4a; line-height: 1.08; }
+.ma2 i { display: block; font-style: normal; }
+.ma2 b { display: inline-block; margin-left: .05em; padding: 0 .22em .06em; border-radius: .14em; background: #2447e8; color: #fff; box-shadow: 0 .2em .6em rgba(36, 71, 232, .35); }
+/* 3 · contraste de peso */
+.lx-type .ma3 { display: flex; flex-direction: column; align-items: flex-start; color: #0b1a4a; }
+.ma3 i { display: block; font-style: normal; }
+.ma3-a { font-size: .84em; font-weight: 300; line-height: 1.05; letter-spacing: -.02em; }
+.ma3-b { font-size: .98em; font-weight: 800; line-height: 1.02; }
+.ma3-b b { color: #e52332; font-weight: 800; }
+.ma3 .ma3-c { color: #e52332; }
+.ma3-a { font-size: .92em; }
+.ma3-b { font-size: 1.1em; }
+.ma3 .ma3-b.ma3-in { font-size: .98em; }
+.ma3 .ma3-in b { color: #e52332; }
+/* 3-dic-2026: estilo 4 fijo — un poco más pequeño para no tocar el arco, y aire entre "solo" y "aliado." */
+.ma3 .ma3-b.ma3-in { font-size: .9em; }
+.ma3 .ma3-in b { margin-left: .06em; }
+/* 4-dic-2026: banner 3 — sin stickers; las 6 líneas van en una barra de vidrio abajo (pedido del cliente).
+   v2: una sola barra (no 6 cajas) con filo azul → rojo como el arco, montada sobre el piso de la escena,
+   productos recortados sin fondo (linea-*-recorte.png, Vision de macOS) y acentos azul a la izquierda / rojo a la derecha. */
+.lx-hero-cards { display: none; }
+@media (min-width: 1200px) {
+  .lx-hero-slide.has-cards .lx-hero-main { top: 5%; height: 76%; right: 5.5vw;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%); }
+  .lx-hero-cards { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 3; display: block; }
+  .lx-hero-slide:not(.on) .lx-hero-cards { visibility: hidden; }
+  .hc-bar { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 10px; border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .5));
+    border: 1px solid rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 24px 50px rgba(30, 50, 120, .14), inset 0 1px 0 #fff; }
+  /* filo de luz azul → rojo, como el arco detrás de MARWOT */
+  .hc-bar::before { content: ''; position: absolute; left: 28px; right: 28px; top: -1px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, rgba(36, 71, 232, 0), #2447e8 12%, #4d6bff 40%, #e52332 62%, #e52332 88%, rgba(229, 35, 50, 0));
+    box-shadow: 0 0 14px rgba(36, 71, 232, .55), 0 0 14px rgba(229, 35, 50, .35); }
+  .hc-bar::after { content: ''; position: absolute; left: 10%; right: 10%; top: -22px; height: 40px; z-index: -1; pointer-events: none;
+    background: radial-gradient(50% 50% at 30% 50%, rgba(36, 71, 232, .22), transparent), radial-gradient(50% 50% at 70% 50%, rgba(229, 35, 50, .18), transparent); filter: blur(10px); }
+  .hc-card { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 14px 10px 8px; border-radius: 16px;
+    font-family: Poppins, sans-serif; color: #10233f; text-decoration: none; transition: background .3s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .hc-card + .hc-card::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(16, 35, 63, .14), transparent); }
+  .hc-card.is-l:hover { background: rgba(36, 71, 232, .07); }
+  .hc-card.is-r:hover { background: rgba(229, 35, 50, .06); }
+  .hc-img { position: relative; flex: none; width: clamp(56px, 3.6vw, 70px); aspect-ratio: 1; }
+  .hc-img img { object-fit: contain; filter: drop-shadow(0 8px 10px rgba(11, 26, 74, .2)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .hc-card:hover .hc-img img { transform: translateY(-4px) scale(1.06); }
+  .hc-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .hc-t b { font-size: clamp(12.5px, .8vw, 14px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; color: #0b1a4a; transition: color .25s; }
+  .hc-card.is-l:hover .hc-t b { color: #2447e8; }
+  .hc-card.is-r:hover .hc-t b { color: #e52332; }
+  .hc-t small { font-size: clamp(11px, .66vw, 12.5px); font-weight: 400; line-height: 1.3; color: #5a6782; }
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { transform: translateY(-8%); }
+}
+@media (min-width: 1200px) and (max-width: 1700px) {
+  .hc-bar { padding: 8px; border-radius: 20px; }
+  .hc-card { gap: 8px; padding: 8px 10px 8px 6px; }
+  .hc-img { width: 50px; }
+  .hc-t b { font-size: 12.5px; }
+  .hc-t small { font-size: 11px; }
+}
+/* 4-dic-2026: los productos del piso (cable rojo, switch) tocaban la barra; la escena sube y se achica para dejar aire */
+@media (min-width: 1200px) {
+  .lx-hero-slide.has-cards .lx-hero-main { top: 4%; height: 66%; right: 7vw; }
+}
+/* 4-dic-2026: el difuminado de abajo lavaba el cable rojo; ahora solo funde el último 3 % (el fondo de la foto ya casi
+   coincide con el del banner: ~rgb(209,220,245)) */
+@media (min-width: 1200px) {
+  .lx-hero-slide.has-cards .lx-hero-main {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 95.5%, rgba(0,0,0,.5) 98%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 95.5%, rgba(0,0,0,.5) 98%, transparent 100%); }
+}
+/* 4-dic-2026: hero-p-bodegon-marwot-v4.jpg = v3 ampliada hacia abajo con Magnific (2257×1288) para cerrar el aro del piso.
+   Ya no es 2:1: la caja toma la proporción nueva y el fundido de abajo vuelve a ser suave (abajo solo queda piso). */
+@media (min-width: 1200px) {
+  .lx-hero-slide.has-cards .lx-hero-main { aspect-ratio: 2257 / 1288; top: 3%; height: 72%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 88%, transparent 100%); }
+}
+/* 4-dic-2026: hero-p-bodegon-marwot-v5.jpg = v4 ampliada también hacia arriba (2257×1513): el arco ya cierra arriba y no
+   queda pegado al borde del banner. La foto arranca en el borde superior y el fundido de arriba es corto (el arco está al ~12 %). */
+@media (min-width: 1200px) {
+  .lx-hero-slide.has-cards .lx-hero-main { aspect-ratio: 2257 / 1513; top: 0; height: 80%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%); }
+}
+/* 4-dic-2026: banner 3 un poco más a la izquierda */
+@media (min-width: 1200px) {
+  .lx-hero-slide.has-cards .lx-hero-main { right: 10vw; }
+}
+/* ===== 4-dic-2026: variantes de categorías del banner 3 (/tienda?banner=3&cats=N) ===== */
+@media (min-width: 1200px) {
+  /* 2 · bajo el texto: rejilla 3×2 compacta en la columna izquierda; la escena queda sola y más grande */
+  .lx-hero[data-cats="2"] .lx-hero-cards { bottom: auto; top: 71%; }
+  .lx-hero[data-cats="2"] .hc-bar { grid-template-columns: repeat(3, minmax(0, 168px)); gap: 8px; width: max-content; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .lx-hero[data-cats="2"] .hc-bar::before, .lx-hero[data-cats="2"] .hc-bar::after, .lx-hero[data-cats="2"] .hc-card + .hc-card::before { content: none; }
+  .lx-hero[data-cats="2"] .hc-card { padding: 7px 10px 7px 6px; gap: 8px; border-radius: 14px; background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 8px 20px rgba(30, 50, 120, .08); }
+  .lx-hero[data-cats="2"] .hc-card.is-l { box-shadow: inset 3px 0 0 #2447e8, 0 8px 20px rgba(30, 50, 120, .08); }
+  .lx-hero[data-cats="2"] .hc-card.is-r { box-shadow: inset 3px 0 0 #e52332, 0 8px 20px rgba(30, 50, 120, .08); }
+  .lx-hero[data-cats="2"] .hc-img { width: 40px; }
+  .lx-hero[data-cats="2"] .hc-t b { font-size: 12.5px; }
+  .lx-hero[data-cats="2"] .hc-t small { display: none; }
+  .pm .lx-hero[data-cats="2"]:has(.lx-hero-slide.on.has-cards) .lx-hero-text { transform: translateY(-20%); }
+  .lx-hero[data-cats="2"] .lx-hero-slide.has-cards .lx-hero-main { top: 4%; height: 90%; }
+
+  /* 3 · sin caja: los productos se paran sobre una línea de luz azul → rojo (como un estante de luz) */
+  .lx-hero[data-cats="3"] .hc-bar { padding: 0 0 18px; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .lx-hero[data-cats="3"] .hc-bar::before { top: auto; bottom: 0; left: 4%; right: 4%; height: 2px; }
+  .lx-hero[data-cats="3"] .hc-bar::after { top: auto; bottom: -18px; height: 36px; }
+  .lx-hero[data-cats="3"] .hc-card { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 6px 8px; }
+  .lx-hero[data-cats="3"] .hc-card + .hc-card::before { content: none; }
+  .lx-hero[data-cats="3"] .hc-img { width: clamp(70px, 4.6vw, 92px); }
+  .lx-hero[data-cats="3"] .hc-img img { filter: drop-shadow(0 12px 10px rgba(11, 26, 74, .22)); }
+  .lx-hero[data-cats="3"] .hc-t { align-items: center; }
+  .lx-hero[data-cats="3"] .hc-t small { display: none; }
+  .lx-hero[data-cats="3"] .hc-card:hover { background: none; }
+  .lx-hero[data-cats="3"] .lx-hero-cards { bottom: 78px; }
+
+  /* 4 · base del banner: franja de vidrio a todo lo ancho, pegada abajo; los productos salen por encima del borde */
+  .lx-hero[data-cats="4"] .lx-hero-cards { bottom: 0; }
+  .lx-hero[data-cats="4"] .hc-bar { padding: 0 0 14px; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .lx-hero[data-cats="4"] .lx-hero-cards::before { content: ''; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 0; height: 92px; z-index: -1;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .85)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 -14px 40px rgba(30, 50, 120, .08); }
+  .lx-hero[data-cats="4"] .hc-bar::before { content: none; }
+  .lx-hero[data-cats="4"] .lx-hero-cards::after { content: ''; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 92px; height: 2px;
+    background: linear-gradient(90deg, rgba(36, 71, 232, 0), #2447e8 15%, #4d6bff 42%, #e52332 60%, #e52332 85%, rgba(229, 35, 50, 0)); box-shadow: 0 0 14px rgba(36, 71, 232, .5), 0 0 14px rgba(229, 35, 50, .35); }
+  .lx-hero[data-cats="4"] .hc-bar::after { content: none; }
+  .lx-hero[data-cats="4"] .hc-card { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 0 8px; }
+  .lx-hero[data-cats="4"] .hc-card + .hc-card::before { top: auto; bottom: 14px; height: 48px; }
+  .lx-hero[data-cats="4"] .hc-img { width: clamp(64px, 4.2vw, 84px); margin-bottom: -6px; }
+  .lx-hero[data-cats="4"] .hc-t { align-items: center; }
+  .lx-hero[data-cats="4"] .hc-t small { display: none; }
+  .lx-hero[data-cats="4"] .hc-card:hover { background: none; }
+  .lx-hero[data-cats="4"]:has(.lx-hero-slide.on.has-cards) .lx-hero-dots { bottom: 2px; z-index: 4; }
+  .lx-hero[data-cats="4"] .lx-hero-slide.has-cards .lx-hero-main { height: 85%; }
+  .lx-hero[data-cats="4"] .hc-bar { padding-bottom: 22px; }
+}
+/* 4-dic-2026: banner 3 (cats=3) — íconos en círculo azul (izquierda) / rojo (derecha) en vez de fotos */
+@media (min-width: 1200px) {
+  .hc-ic { display: grid; place-items: center; flex: none; width: clamp(54px, 3.5vw, 66px); aspect-ratio: 1; border-radius: 50%;
+    background: linear-gradient(140deg, #3d63ff, #1c3bd6); box-shadow: 0 10px 22px rgba(36, 71, 232, .32), inset 0 1px 0 rgba(255, 255, 255, .35);
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+  .hc-card.is-r .hc-ic { background: linear-gradient(140deg, #ff4a57, #d01d2b); box-shadow: 0 10px 22px rgba(229, 35, 50, .3), inset 0 1px 0 rgba(255, 255, 255, .35); }
+  .hc-ic svg { width: 48%; height: 48%; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .hc-card:hover .hc-ic { transform: translateY(-4px); }
+  .lx-hero[data-cats="3"] .hc-card { gap: 10px; }
+}
+/* ===== 4-dic-2026: banner 3 responsive (tablet y celular) =====
+   Las categorías (íconos en círculo + nombre sobre la línea de luz) también se muestran fuera de computador. */
+@media (max-width: 1199px) {
+  .lx-hero-cards { position: absolute; left: 0; right: 0; z-index: 3; display: block; }
+  .lx-hero-slide:not(.on) .lx-hero-cards { visibility: hidden; }
+  .hc-bar { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 0 12px; }
+  .hc-bar::before { content: ''; position: absolute; left: 4%; right: 4%; bottom: 0; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(36, 71, 232, 0), #2447e8 12%, #4d6bff 40%, #e52332 62%, #e52332 88%, rgba(229, 35, 50, 0));
+    box-shadow: 0 0 12px rgba(36, 71, 232, .5), 0 0 12px rgba(229, 35, 50, .3); }
+  .hc-card { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 4px 2px; text-align: center; text-decoration: none; font-family: Poppins, sans-serif; }
+  .hc-ic { display: grid; place-items: center; width: 48px; aspect-ratio: 1; border-radius: 50%;
+    background: linear-gradient(140deg, #3d63ff, #1c3bd6); box-shadow: 0 8px 18px rgba(36, 71, 232, .3), inset 0 1px 0 rgba(255, 255, 255, .35); }
+  .hc-card.is-r .hc-ic { background: linear-gradient(140deg, #ff4a57, #d01d2b); box-shadow: 0 8px 18px rgba(229, 35, 50, .28), inset 0 1px 0 rgba(255, 255, 255, .35); }
+  .hc-ic svg { width: 48%; height: 48%; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .hc-t b { display: block; font-size: 12px; font-weight: 700; line-height: 1.15; color: #0b1a4a; }
+  .hc-t small { display: none; }
+}
+/* tablet (768–1199): la escena arriba y centrada, el texto debajo y las categorías abajo */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .lx-hero-slide.has-cards .lx-hero-main { left: 50% !important; right: auto; top: 2%; bottom: auto; height: 52%; aspect-ratio: 2257 / 1513; transform: translateX(-50%);
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%); }
+  .lx-hero-cards { bottom: 66px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { position: absolute; left: 0; right: 0; top: auto; bottom: 150px; transform: none; }
+}
+/* tablet horizontal: escena a la derecha como en computador */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: landscape) {
+  .lx-hero-slide.has-cards .lx-hero-main { left: auto !important; right: 2vw; top: 2%; height: 72%; transform: none;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { transform: translateY(-14%); }
+}
+/* celular: foto vertical de MARWOT arriba, texto subido y la fila de categorías antes de los puntos */
+@media (max-width: 767px) {
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { bottom: 150px; }
+  .lx-hero-cards { bottom: 52px; padding: 0 10px; }
+  .hc-ic { width: 40px; }
+  .hc-t b { font-size: 10px; letter-spacing: -.01em; }
+  .hc-card { gap: 5px; }
+}
+/* 4-dic-2026: celular — 6 nombres no caben en una fila: rejilla 3×2 de chips (ícono + nombre) */
+@media (max-width: 767px) {
+  .hc-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-bottom: 10px; }
+  .hc-card { flex-direction: row; justify-content: flex-start; gap: 6px; padding: 4px; text-align: left; border-radius: 999px;
+    background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .9); }
+  .hc-ic { width: 30px; flex: none; box-shadow: 0 4px 10px rgba(36, 71, 232, .25); }
+  .hc-card.is-r .hc-ic { box-shadow: 0 4px 10px rgba(229, 35, 50, .22); }
+  .hc-t b { font-size: 10.5px; line-height: 1.1; }
+  .lx-hero-cards { bottom: 46px; }
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { bottom: 140px; }
+}
+/* tablet vertical: escena un poco más pequeña para que el título no la toque */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .lx-hero-slide.has-cards .lx-hero-main { height: 47%; }
+}
+/* 4-dic-2026: celular — chips más compactos y más aire entre el botón y la rejilla */
+@media (max-width: 767px) {
+  .hc-bar { gap: 5px; }
+  .hc-card { gap: 5px; padding: 3px 6px 3px 3px; }
+  .hc-ic { width: 26px; }
+  .hc-t { min-width: 0; }
+  .hc-t b { font-size: clamp(9px, 2.6vw, 10.5px); letter-spacing: -.015em; overflow-wrap: anywhere; }
+  .lx-hero-cards { bottom: 44px; }
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { bottom: 158px; }
+}
+/* 4-dic-2026: celular — en vez de rejilla (partía "Metalmecánica"), una fila de chips que se desliza con el dedo */
+@media (max-width: 767px) {
+  .lx-hero-cards { padding: 0; bottom: 46px; }
+  .hc-bar { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 16px 12px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); }
+  .hc-bar::-webkit-scrollbar { display: none; }
+  .hc-bar::before { left: 16px; right: 16px; position: absolute; }
+  .hc-card { flex: none; scroll-snap-align: start; padding: 4px 12px 4px 4px; }
+  .hc-ic { width: 28px; }
+  .hc-t b { font-size: 11.5px; white-space: nowrap; overflow-wrap: normal; letter-spacing: -.01em; }
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { bottom: 120px; }
+}
+/* 4-dic-2026: portátiles bajos (≤ 820 px de alto): el botón tocaba los íconos; texto más arriba e íconos más pequeños */
+@media (min-width: 1200px) and (max-height: 820px) {
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { transform: translateY(-17%); }
+  .lx-hero[data-cats="3"] .lx-hero-cards { bottom: 64px; }
+  .lx-hero[data-cats="3"] .hc-ic { width: 46px; }
+  .lx-hero[data-cats="3"] .hc-card { gap: 6px; }
+  .lx-hero-slide.has-cards .lx-hero-main { height: 76%; }
+}
+@media (min-width: 1200px) and (max-height: 820px) {
+  .pm .lx-hero:has(.lx-hero-slide.on.has-cards) .lx-hero-text { transform: translateY(-24%); }
+  .lx-hero[data-cats="3"] .lx-hero-cards { bottom: 54px; }
+  .lx-hero[data-cats="3"]:has(.lx-hero-slide.on.has-cards) .lx-hero-dots { bottom: 16px; }
+}
+/* 4-dic-2026: sin la línea de luz azul → rojo bajo las categorías del banner 3 (pedido de la usuaria), en todos los tamaños */
+.lx-hero-cards .hc-bar::before, .lx-hero-cards .hc-bar::after,
+.lx-hero[data-cats] .lx-hero-cards .hc-bar::before, .lx-hero[data-cats] .lx-hero-cards .hc-bar::after { content: none !important; display: none !important; }

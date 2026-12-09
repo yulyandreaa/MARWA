@@ -2,6 +2,7 @@ import './home.css';
 import './premium.css';
 import './home-v3.css';
 import './best-sellers.css';
+import './best-seller-banners.css';
 import './responsive-type.css';
 import './video-hero.css';
 import {PmFooter, PmSiteHeader} from '@/components/premium/SiteChrome';

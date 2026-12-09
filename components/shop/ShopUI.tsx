@@ -16,6 +16,7 @@ import {useHydrated} from '@/lib/persist';
 import {useSettings} from '@/lib/settings';
 import {WhatsAppButton} from '@/components/WhatsAppButton';
 import {money, priceText} from '@/lib/format';
+import {displayName} from '@/data/productColors';
 
 export function ProductImage({src, alt, sizes, quality, priority}: {src: string; alt: string; sizes: string; quality?: number; priority?: boolean}) {
   return <Image src={src} alt={alt} fill sizes={sizes} quality={quality} priority={priority} unoptimized={src.startsWith('data:')}/>;
@@ -343,7 +344,7 @@ export function MarwaCard({p, badge = false, fav = false, sizes = '(max-width: 7
           {label}
         </small>
       )}
-      <h3><a href={href} {...tab}>{p.name}</a></h3>
+      <h3><a href={href} {...tab}>{displayName(p)}</a></h3>
       <p>{p.description}</p>
       {pending
         ? <div className="lx-best-price is-pending"><b>Precio por confirmar</b></div>

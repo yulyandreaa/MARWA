@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState, type MouseEvent} from 'react';
 import {categories, categoryName, type CategoryId, type Product} from '@/data/shopSeed';
 import {allCatalogPage, categoryPages, type CategoryPageInfo} from '@/data/catalogRefs';
 import {isOnOffer, useProducts} from '@/lib/shop';
@@ -200,6 +200,35 @@ function Listing({cat, list, search, sub}: {cat: Scope; list: Product[]; search:
   const [sort, setSort] = useState<Sort>('recomendados');
   const [drawer, setDrawer] = useState(false);
   const [limit, setLimit] = useState(PAGE);
+
+  /* 7-dic-2026 · Al abrir un producto y volver atrás, la lista vuelve como estaba: cuántos productos
+     se habían cargado con "Ver más", filtros, orden y la posición en la página (antes volvía a 20 y arriba). */
+  const memoKey = `marwa.listado:${cat}|${sub}|${typeof window !== 'undefined' ? window.location.search : ''}`;
+  const restored = useRef(false);
+  const [restoreY, setRestoreY] = useState<number | null>(null);
+  const remember = (e: MouseEvent<HTMLDivElement>) => {
+    if (!(e.target as HTMLElement).closest('a[href^="/tienda/producto/"]')) return;
+    try { sessionStorage.setItem(memoKey, JSON.stringify({tipo, checked, sort, limit, y: window.scrollY})); } catch {}
+  };
+  useEffect(() => {
+    if (restored.current || !list.length) return;
+    restored.current = true;
+    try {
+      const raw = sessionStorage.getItem(memoKey);
+      if (!raw) return;
+      sessionStorage.removeItem(memoKey);
+      const m = JSON.parse(raw) as {tipo: string; checked: Record<string, string[]>; sort: Sort; limit: number; y: number};
+      setTipo(m.tipo); setChecked(m.checked ?? {}); setSort(m.sort); setLimit(Math.max(PAGE, m.limit)); setRestoreY(m.y);
+    } catch {}
+  }, [list.length, memoKey]);
+  useEffect(() => {
+    if (restoreY === null) return;
+    const go = () => window.scrollTo({top: restoreY, behavior: 'auto'});
+    /* se repite mientras cargan las fotos para que la altura de la página ya sea la final */
+    const timers = [0, 120, 400, 900].map(t => window.setTimeout(go, t));
+    return () => timers.forEach(clearTimeout);
+  }, [restoreY]);
+
   useEffect(() => {
     document.body.style.overflow = drawer ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -360,7 +389,7 @@ function Listing({cat, list, search, sub}: {cat: Scope; list: Product[]; search:
           )}
 
           {visible.length ? (
-            <div className="cx-grid">{visible.map(p => <MarwaCard key={p.id} p={p} fav sizes="(max-width: 760px) 46vw, 320px"/>)}</div>
+            <div className="cx-grid" onClickCapture={remember}>{visible.map(p => <MarwaCard key={p.id} p={p} fav sizes="(max-width: 760px) 46vw, 320px"/>)}</div>
           ) : (
             <div className="pc-empty">
               <b>{list.length ? 'Ningún producto coincide con los filtros' : search ? 'No encontramos productos' : 'Muy pronto en la tienda'}</b>

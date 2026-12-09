@@ -3,11 +3,13 @@
 import Image from 'next/image';
 import {useEffect, useRef, useState} from 'react';
 import {Icon} from '@/components/premium/Icons';
-import {MarwaCard, ProductImage} from '@/components/shop/ShopUI';
+import {MarwaCard} from '@/components/shop/ShopUI';
 import {categories} from '@/data/shopSeed';
 import {useProducts} from '@/lib/shop';
 import {mapDots, mapHub, mapNodes, mapSize} from '@/data/colombiaMap';
 import {BEST_SELLER_IDS} from '@/data/bestSellers';
+import {BEST_SELLER_BANNERS} from '@/data/bestSellerBanners';
+import {BestSellerBannerCard} from '@/components/premium/BestSellerBanners';
 import {LOGO_BARS, LOGO_VB, LOGO_WORD} from '@/data/logoMarwa';
 
 /**
@@ -541,10 +543,12 @@ export function HvAbout() {
   );
 }
 
-/* 5a · Lo más vendido en MARWA (pedido expreso del cliente, 19-nov-2026): mismas tarjetas y mismos productos que la tienda. */
+/* 5a · Lo más vendido en MARWA (pedido expreso del cliente, 19-nov-2026).
+   9-dic-2026: el cliente cambió las tarjetas blancas por banners verticales con movimiento (referencia Unipars),
+   uno por línea, sin descuentos. Datos en data/bestSellerBanners.ts; la tienda sigue usando BEST_SELLER_IDS. */
 export function HvBestSellers() {
   const products = useProducts();
-  const list = BEST_SELLER_IDS.map(id => products.find(p => p.id === id && p.visible)).filter(Boolean) as ReturnType<typeof useProducts>;
+  const list = BEST_SELLER_BANNERS.filter(b => !b.hidden && products.some(p => p.id === b.id && p.visible));
   const track = useRef<HTMLDivElement>(null);
   const move = (dir: 1 | -1) => { // avanza de a UNA tarjeta (ancho de la tarjeta + espacio entre tarjetas)
     const t = track.current; const card = t?.firstElementChild as HTMLElement | null; if (!t || !card) return;
@@ -558,20 +562,8 @@ export function HvBestSellers() {
           <h2 id="hv-best-title" className="lx-lines-title">Lo más vendido en <em>MARWA</em></h2>
         </header>
         <div className="pm-carousel">
-          <div className="pm-products" ref={track}>
-            {/* tarjeta liviana solo para la página de inicio (referencia del usuario): línea, foto, nombre y "Ver producto" */}
-            {list.map(p => {
-              const line = categories.find(c => c.id === p.category)?.name ?? '';
-              const href = `/tienda/producto/${p.id}`;
-              return (
-                <a key={p.id} className="hv-pcard" href={href} target="_blank" rel="noopener">
-                  <span className="hv-pcard-line">{line}</span>
-                  <span className="hv-pcard-img"><ProductImage src={p.image} alt="" sizes="(max-width: 760px) 70vw, 300px"/></span>
-                  <b className="hv-pcard-name">{p.name}</b>
-                  <span className="hv-pcard-go">Ver producto <Icon name="arrow"/></span>
-                </a>
-              );
-            })}
+          <div className={`pm-products vb-track${list.length < 3 ? ' vb-single' : ''}`} ref={track}>
+            {list.map(b => <BestSellerBannerCard key={b.id} b={b}/>)}
           </div>
           <button className="pm-arrow prev" onClick={() => move(-1)} aria-label="Anteriores"><Icon name="chevron"/></button>
           <button className="pm-arrow next" onClick={() => move(1)} aria-label="Siguientes"><Icon name="chevron"/></button>

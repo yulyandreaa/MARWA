@@ -1439,3 +1439,32 @@ footer.mf { padding: 0; background: #10233f; color: #c3c9e0; }
   .pc-hero.is-studio.is-dark::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(3, 23, 55, .85) 0%, rgba(3, 23, 55, .55) 45%, rgba(3, 23, 55, 0) 70%); }
   .pc-hero.is-studio:not(.is-dark)::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .6) 45%, rgba(255, 255, 255, 0) 70%); }
 }
+
+/* 7-dic-2026: columna derecha de la ficha más compacta (dejaba mucho blanco bajo la foto).
+   Textos de "Ficha técnica" y "¿Dudas con esta referencia?" en una sola línea, menos aire entre cajas. */
+@media (min-width: 1024px) {
+  .pp-side { gap: 12px; }
+  .pp-side .pp-box { padding: 16px; }
+  .pp-side .pp-sheet { gap: 10px; }
+  .pp-side .pp-sheet-ico { width: 32px; height: 32px; }
+  .pp-side .pp-sheet-ico svg { width: 17px; height: 17px; }
+  .pp-side .pp-sheet-text b, .pp-advisor b { font-size: 13px; white-space: nowrap; }
+  .pp-side .pp-sheet-text small, .pp-advisor span { font-size: 12px; white-space: nowrap; }
+  .pp-advisor { gap: 10px; margin-top: 12px; }
+  .pp-advisor span { flex: 1; min-width: 0; }
+  .pp-advisor > svg:first-child { width: 32px; height: 18px; }
+  .pp-login { margin-top: 12px; padding-top: 12px; font-size: 12.5px; }
+}
+
+/* 7-dic-2026: selector de color (productos unificados, data/productColors.ts) con el mismo estilo de las opciones */
+.pp-colors button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #c7ccd8; border-radius: 6px;
+  background: #fff; font: inherit; font-size: 13px; color: var(--pc-ink); cursor: pointer; }
+.pp-colors button:hover { border-color: var(--blue); }
+.pp-colors button.on { border: 2px solid var(--blue); padding: 7px 13px; cursor: default; }
+.pp-colors button i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
+.pp-variant + .pp-variant { margin-top: 16px; }
+/* 7-dic-2026: selector de color más liviano — círculo protagonista y nombre pequeño debajo */
+.pp-colors { gap: 10px; }
+.pp-colors button { flex-direction: column; gap: 5px; min-width: 56px; padding: 8px 8px 6px; border-color: #dde1ea; font-size: 11.5px; color: var(--pc-muted); }
+.pp-colors button.on { padding: 7px 7px 5px; color: var(--pc-ink); font-weight: 600; }
+.pp-colors button i { width: 24px; height: 24px; }

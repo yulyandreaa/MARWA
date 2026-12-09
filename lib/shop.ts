@@ -3,6 +3,7 @@
 import {read, usePersisted, write} from './persist';
 import {seedProducts, type Product} from '@/data/shopSeed';
 import {demoSeller} from '@/data/demoAccounts';
+import {colorGroups, hiddenColorIds} from '@/data/productColors';
 import {readSettings, shippingCost} from './settings';
 
 const K = {
@@ -123,6 +124,75 @@ if (typeof window !== 'undefined') {
       localStorage.setItem(K.products, JSON.stringify(list));
     }
     localStorage.setItem(VIEWS_FLAG, '1');
+  } catch {}
+}
+
+/* 7-dic-2026 · Una sola vez por navegador: fotos que el cliente pidió quitar (2.ª del cable UTP flexible Cat 6,
+   carrete azul de lado; 3.ª del plug FTP Cat 6A, repetida con la 1.ª; 2.ª del jack keystone Cat 6 azul, acercamiento). Se quitan también de los productos ya
+   guardados en el navegador. Al agregar fotos a la lista, subir la versión del flag. */
+const DROP_PHOTOS_FLAG = 'marwa.catalog-quitar-fotos.v3';
+const DROP_PHOTOS: Record<string, string[]> = {
+  'cable-utp-flexible-cat-6-multifilamento': ['/assets/productos/cable-utp-flexible-cat-6-multifilamento-2.jpg'],
+  'plug-rj45-ftp-cat-6a-blindado': ['/assets/productos/plug-rj45-ftp-cat-6a-blindado-3.jpg'],
+  'jack-keystone-cat-6-azul': ['/assets/productos/jack-keystone-cat-6-azul-2.jpg'],
+};
+if (typeof window !== 'undefined') {
+  try {
+    const raw = localStorage.getItem(K.products);
+    if (raw && !localStorage.getItem(DROP_PHOTOS_FLAG)) {
+      const list = (JSON.parse(raw) as Product[]).map(p => {
+        const drop = DROP_PHOTOS[p.id];
+        return drop && p.gallery?.some(g => drop.includes(g)) ? {...p, gallery: p.gallery.filter(g => !drop.includes(g))} : p;
+      });
+      localStorage.setItem(K.products, JSON.stringify(list));
+    }
+    localStorage.setItem(DROP_PHOTOS_FLAG, '1');
+  } catch {}
+}
+
+/* 7-dic-2026 · Una sola vez por navegador: los colores que se unificaron en un solo producto
+   (data/productColors.ts) se ocultan de los listados; se eligen desde el selector de color de la ficha. */
+const COLOR_GROUPS_FLAG = 'marwa.catalog-colores-unificados.v5';
+if (typeof window !== 'undefined') {
+  try {
+    const raw = localStorage.getItem(K.products);
+    if (raw && !localStorage.getItem(COLOR_GROUPS_FLAG)) {
+      // además el rojo toma los mismos textos del azul (1 Gbps, 250 MHz) en vez de "Igual al azul a la vista"
+      const list = (JSON.parse(raw) as Product[]).map(p => {
+        // v3: fotos del grupo desde el catálogo (cada color con sus fotos; se quitó la foto borrosa del rojo)
+        // v4: el rojo viene en bolsa como el azul (solo cambia el color)
+        // v5: botas RJ45 unificadas (gris principal, se llama "... gris" para que el carrito diga el color)
+        const seedMain = colorGroups.some(g => g.main === p.id) && seedProducts.find(s => s.id === p.id);
+        if (seedMain) return {...p, name: seedMain.name, description: seedMain.description, image: seedMain.image, gallery: seedMain.gallery}; // "Disponible en azul y rojo."
+        if (!hiddenColorIds.includes(p.id)) return p;
+        const seed = seedProducts.find(s => s.id === p.id);
+        return {...p, visible: false, ...(seed ? {description: seed.description, features: seed.features, image: seed.image, gallery: seed.gallery, unit: seed.unit, specs: seed.specs} : {})};
+      });
+      localStorage.setItem(K.products, JSON.stringify(list));
+    }
+    localStorage.setItem(COLOR_GROUPS_FLAG, '1');
+  } catch {}
+}
+
+/* 7-dic-2026 · Una sola vez por navegador: productos a los que se les cambió la foto principal
+   (splitters 1x8 y 1x16: ahora la de la etiqueta MARWA). Solo si el vendedor no cambió las fotos desde el panel.
+   Al agregar productos a la lista, subir la versión del flag. */
+const MAIN_PHOTO_FLAG = 'marwa.catalog-foto-principal.v2';
+const MAIN_PHOTO_IDS = ['splitter-plc-tipo-tubo-1x8-sc-apc', 'splitter-plc-tipo-tubo-1x16-sc-apc'];
+if (typeof window !== 'undefined') {
+  try {
+    const raw = localStorage.getItem(K.products);
+    if (raw && !localStorage.getItem(MAIN_PHOTO_FLAG)) {
+      const list = (JSON.parse(raw) as Product[]).map(p => {
+        const seed = MAIN_PHOTO_IDS.includes(p.id) && seedProducts.find(s => s.id === p.id);
+        if (!seed) return p;
+        const same = (a: string[], b: string[]) => a.length === b.length && a.every(x => b.includes(x));
+        const fotos = [p.image, ...(p.gallery ?? [])], fotosSeed = [seed.image, ...(seed.gallery ?? [])];
+        return same(fotos, fotosSeed) ? {...p, image: seed.image, gallery: seed.gallery} : p;
+      });
+      localStorage.setItem(K.products, JSON.stringify(list));
+    }
+    localStorage.setItem(MAIN_PHOTO_FLAG, '1');
   } catch {}
 }
 

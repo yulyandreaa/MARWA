@@ -6,6 +6,7 @@ import {useRouter} from 'next/navigation';
 import {useEffect, useMemo, useRef, useState, type MouseEvent} from 'react';
 import {categories, categoryName, type Product} from '@/data/shopSeed';
 import {categoryPages} from '@/data/catalogRefs';
+import {colorGroupOf, displayName} from '@/data/productColors';
 import {addToCart, isOnOffer, isPricePending, usePilotActive, useProducts, useSessionUser} from '@/lib/shop';
 import {useReviews} from '@/lib/reviews';
 import {date, fileSize, money, openFile, priceText} from '@/lib/format';
@@ -40,6 +41,9 @@ export function ProductDetail({product}: {product: Product}) {
   const max = Math.max(1, product.stock);
   const offer = isOnOffer(product);
   const average = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
+  const group = colorGroupOf(product.id);
+  const color = group?.options.find(o => o.id === product.id);
+  const title = displayName(product);
   const ask = waLink(`Hola MARWA, tengo una pregunta sobre: ${product.name} (Ref. ${product.sku}).`);
 
   const sections = [
@@ -116,7 +120,7 @@ export function ProductDetail({product}: {product: Product}) {
     <div className="pp">
       <div className={`pp-subnav${subnav ? ' show' : ''}`}>
         <div className="pc-wrap">
-          <b>{product.name}</b>
+          <b>{title}</b>
           <nav aria-label="Secciones del producto">
             {sections.map(s => <button key={s.id} className={active === s.id ? 'on' : ''} onClick={() => go(s.id)}>{s.label}</button>)}
           </nav>
@@ -125,7 +129,7 @@ export function ProductDetail({product}: {product: Product}) {
 
       <nav className="pc-wrap pc-crumbs" aria-label="Ruta">
         <Link href="/">Inicio</Link><span>/</span><Link href="/tienda">Tienda</Link><span>/</span>
-        <Link href={`/tienda?categoria=${product.category}`}>{categoryName(product.category)}</Link><span>/</span><b>{product.name}</b>
+        <Link href={`/tienda?categoria=${product.category}`}>{categoryName(product.category)}</Link><span>/</span><b>{title}</b>
       </nav>
 
       <section className="pc-wrap pp-card pp-top" ref={top}>
@@ -141,7 +145,7 @@ export function ProductDetail({product}: {product: Product}) {
             {product.badge && <em>{product.badge}</em>}
             <Link href={`/tienda?categoria=${product.category}`}>{product.specs?.tipo ?? categoryName(product.category)} {product.specs?.Marca ?? 'MARWA'}</Link>
           </p>
-          <h1>{product.name}</h1>
+          <h1>{title}</h1>
           {reviews.length > 0 && (
             <button className="pp-rating" onClick={() => go('opiniones')}>{average.toFixed(1)} <Stars value={average}/> ({reviews.length})</button>
           )}
@@ -156,6 +160,22 @@ export function ProductDetail({product}: {product: Product}) {
             <ul className="pp-pay">
               <li>PSE</li><li>Nequi</li><li>Tarjeta débito</li><li>Tarjeta crédito</li>
             </ul>
+          )}
+
+          {group && color && (
+            <div className="pp-variant">
+              <p>Color: <b>{color.name}</b></p>
+              <div className="pp-chips pp-colors" role="radiogroup" aria-label="Color">
+                {group.options.map(o => (
+                  <button
+                    key={o.id} type="button" role="radio" aria-checked={o.id === product.id} className={o.id === product.id ? 'on' : ''}
+                    onClick={() => o.id !== product.id && router.replace(`/tienda/producto/${o.id}`, {scroll: false})}
+                  >
+                    <i style={{background: o.hex}} aria-hidden="true"/>{o.name}
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
 
           <div className="pp-variant">
@@ -314,6 +334,9 @@ function Gallery({product}: {product: Product}) {
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
   const many = slides.length > 1;
+  /* 7-dic-2026: en los productos con colores la columna de miniaturas se ve siempre (aunque haya una sola foto),
+     para que la ficha de cada color quede igual al cambiar con el selector. */
+  const thumbs = many || !!colorGroupOf(product.id);
 
   const goTo = (i: number, smooth = true) => {
     const el = track.current;
@@ -335,8 +358,8 @@ function Gallery({product}: {product: Product}) {
   };
 
   return (
-    <div className={`pp-gallery${many ? '' : ' single'}`}>
-      {many && (
+    <div className={`pp-gallery${thumbs ? '' : ' single'}`}>
+      {thumbs && (
         <div className="pp-thumbs" role="tablist" aria-label="Fotos del producto">
           {slides.map((src, i) => (
             <button

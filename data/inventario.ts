@@ -166,9 +166,7 @@ export const inventoryProducts: Product[] = [
       "Color": "Azul",
       "Medida": "305 m"
     },
-    "gallery": [
-      "/assets/productos/cable-utp-flexible-cat-6-multifilamento-2.jpg"
-    ],
+    "gallery": [],
     "datasheet": {
       "name": "MARWA_Ficha_Cable_UTP_Cat6_Multifilar_Flexible.pdf",
       "url": "/fichas/marwa-ficha-utp-cat-6-multifilar-flex.pdf",
@@ -307,7 +305,6 @@ export const inventoryProducts: Product[] = [
     },
     "gallery": [
       "/assets/productos/plug-rj45-ftp-cat-6a-blindado-2.jpg",
-      "/assets/productos/plug-rj45-ftp-cat-6a-blindado-3.jpg",
       "/assets/productos/plug-rj45-ftp-cat-6a-blindado-4.jpg"
     ],
     "datasheet": {
@@ -321,7 +318,7 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-010",
     "name": "Jack keystone Cat 6 azul",
     "category": "cableado",
-    "description": "Jack keystone Cat 6 azul de MARWA para la línea de cableado estructurado. 1 Gbps, 250 MHz, azul.",
+    "description": "Jack keystone Cat 6 de MARWA para la línea de cableado estructurado. 1 Gbps, 250 MHz. Disponible en azul y rojo.",
     "image": "/assets/productos/jack-keystone-cat-6-azul-1.jpg",
     "features": [
       "1 Gbps",
@@ -341,7 +338,6 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/jack-keystone-cat-6-azul-2.jpg",
       "/assets/productos/jack-keystone-cat-6-azul-3.jpg",
       "/assets/productos/jack-keystone-cat-6-azul-4.jpg"
     ],
@@ -356,25 +352,26 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-011",
     "name": "Jack keystone Cat 6 rojo",
     "category": "cableado",
-    "description": "Jack keystone Cat 6 rojo de MARWA para la línea de cableado estructurado. Igual al azul a la vista, rojo.",
-    "image": "/assets/productos/jack-keystone-cat-6-rojo-1.jpg",
+    "description": "Jack keystone Cat 6 rojo de MARWA para la línea de cableado estructurado. 1 Gbps, 250 MHz, rojo.",
+    "image": "/assets/productos/jack-keystone-cat-6-rojo-2.jpg",
     "features": [
-      "Igual al azul a la vista",
+      "1 Gbps",
+      "250 MHz",
       "Rojo"
     ],
     "price": 0,
-    "unit": "unidad",
+    "unit": "bolsa",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Accesorios pasivos",
       "categoria": "Cat. 6",
+      "presentacion": "Bolsa",
       "Marca": "MARWA",
-      "Color": "Rojo"
+      "Color": "Rojo",
+      "Contenido": "1"
     },
-    "gallery": [
-      "/assets/productos/jack-keystone-cat-6-rojo-2.jpg"
-    ],
+    "gallery": [],
     "datasheet": {
       "name": "MARWA_Ficha_Jack_Keystone_Cat6.pdf",
       "url": "/fichas/marwa-ficha-keystone-cat6.pdf",
@@ -441,9 +438,9 @@ export const inventoryProducts: Product[] = [
   {
     "id": "bota-o-capuchon-para-rj45",
     "sku": "MW-014",
-    "name": "Bota o capuchón para RJ45",
+    "name": "Bota o capuchón para RJ45 gris",
     "category": "cableado",
-    "description": "Bota o capuchón para RJ45 de MARWA para la línea de cableado estructurado. Gris.",
+    "description": "Bota o capuchón para RJ45 de MARWA para la línea de cableado estructurado. Disponible en gris, azul y rojo.",
     "image": "/assets/productos/bota-o-capuchon-para-rj45-1.jpg",
     "features": [
       "Gris"
@@ -470,7 +467,7 @@ export const inventoryProducts: Product[] = [
     "price": 0,
     "unit": "unidad",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Accesorios pasivos",
       "Color": "Azul"
@@ -489,7 +486,7 @@ export const inventoryProducts: Product[] = [
     "price": 0,
     "unit": "unidad",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Accesorios pasivos",
       "Color": "Rojo"
@@ -739,7 +736,7 @@ export const inventoryProducts: Product[] = [
     "name": "Splitter PLC tipo tubo 1x8 SC/APC",
     "category": "fibra",
     "description": "Splitter PLC tipo tubo 1x8 SC/APC de MARWA para la línea de fibra óptica. Conector SC/APC, cable Φ 0,9 mm SM, 1x8, 1,5 m, blanco / verde.",
-    "image": "/assets/productos/splitter-plc-tipo-tubo-1x8-sc-apc-1.jpg",
+    "image": "/assets/productos/splitter-plc-tipo-tubo-1x8-sc-apc-2.jpg",
     "features": [
       "Conector SC/APC",
       "Cable Φ 0,9 mm SM",
@@ -759,7 +756,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/splitter-plc-tipo-tubo-1x8-sc-apc-2.jpg"
+      "/assets/productos/splitter-plc-tipo-tubo-1x8-sc-apc-1.jpg"
     ]
   },
   {
@@ -768,7 +765,7 @@ export const inventoryProducts: Product[] = [
     "name": "Splitter PLC tipo tubo 1x16 SC/APC",
     "category": "fibra",
     "description": "Splitter PLC tipo tubo 1x16 SC/APC de MARWA para la línea de fibra óptica. Conector SC/APC, cable Φ 0,9 mm SM, 1x16, 1,5 m, blanco / verde.",
-    "image": "/assets/productos/splitter-plc-tipo-tubo-1x16-sc-apc-1.jpg",
+    "image": "/assets/productos/splitter-plc-tipo-tubo-1x16-sc-apc-2.jpg",
     "features": [
       "Conector SC/APC",
       "Cable Φ 0,9 mm SM",
@@ -788,7 +785,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/splitter-plc-tipo-tubo-1x16-sc-apc-2.jpg"
+      "/assets/productos/splitter-plc-tipo-tubo-1x16-sc-apc-1.jpg"
     ]
   },
   {

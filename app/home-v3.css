@@ -1708,10 +1708,6 @@ html.lenis, html.lenis body { height: auto; }
 .hv-duo-slider .hv-duo-copy em { margin-top: 14px; padding: 8px 14px; font-size: 12px; }
 .hv-duo-slider .hv-duo-card .duo-mob { display: none; }
 .hv-duo-slider .hv-duo-card .duo-dsk { display: block; }
-.hv-duo-dots { display: flex; gap: 4px; margin-top: 10px; }
-.hv-duo-dots button { width: 40px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-.hv-duo-dots i { display: block; width: 100%; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .4); transition: background .3s; }
-.hv-duo-dots button.on i { background: #fff; }
 @media (max-width: 767px) {
   .hv-video.is-photo .hv-video-copy { padding: 96px 0 40px; }
   .hv-duo-slider { width: 100%; }
@@ -1753,8 +1749,26 @@ html.lenis, html.lenis body { height: auto; }
 /* 9-dic-2026: más aire entre el botón, la pieza y las rayitas */
 @media (min-width: 768px) {
   .hv-duo-slider { width: clamp(300px, calc((100svh - 510px) * 1.65), 560px); margin-top: clamp(28px, 4.5vh, 48px); }
-  .hv-duo-dots { margin-top: 14px; }
   .hv-video.is-photo .hv-actions { margin-top: 28px; }
+}
+
+/* 10-dic-2026: una flecha a cada lado de la pieza, por fuera, sin pisar el banner (mismo círculo blanco de los carruseles de la tienda) */
+.hv-duo-arrow { position: absolute; top: 50%; z-index: 3; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; background: rgba(255, 255, 255, .8); color: #10233f; box-shadow: 0 6px 18px rgba(16, 35, 63, .3); cursor: pointer; transform: translateY(-50%); transition: background .2s, border-color .2s, color .2s; }
+.hv-duo-arrow svg { width: 18px; height: 18px; }
+.hv-duo-arrow.prev { left: -50px; }
+.hv-duo-arrow.prev svg { transform: rotate(180deg); }
+.hv-duo-arrow.next { right: -50px; }
+.hv-duo-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) { .hv-duo-arrow:hover { background: #003cff; border-color: #003cff; color: #fff; } }
+.hv-duo-arrow:active { background: #003cff; border-color: #003cff; color: #fff; }
+/* donde la página no tiene margen suficiente, el banner se corre para darles espacio a las flechas */
+@media (max-width: 1439px) { .hv-duo-slider { margin-left: 36px; } }
+@media (max-width: 767px) {
+  .hv-duo-slider { width: auto; margin-left: 32px; margin-right: 32px; }
+  .hv-duo-slider .hv-duo-copy em { white-space: nowrap; }
+  .hv-duo-arrow { width: 34px; height: 34px; }
+  .hv-duo-arrow.prev { left: -43px; }
+  .hv-duo-arrow.next { right: -43px; }
 }
 
 /* 9-dic-2026: franja con los nombres de las ciudades en movimiento, pegada debajo de la foto de la ciudad */

@@ -711,12 +711,10 @@ function Wrap({slider, cur, go, children}: {slider: boolean; cur: number; go: (i
   if (!slider) return <section className="hv-wrap hv-duo" id="distribuidores" aria-label="Despachos y distribuidores">{children}</section>;
   return (
     <div className="hv-duo-slider" id="distribuidores" aria-label="Despachos y distribuidores" aria-roledescription="carrusel">
+      {/* 10-dic-2026: una flecha a cada lado en vez de las rayitas (pedido de la usuaria) */}
       <div className="hv-duo-stage">{children}</div>
-      <div className="hv-duo-dots" role="tablist">
-        {['Despachamos a todo Colombia', 'Conviértete en distribuidor'].map((t, i) => (
-          <button key={t} type="button" role="tab" aria-selected={cur === i} aria-label={t} className={cur === i ? 'on' : ''} onClick={() => go(i)}><i/></button>
-        ))}
-      </div>
+      <button type="button" className="hv-duo-arrow prev" aria-label="Anterior" onClick={() => go((cur + 1) % 2)}><Icon name="chevron"/></button>
+      <button type="button" className="hv-duo-arrow next" aria-label="Siguiente" onClick={() => go((cur + 1) % 2)}><Icon name="chevron"/></button>
     </div>
   );
 }

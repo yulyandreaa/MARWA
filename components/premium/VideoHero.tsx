@@ -32,13 +32,14 @@ const EARLY = 1; // el slogan y el corrimiento arrancan 1 s antes de que termine
 const TOP = ['MARWA,', 'SOMOS', 'TU', 'ALIADO', 'EN'];
 /* 3-dic-2026: después del video, el cuadro final (logo + MARWOT + slogan) se queda HOLD ms y luego
    la portada pasa al ecosistema (la ilustración anterior, EcoHero) con un fundido */
-const HOLD = 2000; // 3-dic-2026: antes 3500, el usuario lo pidió más rápido
+const ROTATE = 7000; // 9-dic-2026: tras el video, ecosistema y banner "Un portafolio" se turnan cada ROTATE ms
+const HOLD = 4500; // 9-dic-2026: el cliente no alcanzaba a leer el slogan (antes 2000; el 3-dic se había bajado de 3500)
 
 export function VideoHero() {
   const ref = useRef<HTMLVideoElement>(null);
   // intro: círculo · ext: entra MARWOT (se recentra el encuadre) · done: terminó, se ve el slogan
   // eco: pasados HOLD ms del final, se muestra el ecosistema
-  const [stage, setStage] = useState<'intro' | 'ext' | 'done' | 'eco'>('intro');
+  const [stage, setStage] = useState<'intro' | 'ext' | 'done' | 'eco' | 'port'>('intro');
   const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
@@ -54,23 +55,31 @@ export function VideoHero() {
     const t = window.setTimeout(() => setStage('eco'), HOLD);
     return () => window.clearTimeout(t);
   }, [stage]);
-  const ended = stage === 'done' || stage === 'eco';
+  const [tick, setTick] = useState(0); // al elegir con los puntos se reinicia el conteo de la rotación
+  useEffect(() => {
+    if (stage !== 'eco' && stage !== 'port') return;
+    const t = window.setTimeout(() => setStage(s => (s === 'eco' ? 'port' : 'eco')), ROTATE);
+    return () => window.clearTimeout(t);
+  }, [stage, tick]);
+  const pick = (s: 'eco' | 'port') => { setStage(s); setTick(n => n + 1); };
+  const after = stage === 'eco' || stage === 'port';
+  const ended = stage === 'done' || after;
 
   // 1-dic-2026: un solo archivo (círculo 10 s + MARWOT 5 s unidos) → sin pausa ni corte entre los dos videos.
   // MARWOT empieza a asomar en el segundo 10: ahí se recentra el encuadre.
   const onTime = () => {
     const v = ref.current;
     if (!v) return;
-    if (stage === 'done' || stage === 'eco') return;
+    if (stage === 'done' || after) return;
     if (v.duration && v.currentTime >= v.duration - EARLY) setStage('done');
     else if (v.currentTime >= MARWOT_AT && stage === 'intro') setStage('ext');
   };
 
   return (
-    <section className={`vh${stage === 'eco' ? ' is-eco' : ''}`} id="ecosistema" aria-labelledby="vh-title">
+    <section className={`vh${after ? ' is-eco' : ''}`} id="ecosistema" aria-labelledby="vh-title">
       <h1 id="vh-title" className="eh-sr">MARWA Redes y Energía: somos tu aliado en redes y energía</h1>
 
-      <div className={`vh-media is-${stage === 'eco' ? 'done' : stage}${fallback ? ' is-fallback' : ''}`}>
+      <div className={`vh-media is-${after ? 'done' : stage}${fallback ? ' is-fallback' : ''}`}>
         <div className="vh-frame">
           <video
             ref={ref}
@@ -80,7 +89,7 @@ export function VideoHero() {
             playsInline
             preload="auto"
             onTimeUpdate={onTime}
-            onEnded={() => setStage(s => (s === 'eco' ? s : 'done'))}
+            onEnded={() => setStage(s => (s === 'eco' || s === 'port' ? s : 'done'))}
             onError={() => { setFallback(true); setStage('done'); }}
             aria-hidden="true"
           />
@@ -132,6 +141,26 @@ export function VideoHero() {
       {ended && (
         <div className={`vh-eco${stage === 'eco' ? ' in' : ''}`} aria-hidden={stage !== 'eco'}>
           <EcoHero embedded/>
+        </div>
+      )}
+
+      {/* 9-dic-2026: tercer banner de la portada (diseño del cliente, texto dentro de la imagen, se usa tal cual):
+          después del video se turna con el ecosistema cada ROTATE ms */}
+      {ended && (
+        <div className={`vh-port${stage === 'port' ? ' in' : ''}`} aria-hidden={stage !== 'port'}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/banner-portafolio-v1.jpg" srcSet="/assets/banner-portafolio-v1-1280.jpg 1280w, /assets/banner-portafolio-v1.jpg 2551w"
+            sizes="100vw" alt="Un portafolio. Infinitas conexiones. Soluciones en conectividad, infraestructura y energía para proyectos que no se detienen."/>
+        </div>
+      )}
+
+      {/* 9-dic-2026: puntos abajo para cambiar a mano entre ecosistema y banner (solo puntos, sin barra de carga) */}
+      {after && (
+        <div className="vh-dots" role="tablist" aria-label="Cambiar portada">
+          {([['eco', 'Ecosistema MARWA'], ['port', 'Un portafolio, infinitas conexiones']] as const).map(([id, label]) => (
+            <button key={id} type="button" role="tab" aria-selected={stage === id} aria-label={label}
+              className={stage === id ? 'on' : ''} onClick={() => pick(id)}><i/></button>
+          ))}
         </div>
       )}
     </section>
@@ -239,7 +268,7 @@ export function HomeIntroBanner() {
       <div className={`pm-wrap hb-frame hb-x hb-azul hb-t${t}${HB_BASE_G.includes(t) && t !== 'G' ? ' hb-tG' : ''}${HB_BASE_H.includes(t) ? ' hb-tH' : ''} hb-g${g}`}>
         <Image className="hb-bg" src="/assets/banner-importadores-limpio-v1.jpg" alt="" fill sizes="(max-width: 767px) 100vw, 1280px" quality={90}/>
         <div className="hb-copy">{hbTextos[t]}</div>
-        <Image className="hb-logo" src="/assets/marwa-logo-blanco.png" alt="MARWA Redes y Energía" width={1200} height={602}/>
+        <Image className="hb-logo" src="/assets/marwa-logo-blanco.png" alt="MARWA Redes y Energía" width={1230} height={602}/>
       </div>
     </section>
   );

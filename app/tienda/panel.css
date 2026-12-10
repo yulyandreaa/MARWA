@@ -207,7 +207,7 @@ form.form.pa-form:not(.pa-section) { gap: 20px; }
 .fav-btn { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #414c6c; cursor: pointer; box-shadow: 0 1px 4px rgba(6, 30, 110, .16); transition: color .15s; }
 .fav-btn svg { width: 19px; height: 19px; }
 .fav-btn:hover { color: #003cff; }
-.fav-btn.on { color: var(--red, #e52332); }
+.fav-btn.on { color: var(--marwa-blue, #2447e8); } /* 9-dic-2026: estrella azul como las calificaciones */
 .fav-btn.on svg { fill: currentColor; }
 .fav-btn:focus-visible { outline: 2px solid #003cff; outline-offset: 2px; }
 .pc-card { position: relative; }
@@ -473,7 +473,7 @@ form.form.pa-form:not(.pa-section) { gap: 20px; }
 .co-main { grid-column: 1; grid-row: 1; }
 .co-main-in { display: grid; gap: 32px; max-width: 520px; margin-left: auto; padding: 40px 40px 64px 24px; }
 .co-side { grid-column: 2; grid-row: 1; background: var(--co-soft); border-left: 1px solid var(--co-line); }
-.co-side-in { position: sticky; top: 0; max-width: 480px; padding: 40px 24px 40px 40px; }
+.co-side-in { position: static; /* 9-dic-2026: no sigue al scroll, como en el carrito */ max-width: 480px; padding: 40px 24px 40px 40px; }
 .pm .co h2 { margin: 0 0 14px; font-size: 20px; font-weight: 700; letter-spacing: 0; line-height: 1.3; color: var(--ink); }
 .pm .co h1 { margin: 0 0 6px; font-size: 26px; font-weight: 700; letter-spacing: 0; line-height: 1.25; color: var(--ink); }
 .pm .co .co-sub { margin: 0 0 28px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
@@ -589,7 +589,7 @@ form.form.pa-form:not(.pa-section) { gap: 20px; }
 .ct-price small { display: block; margin-top: 4px; font-size: 13px; color: #66708a; }
 .ct-ship { display: flex; justify-content: space-between; gap: 16px; padding: 18px 20px; font-size: 15px; color: var(--ink); }
 .ct-ship span + span { color: var(--ink-2); text-align: right; }
-.ct-sum { position: sticky; top: 158px; }
+.ct-sum { position: static; } /* 9-dic-2026: ya no sigue al scroll (pedido de la usuaria) */
 .pm .ct-sum h2 { margin: 0; padding: 18px 20px; border-bottom: 1px solid var(--ct-line); font-size: 16px; font-weight: 700; letter-spacing: 0; color: var(--ink); }
 .ct-sum-body { padding: 20px; }
 .ct-sum dl { display: grid; gap: 10px; margin: 0 0 14px; }
@@ -3264,11 +3264,12 @@ form.form.pa-form:not(.pa-section) { gap: 20px; }
     mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 88%, transparent 100%); }
 }
 /* 4-dic-2026: hero-p-bodegon-marwot-v5.jpg = v4 ampliada también hacia arriba (2257×1513): el arco ya cierra arriba y no
-   queda pegado al borde del banner. La foto arranca en el borde superior y el fundido de arriba es corto (el arco está al ~12 %). */
+   queda pegado al borde del banner. La foto arranca en el borde superior y el fundido de arriba es corto (el arco está al ~12 %).
+   9-dic-2026: con la v6 (ChatGPT) el fundido derecho va desde el 84 % para que la luz roja no se vea cortada. */
 @media (min-width: 1200px) {
   .lx-hero-slide.has-cards .lx-hero-main { aspect-ratio: 2257 / 1513; top: 0; height: 80%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%); }
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 84%, rgba(0,0,0,.55) 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 84%, rgba(0,0,0,.55) 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%); }
 }
 /* 4-dic-2026: banner 3 un poco más a la izquierda */
 @media (min-width: 1200px) {
@@ -3425,3 +3426,36 @@ form.form.pa-form:not(.pa-section) { gap: 20px; }
 /* 4-dic-2026: sin la línea de luz azul → rojo bajo las categorías del banner 3 (pedido de la usuaria), en todos los tamaños */
 .lx-hero-cards .hc-bar::before, .lx-hero-cards .hc-bar::after,
 .lx-hero[data-cats] .lx-hero-cards .hc-bar::before, .lx-hero[data-cats] .lx-hero-cards .hc-bar::after { content: none !important; display: none !important; }
+
+/* ===== 9-dic-2026: "Finalizar compra" con los colores MARWA (azul #003cff, rojo #e52332, azul noche #0b1a33, lavanda) ===== */
+.co { --co-line: #dbe2f6; --co-soft: #eef2fd; --co-blue: #003cff; --co-red: #e52332; --co-navy: #0b1a33; }
+.pm .co h1 { color: var(--co-navy); }
+.pm .co h1::after { content: ''; display: block; width: 44px; height: 3px; margin-top: 10px; border-radius: 2px; background: linear-gradient(90deg, var(--co-blue) 0 50%, var(--co-red) 50% 100%); }
+.pm .co .co-main h2 { display: flex; align-items: center; gap: 10px; color: var(--co-navy); }
+.pm .co .co-main h2::before { content: ''; flex: none; width: 4px; height: 20px; border-radius: 2px; background: var(--co-blue); }
+.pm .co .co-main section:nth-of-type(2n) h2::before { background: var(--co-red); }
+.pm.shop .co-f input, .pm.shop .co-f select, .pm.shop .co-f textarea { border-color: #d3dbf2; background-color: #fbfcff; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.pm.shop .co-f input:hover, .pm.shop .co-f select:hover, .pm.shop .co-f textarea:hover { border-color: #a9b8ea; }
+.pm.shop .co-f input:focus, .pm.shop .co-f select:focus, .pm.shop .co-f textarea:focus { border-color: var(--co-blue); background-color: #fff; box-shadow: 0 0 0 3px rgba(0, 60, 255, .14); }
+.co-f > span { color: #5b6a9a; }
+.co-f input:focus + span, .co-f textarea:focus + span { color: var(--co-blue); }
+.pm.shop .co-f select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003cff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.pm.shop .co-f input[readonly] { background: var(--co-soft); color: #4a5678; }
+.pm.shop .co-check input, .co-pay-opt input { accent-color: var(--co-blue); }
+.co-pay-list { border-color: #d3dbf2; }
+.co-pay-opt + .co-pay-opt { border-top-color: #d3dbf2; }
+.co-pay-opt.active label { background: #e9efff; box-shadow: inset 3px 0 0 var(--co-blue), inset 0 0 0 1px var(--co-blue); }
+.pm .co .co-pay-opt p { background: #f5f7fe; }
+.pm.shop .co .co-submit { background: linear-gradient(135deg, #003cff, #2a5bff); box-shadow: 0 10px 24px rgba(0, 60, 255, .25); }
+.pm.shop .co .co-submit:hover { background: linear-gradient(135deg, #0033d9, #003cff); }
+/* resumen */
+.co-side { background: linear-gradient(180deg, #eef2fd 0%, #f6f8fe 100%); }
+.pm .co .co-sum-title { color: var(--co-navy); }
+.pm .co-thumb > b { background: var(--co-blue); }
+.co-thumb-img { border-color: #d3dbf2; }
+.co-costs .total { padding-top: 14px; border-top: 1px solid #d3dbf2; }
+.co-costs .total dd { color: var(--co-blue); }
+.co-why { padding: 18px; border: 1px solid #dbe2f6; border-radius: 12px; background: #fff; }
+.co-why li:nth-child(odd) svg { color: var(--co-blue); }
+.co-why li:nth-child(even) svg { color: var(--co-red); }
+.co-back { color: var(--co-blue); }

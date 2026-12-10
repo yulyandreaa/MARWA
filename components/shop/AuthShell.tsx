@@ -37,7 +37,7 @@ export function AuthShell({title, lead, children, heading = <>Bienvenido a <span
         <path d="M1000 200c220 26 440 20 672-110" stroke="#ffd6da" strokeOpacity=".8" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
       </svg>
       <div className="au-intro">
-        <Image className="au-logo" src="/assets/marwa-logo-oficial.png" alt="MARWA Redes y Energía" width={1200} height={602} priority/>
+        <Image className="au-logo" src="/assets/marwa-logo-oficial.png" alt="MARWA Redes y Energía" width={1230} height={602} priority/>
         <h1>{heading}</h1>
         <p>{intro}</p>
       </div>

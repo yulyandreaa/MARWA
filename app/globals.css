@@ -225,3 +225,82 @@ h1,h2,h3{font-weight:500}.eyebrow{font-weight:650;letter-spacing:.2em}.button{fo
 
 /* 23-nov-2026: ícono de WhatsApp en vector dentro del botón flotante */
 .float-button.whatsapp .wa-icon { display: block; width: 28px; height: 28px; }
+
+/* ® del logo: sobresale del viewBox a la derecha */
+.pm-logo svg, .mh-logo svg, .mf-logo, .hv-video-logo, .eh-hex svg { overflow: visible; }
+
+/* 9-dic-2026: chat de MARWOT con la carita del robot, encima del botón de WhatsApp */
+.float-button.marbot { bottom: 86px; width: 54px; height: 54px; right: 22px; padding: 0; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #003cff, 0 8px 25px rgba(0, 30, 120, .28); transition: transform .2s ease; }
+.float-button.marbot img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.float-button.marbot:hover { transform: scale(1.07); }
+.float-button.marbot::after { content: ''; position: absolute; top: 3px; right: 3px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px #fff; }
+.float-button.marbot.open::after { display: none; }
+.chat { bottom: 152px; font-family: Poppins, sans-serif; }
+.chat-face { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+.chat b { color: #0b1a33; }
+.chat small { color: #6b7590; }
+a.chat-option { display: block; text-decoration: none; }
+.chat-option { cursor: pointer; transition: background .15s, border-color .15s; }
+.chat-option:hover { background: #eef3ff; border-color: #003cff; }
+.chat-option.back { color: #6b7590; border-style: dashed; }
+@media (max-width: 760px) { .float-button.marbot { right: 14px; bottom: 76px; } .chat { bottom: 142px; } }
+
+/* 9-dic-2026: chat de MARWOT con campo para escribir (respuestas solo con info de la web) */
+.chat.mw-chat { display: flex; flex-direction: column; width: 350px; max-height: min(560px, calc(100vh - 180px)); padding: 0; overflow: hidden; }
+.mw-chat .mw-head { flex: none; padding: 14px 16px; margin: 0; background: #0b1a33; border: 0; }
+.mw-chat .mw-head b { color: #fff; }
+.mw-chat .mw-head small { color: #9fb0d4; }
+.mw-chat .mw-head button { color: #fff; cursor: pointer; }
+.mw-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #f5f7fb; overscroll-behavior: contain; }
+.chat .mw-msg { margin: 0; max-width: 88%; font-size: 13px; line-height: 1.45; white-space: pre-line; }
+.mw-msg.me { align-self: flex-end; background: #003cff; color: #fff; padding: 9px 12px; border-radius: 12px 12px 3px 12px; }
+.mw-msg.bot { align-self: flex-start; background: #fff; color: #1c2950; padding: 10px 12px; border-radius: 12px 12px 12px 3px; box-shadow: 0 1px 3px rgba(6, 30, 110, .1); }
+.chat .mw-msg.bot > p { margin: 0; background: none; padding: 0; font-size: 13px; color: inherit; }
+.mw-prod { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 6px; border: 1px solid #e3e8f2; border-radius: 8px; text-decoration: none; color: #0b1a33; transition: border-color .15s; }
+.mw-prod:hover { border-color: #003cff; }
+.mw-prod img { width: 44px; height: 44px; object-fit: contain; background: #f5f7fb; border-radius: 6px; flex: none; }
+.mw-prod b { display: block; font-size: 12px; line-height: 1.3; color: #0b1a33; }
+.mw-prod small { display: block; font-size: 11px; color: #e41e2b; font-weight: 600; }
+.mw-link { display: block; margin-top: 8px; font-size: 12px; font-weight: 700; color: #003cff; text-decoration: none; }
+.mw-link:hover { text-decoration: underline; }
+.mw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mw-chips button { border: 1px solid #c9d4f0; background: #fff; color: #003cff; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.mw-chips button:hover { background: #eef3ff; border-color: #003cff; }
+.mw-typing { display: flex; gap: 4px; }
+.mw-typing i { width: 6px; height: 6px; border-radius: 50%; background: #9fb0d4; animation: mwDot 1s infinite ease-in-out; }
+.mw-typing i:nth-child(2) { animation-delay: .15s; } .mw-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes mwDot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.mw-form { flex: none; display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e3e8f2; background: #fff; }
+.mw-form input { flex: 1; min-width: 0; border: 1px solid #d5dcea; border-radius: 999px; padding: 10px 14px; font-size: 14px; font-family: inherit; outline: none; }
+.mw-form input:focus { border-color: #003cff; }
+.mw-form button { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #003cff; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.mw-form button:disabled { background: #b8c3dc; cursor: default; }
+.mw-form button svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { .chat.mw-chat { width: calc(100% - 32px); max-height: calc(100svh - 170px); } .mw-form input { font-size: 16px; } }
+/* 9-dic-2026: la regla vieja ".chat>div button" (letra 23px, sin borde) pisaba las preguntas rápidas */
+.chat.mw-chat .mw-chips { justify-content: flex-start; }
+.chat.mw-chat .mw-chips button { margin: 0; font-size: 12px; line-height: 1.2; font-weight: 600; border: 1px solid #c9d4f0; background: #fff; color: #003cff; border-radius: 999px; padding: 7px 12px; text-align: left; }
+.chat.mw-chat .mw-chips button:hover { background: #eef3ff; border-color: #003cff; }
+/* 9-dic-2026: preguntas rápidas a la derecha, como mensajes del usuario */
+.chat.mw-chat .mw-chips { flex-direction: column; align-items: flex-end; gap: 6px; }
+.chat.mw-chat .mw-chips button { text-align: right; border-radius: 12px 12px 3px 12px; }
+/* 9-dic-2026: ".chat>div" (align-items:center) centraba el contenido del área de mensajes */
+.chat.mw-chat .mw-msgs { align-items: stretch; border: 0; padding: 14px; }
+.chat.mw-chat .mw-chips { width: 100%; align-self: stretch; }
+/* 9-dic-2026: look de chat — respuestas de MARWOT en burbuja azul clarito con su carita; las tuyas en azul MARWA */
+.chat.mw-chat .mw-msgs { background: #fff; gap: 10px; }
+.mw-row { display: flex; align-items: flex-end; gap: 7px; align-self: flex-start; max-width: 90%; }
+.mw-ava { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1.5px #003cff; }
+.chat.mw-chat .mw-row .mw-msg.bot { max-width: 100%; background: #e9efff; color: #0b1a33; box-shadow: none; border-radius: 14px 14px 14px 4px; }
+.chat.mw-chat .mw-msg.me { border-radius: 14px 14px 4px 14px; box-shadow: 0 2px 6px rgba(0, 60, 255, .22); }
+.chat.mw-chat .mw-row .mw-prod { background: #fff; border-color: #d5def6; }
+.chat.mw-chat .mw-typing { padding: 12px 14px; }
+.chat.mw-chat .mw-typing i { background: #7d93c9; }
+.chat.mw-chat .mw-chips button { background: #fff; border: 1.5px solid #003cff; color: #003cff; border-radius: 14px 14px 4px 14px; }
+.chat.mw-chat .mw-chips button:hover { background: #003cff; color: #fff; }
+/* 9-dic-2026: burbuja del cliente alineada a la derecha con su avatar, espejo de la de MARWOT */
+.mw-row.me { align-self: flex-end; justify-content: flex-end; }
+.chat.mw-chat .mw-row.me .mw-msg.me { max-width: 100%; align-self: auto; }
+.mw-ava-me { display: grid; place-items: center; background: linear-gradient(135deg, #003cff, #2a5bff); color: #fff; box-shadow: 0 0 0 1.5px #c9d4f0; }
+.mw-ava-me svg { width: 15px; height: 15px; }
+.chat.mw-chat .mw-chips { padding-right: 33px; }

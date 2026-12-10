@@ -10,11 +10,12 @@ import {CategoryMega} from '@/components/shop/CategoryMega';
 import {Icon} from '@/components/premium/Icons';
 import {AccountMenu} from '@/components/shop/account/AccountMenu';
 import {BuyerBell, SellerBell} from '@/components/shop/NotificationBell';
-import {addToCart, isOnOffer, logout, toggleFavorite, useAddresses, useCart, useFavorites, isPricePending, usePilotActive, useSessionUser} from '@/lib/shop';
+import {addToCart, isOnOffer, logout, toggleFavorite, useAddresses, useCart, useFavorites, isPricePending, stockFor, tracksStock, usePilotActive, useSessionUser} from '@/lib/shop';
 import {openCart} from '@/lib/cartDrawer';
 import {useHydrated} from '@/lib/persist';
 import {useSettings} from '@/lib/settings';
 import {WhatsAppButton} from '@/components/WhatsAppButton';
+import {MarbotButton} from '@/components/MarbotButton';
 import {money, priceText} from '@/lib/format';
 import {displayName} from '@/data/productColors';
 
@@ -24,7 +25,8 @@ export function ProductImage({src, alt, sizes, quality, priority}: {src: string;
 
 export function StockTag({stock, price}: {stock: number; price?: number}) {
   const pilot = usePilotActive();
-  if (price !== undefined && isPricePending({price}, pilot)) return <span className="stock-tag low">Por cotizar</span>;
+  // 9-dic-2026: sin precio también se vende (sin límite de stock)
+  if (price !== undefined && !tracksStock({price}, pilot)) return <span className="stock-tag ok">Disponible</span>;
   if (stock <= 0) return <span className="stock-tag out">Agotado</span>;
   if (stock <= 5) return <span className="stock-tag low">Últimas {stock} unidades</span>;
   return <span className="stock-tag ok">Disponible</span>;
@@ -47,8 +49,7 @@ export function Toaster() {
 }
 
 export function AddButton({product, qty = 1, block = false}: {product: Product; qty?: number; block?: boolean}) {
-  const pending = isPricePending(product, usePilotActive());
-  const out = pending || product.stock <= 0;
+  const out = stockFor(product, usePilotActive()) <= 0;
   return (
     <button
       className={`button primary${block ? ' block' : ''}`}
@@ -58,7 +59,7 @@ export function AddButton({product, qty = 1, block = false}: {product: Product; 
         toast(n ? `${product.name} · ${n} en el carrito` : 'Producto agotado');
       }}
     >
-      {pending ? 'Precio por confirmar' : out ? 'Agotado' : <>Agregar al carrito <span>＋</span></>}
+      {out ? 'Agotado' : <>Agregar al carrito <span>＋</span></>}
     </button>
   );
 }
@@ -88,13 +89,13 @@ export function FavoriteButton({product, className = ''}: {product: Product; cla
       type="button" className={`fav-btn${saved ? ' on' : ''} ${className}`} onClick={toggle} aria-pressed={saved}
       aria-label={`${saved ? 'Quitar de favoritos' : 'Guardar en favoritos'}: ${product.name}`} title={saved ? 'Quitar de favoritos' : 'Guardar en favoritos'}
     >
-      <Icon name="heart"/>
+      <Icon name="star"/>{/* 9-dic-2026: estrella en vez de corazón (pedido del cliente) */}
     </button>
   );
 }
 
 export function ProductCard({product}: {product: Product}) {
-  const out = product.stock <= 0 || isPricePending(product, usePilotActive());
+  const out = stockFor(product, usePilotActive()) <= 0;
   return (
     <article className={`shop-card${out ? ' is-out' : ''}`}>
       <div className="shop-card-img">
@@ -130,9 +131,10 @@ export function ProductCard({product}: {product: Product}) {
 /** Wholesale list row: quantity + add without leaving the catalog. */
 export function ProductRow({product}: {product: Product}) {
   const [qty, setQty] = useState(1);
-  const pending = isPricePending(product, usePilotActive());
-  const out = pending || product.stock <= 0;
-  const max = Math.max(1, product.stock);
+  const pilot = usePilotActive();
+  const pending = isPricePending(product, pilot);
+  const out = stockFor(product, pilot) <= 0;
+  const max = Math.max(1, stockFor(product, pilot));
   return (
     <li className={`shop-row${out ? ' is-out' : ''}`}>
       <Link href={`/tienda/producto/${product.id}`} className="shop-row-img"><ProductImage src={product.image} alt="" sizes="72px"/></Link>
@@ -311,7 +313,7 @@ export function ShopWhatsApp({message}: {message: string}) {
   const pathname = usePathname();
   /* En el panel del vendedor no va el botón de clientes: tapaba controles en celular (26-nov-2026) */
   if (pathname?.startsWith('/tienda/admin')) return null;
-  return <WhatsAppButton number={whatsapp} message={message}/>;
+  return <><MarbotButton number={whatsapp}/><WhatsAppButton number={whatsapp} message={message}/></>;
 }
 
 /* Tarjeta de producto MARWA (la de "Lo más vendido"): redondeada, etiqueta con ícono,
@@ -326,9 +328,10 @@ export function MarwaCard({p, badge = false, fav = false, sizes = '(max-width: 7
     return () => clearTimeout(t);
   }, [added]);
   const href = `/tienda/producto/${p.id}`;
-  const pending = isPricePending(p, usePilotActive());
-  const out = pending || p.stock <= 0;
-  const outLabel = pending ? 'Por cotizar' : 'Agotado';
+  const pilot = usePilotActive();
+  const pending = isPricePending(p, pilot);
+  const out = stockFor(p, pilot) <= 0; // 9-dic-2026: sin precio también se agrega al carrito
+  const outLabel = 'Agotado';
   const isNew = p.badge === 'Nuevo';
   const label = badge ? (isNew ? 'Nuevo' : 'Más vendido') : (p.badge ?? '');
   const unit = p.unit.charAt(0).toUpperCase() + p.unit.slice(1);
@@ -353,7 +356,7 @@ export function MarwaCard({p, badge = false, fav = false, sizes = '(max-width: 7
         <button type="button" className="lx-best-add" disabled={out} title={out ? outLabel : 'Agregar al carrito'} aria-label={out ? outLabel : added ? 'Agregado al carrito' : `Agregar ${p.name} al carrito`} onClick={() => { if (addToCart(p.id, 1)) setAdded(true); }}>
           <Icon name="cart"/>{out ? outLabel : added ? 'Agregado' : 'Agregar'}
         </button>
-        <a className="lx-best-buy" href={href} {...tab}>{pending ? 'Cotizar' : 'Comprar'} <Icon name="arrow"/></a>
+        <a className="lx-best-buy" href={href} {...tab}>Comprar <Icon name="arrow"/></a>
       </div>
     </article>
   );

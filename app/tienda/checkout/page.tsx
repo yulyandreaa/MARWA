@@ -1,5 +1,6 @@
 'use client';
 
+import {displayName, lineDetail} from '@/data/productColors';
 import {shippingCost, shippingText, useSettings} from '@/lib/settings';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -26,6 +27,9 @@ export default function CheckoutPage() {
   const hydrated = useHydrated();
   const user = useSessionUser();
   const {lines, subtotal, units} = detailCart(useCart(), useProducts());
+  /* 9-dic-2026: productos sin precio (por confirmar) también se compran; el subtotal lo aclara */
+  const hasPending = lines.some(l => l.product.price <= 0);
+  const pendingText = (n: number) => (hasPending ? (n > 0 ? `${money(n)} + por confirmar` : 'Por confirmar') : money(n));
   const shipping = shippingCost(subtotal, useSettings());
   const total = subtotal + (shipping ?? 0);
   const [profile, setProfile] = useState<Profile>(emptyProfile);
@@ -108,7 +112,7 @@ export default function CheckoutPage() {
       <div className="co-bar">
         <div className="co-bar-in">
           <Link href="/tienda" className="co-logo" aria-label="MARWA, volver a la tienda">
-            <Image src="/assets/marwa-logo-oficial.png" alt="" width={1200} height={602} priority/>
+            <Image src="/assets/marwa-logo-oficial.png" alt="" width={1230} height={602} priority/>
           </Link>
           <Link href="/tienda/carrito" className="co-back"><Icon name="cart"/>Volver al carrito</Link>
         </div>
@@ -119,7 +123,7 @@ export default function CheckoutPage() {
           <div className="co-side-in">
             <button type="button" className="co-toggle" aria-expanded={showSummary} aria-controls="co-summary" onClick={() => setShowSummary(v => !v)}>
               <span>Resumen del pedido <Icon name="chevron"/></span>
-              <b>{money(total)}</b>
+              <b>{hasPending && !subtotal ? 'Por confirmar' : money(total)}</b>
             </button>
             <div id="co-summary" className={showSummary ? 'co-summary open' : 'co-summary'}>
               <h2 className="co-sum-title">Resumen del pedido</h2>
@@ -130,15 +134,15 @@ export default function CheckoutPage() {
                       <span className="co-thumb-img"><ProductImage src={l.product.image} alt="" sizes="64px"/></span>
                       <b aria-label={`Cantidad ${l.qty}`}>{l.qty}</b>
                     </span>
-                    <span className="co-item-name">{l.product.name}<small>Ref. {l.product.sku}</small></span>
-                    <span className="co-item-price">{money(l.product.price * l.qty)}</span>
+                    <span className="co-item-name">{displayName(l.product)}<small>{lineDetail(l.product)}</small><small>Ref. {l.product.sku}</small></span>
+                    <span className="co-item-price">{l.product.price > 0 ? money(l.product.price * l.qty) : 'Por confirmar'}</span>
                   </li>
                 ))}
               </ul>
               <dl className="co-costs">
-                <div><dt>Subtotal · {units} {units === 1 ? 'producto' : 'productos'}</dt><dd>{money(subtotal)}</dd></div>
+                <div><dt>Subtotal · {units} {units === 1 ? 'producto' : 'productos'}</dt><dd>{pendingText(subtotal)}</dd></div>
                 <div><dt>Envío</dt><dd className="soft">{shippingText(shipping, money)}</dd></div>
-                <div className="total"><dt>Total</dt><dd><small>COP</small> {money(total)}</dd></div>
+                <div className="total"><dt>Total</dt><dd>{hasPending && !subtotal ? 'Por confirmar' : <><small>COP</small> {money(total)}</>}</dd></div>
               </dl>
               <div className="co-why">
                 <h2>Por qué comprar en MARWA</h2>

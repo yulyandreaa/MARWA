@@ -39,7 +39,7 @@ export function HomeIntro() {
     <div className={`hv-intro${leaving ? ' out' : ''}`} aria-hidden="true">
       <div className="hv-intro-logo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/marwa-logo-oficial.png" alt="" width={1200} height={602}/>
+        <img src="/assets/marwa-logo-oficial.png" alt="" width={1230} height={602}/>
         <span className="hv-intro-line"/>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import {useEffect, useRef, useState} from 'react';
+import {createPortal} from 'react-dom';
 import {Icon} from '@/components/premium/Icons';
 import {MarwaCard} from '@/components/shop/ShopUI';
 import {categories} from '@/data/shopSeed';
@@ -48,11 +49,15 @@ export function HvBrandVideo() {
         {[...LOGO_BARS, ...LOGO_WORD].map((p, i) => <path key={i} d={p.d} fill="#fff"/>)}
       </svg>
       <div className="hv-wrap hv-video-copy" data-fx>
-        <h2 id="hv-video-title" data-split>La infraestructura detrás<br/> <em>de cada conexión</em></h2>
-        <p>Importamos y distribuimos cableado estructurado, fibra óptica, canalización y metalmecánica con calidad certificada, para que tu proyecto funcione desde el primer día.</p>
+        {/* 9-dic-2026: antes "La infraestructura detrás de cada conexión" + "Importamos y distribuimos cableado estructurado, fibra óptica,
+            canalización y metalmecánica con calidad certificada, para que tu proyecto funcione desde el primer día." */}
+        <h2 id="hv-video-title" data-split>Conectamos cada rincón<br/> <em>de Colombia</em></h2>
+        <p>Hace más de <strong>12 años</strong> importamos y distribuimos soluciones para redes y energía. Hoy llevamos nuestras <strong>6 líneas de producto</strong> a los <strong>32 departamentos</strong> del país, con respaldo técnico y cumplimiento normativo.</p>
         <div className="hv-actions">
           <a className="hv-btn light" href="/tienda" target="_blank" rel="noopener">Explorar la tienda <Icon name="arrow"/></a>
         </div>
+        {/* 9-dic-2026: "Despachamos a todo Colombia" y "Conviértete en distribuidor" pasan a esta foto, rotando solos */}
+        <DistributorBand slider/>
       </div>
     </section>
   );
@@ -169,13 +174,8 @@ function MapLine() {
 export function HvStats() {
   const [ref, seen] = useInView<HTMLElement>();
   return (
-    <section ref={ref} className={`hv-wrap hv-section hv-stats2${seen ? ' seen' : ''}`} aria-labelledby="hv-stats-title">
-      <div className="hs-side">
-        <div className="hv-stats-head" data-fx>
-          <h2 id="hv-stats-title" data-split>Conectamos cada rincón <em>de Colombia</em></h2>
-          <p className="hs-lead">Hace más de <strong>12 años</strong> importamos y distribuimos soluciones para redes y energía.<br className="hs-br"/> Hoy llevamos nuestras <strong>6 líneas de producto</strong> a los <strong>32 departamentos</strong> del país,<br className="hs-br"/> con respaldo técnico y cumplimiento normativo.</p>
-        </div>
-      </div>
+    <section ref={ref} className={`hv-wrap hv-section hv-stats2${seen ? ' seen' : ''}`} aria-label="Ciudades donde llega MARWA">
+      {/* 9-dic-2026: el título "Conectamos cada rincón de Colombia" y su texto pasaron a la foto de la ciudad; aquí queda solo el carrusel */}
 
       {/* 20-nov-2026: el mapa (MapLine) se cambió por un carrusel de ciudades; MapLine queda guardado */}
       <CityCarousel/>
@@ -194,6 +194,23 @@ const cities = [
   {id: 'bucaramanga', name: 'Bucaramanga'},
   {id: 'pereira', name: 'Pereira'},
 ];
+
+/* 9-dic-2026: franja de ciudades en movimiento pegada justo debajo de la foto de la ciudad (reemplaza la sección HvStats) */
+export function HvCityStrip() {
+  // 9-dic-2026: solo los nombres (sin fotos), corriendo; cada mitad repite la lista 2 veces para que llene pantallas anchas
+  const half = [...cities, ...cities];
+  return (
+    <section className="hv-citystrip" aria-label={`Ciudades donde llega MARWA: ${cities.map(c => c.name).join(', ')}`}>
+      <ul className="hv-citystrip-track" aria-hidden="true">
+        {[...half, ...half].map((c, i) => (
+          <li key={`${c.id}-${i}`}>{c.name}
+            <svg viewBox="381 356 319 151">{LOGO_BARS.map((b, k) => <path key={k} d={b.d} fill={b.fill}/>)}</svg>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 function CityCarousel() {
   return (
@@ -586,9 +603,20 @@ export function HvService() {
 /* Franja + ventana centrada (igual a las de los paneles de cliente y administrador) con el formulario de distribuidores (19-nov-2026).
    Campos iguales a marwa.com.co/distribuidores. Por ahora envía la solicitud por WhatsApp;
    al publicar se puede conectar a correo (info@marwa.com.co). */
-function DistributorBand() {
+function DistributorBand({slider = false}: {slider?: boolean}) {
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
+  const [cur, setCur] = useState(0);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (!slider || open) return;
+    // pausa solo si el puntero está realmente encima (al hacer scroll el navegador no siempre avisa que salió)
+    const t = window.setTimeout(() => {
+      if (document.querySelector('.hv-duo-slider:hover')) setTick(n => n + 1); else setCur(c => (c + 1) % 2);
+    }, 6000);
+    return () => window.clearTimeout(t);
+  }, [slider, open, cur, tick]);
+  const go = (i: number) => { setCur(i); setTick(n => n + 1); };
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
@@ -615,9 +643,9 @@ function DistributorBand() {
     setSent(true);
   };
   return (
-    <section className="hv-wrap hv-duo" id="distribuidores" aria-label="Despachos y distribuidores">
+    <Wrap slider={slider} cur={cur} go={go}>
       {/* 24-nov-2026: "Despachamos a todo Colombia" y "Conviértete en distribuidor" como dos piezas lado a lado, debajo de "Conectamos cada rincón de Colombia" */}
-      <a className="hv-duo-card is-truck" href={wa('Hola MARWA, quiero cotizar un pedido con envío.')} target="_blank" rel="noopener" data-fx>
+      <a className={`hv-duo-card is-truck${slider && cur === 0 ? ' on' : ''}`} href={wa('Hola MARWA, quiero cotizar un pedido con envío.')} target="_blank" rel="noopener" data-fx={slider ? undefined : true} aria-hidden={slider && cur !== 0 ? true : undefined} tabIndex={slider && cur !== 0 ? -1 : undefined}>
         <Image className="duo-dsk" src="/assets/marwa-camion-v11.jpg" alt="Camión de carga MARWA con el personaje de la marca recorriendo una avenida de Bogotá" fill quality={90} sizes="(max-width: 767px) 100vw, 650px"/>
         {/* 27-nov-2026: celular = recorte 4:5 con el camión completo y acera extendida abajo (Magnific expand) */}
         <Image className="duo-mob" src="/assets/marwa-camion-movil-v1.jpg" alt="" fill quality={88} sizes="100vw"/>
@@ -627,7 +655,7 @@ function DistributorBand() {
           <em>Cotizar un pedido <Icon name="arrow"/></em>
         </span>
       </a>
-      <button type="button" className="hv-duo-card is-dist" onClick={() => { setSent(false); setOpen(true); }} data-fx>
+      <button type="button" className={`hv-duo-card is-dist${slider && cur === 1 ? ' on' : ''}`} onClick={() => { setSent(false); setOpen(true); }} data-fx={slider ? undefined : true} aria-hidden={slider && cur !== 1 ? true : undefined} tabIndex={slider && cur !== 1 ? -1 : undefined}>
         <Image className="duo-dsk" src="/assets/marwa-asesor-dotacion-temporal-v3.jpg" alt="Asesor comercial de MARWA con la dotación de la marca atendiendo una llamada" fill quality={90} sizes="(max-width: 767px) 100vw, 650px"/>
         <Image className="duo-mob" src="/assets/marwa-asesor-movil-v1.jpg" alt="" fill quality={88} sizes="100vw"/>
         <span className="hv-duo-copy">
@@ -637,7 +665,7 @@ function DistributorBand() {
         </span>
       </button>
 
-      {open && (
+      {open && createPortal(
         <div className="hv-drawer-bg" onClick={() => setOpen(false)}>
           <aside className="hv-drawer" role="dialog" aria-modal="true" aria-labelledby="hv-drawer-title" onClick={e => e.stopPropagation()}>
             <button type="button" className="hv-drawer-x" aria-label="Cerrar" onClick={() => setOpen(false)}>
@@ -672,9 +700,24 @@ function DistributorBand() {
               </form>
             )}
           </aside>
-        </div>
+        </div>, document.body
       )}
-    </section>
+    </Wrap>
+  );
+}
+
+/* Contenedor de las dos piezas: sección lado a lado (original) o carrusel automático dentro de la foto de la ciudad (9-dic-2026) */
+function Wrap({slider, cur, go, children}: {slider: boolean; cur: number; go: (i: number) => void; children: React.ReactNode}) {
+  if (!slider) return <section className="hv-wrap hv-duo" id="distribuidores" aria-label="Despachos y distribuidores">{children}</section>;
+  return (
+    <div className="hv-duo-slider" id="distribuidores" aria-label="Despachos y distribuidores" aria-roledescription="carrusel">
+      <div className="hv-duo-stage">{children}</div>
+      <div className="hv-duo-dots" role="tablist">
+        {['Despachamos a todo Colombia', 'Conviértete en distribuidor'].map((t, i) => (
+          <button key={t} type="button" role="tab" aria-selected={cur === i} aria-label={t} className={cur === i ? 'on' : ''} onClick={() => go(i)}><i/></button>
+        ))}
+      </div>
+    </div>
   );
 }
 

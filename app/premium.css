@@ -744,7 +744,7 @@
 .pp-slide img { object-fit: contain; transition: transform .25s ease; }
 .pp-stage.zoom .pp-slide { cursor: zoom-out; }
 .pp-stage.zoom .pp-slide.on img { transform: scale(2.2); transform-origin: var(--zx, 50%) var(--zy, 50%); transition: none; }
-.pp-count { position: absolute; top: 8px; right: 8px; padding: 3px 9px; border-radius: 99px; background: rgba(16, 35, 63, .06); font-size: 12px; font-weight: 600; }
+.pp-count { position: absolute; top: 8px; right: 8px; padding: 3px 9px; border-radius: 99px; background: rgba(240, 242, 245, .92); font-size: 12px; font-weight: 600; }
 .pp-nav { position: absolute; top: 50%; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; border: 0; display: grid; place-items: center; background: #fff; color: var(--blue); cursor: pointer; box-shadow: 0 2px 8px rgba(16, 35, 63, .15); opacity: 0; transition: opacity .2s; }
 .pp-stage:hover .pp-nav, .pp-nav:focus-visible { opacity: 1; }
 .pp-nav svg { width: 18px; height: 18px; }
@@ -1425,6 +1425,8 @@ footer.mf { padding: 0; background: #10233f; color: #c3c9e0; }
   .pp-bar b { min-width: 0; font-size: 14px; line-height: 1.2; }
   .pp-bar .pm-btn { flex-shrink: 0; white-space: nowrap; }
   body:has(.pp-bar.show) .float-button { bottom: 84px; transition: bottom .25s ease; }
+  body:has(.pp-bar.show) .float-button.marbot { bottom: 144px; } /* 9-dic-2026: MARWOT encima de WhatsApp */
+  body:has(.pp-bar.show) .chat { bottom: 210px; }
 }
 @media (max-width: 400px) { .pp-bar .pm-btn { padding: 0 10px; font-size: 12.5px; } }
 /* Banner de cada categoría (26-nov-2026): en celular la foto va debajo del texto; en tablet, velo detrás del texto */

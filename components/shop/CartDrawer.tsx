@@ -1,10 +1,11 @@
 'use client';
 
+import {displayName, lineDetail} from '@/data/productColors';
 import {shippingCost, shippingText, useSettings} from '@/lib/settings';
 import Link from 'next/link';
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {onCartOpen} from '@/lib/cartDrawer';
-import {detailCart, setCartQty, useCart, useProducts} from '@/lib/shop';
+import {detailCart, setCartQty, useCart, useProducts, stockFor, tracksStock} from '@/lib/shop';
 import {money} from '@/lib/format';
 import {Icon} from '@/components/premium/Icons';
 import {ProductImage, QtyStepper} from './ShopUI';
@@ -56,14 +57,15 @@ function Panel({onClose}: {onClose: () => void}) {
                     <ProductImage src={p.image} alt="" sizes="120px"/>
                   </Link>
                   <div className="cd-info">
-                    <Link className="cd-name" href={`/tienda/producto/${id}`} onClick={onClose}>{p.name}</Link>
+                    <Link className="cd-name" href={`/tienda/producto/${id}`} onClick={onClose}>{displayName(p)}</Link>
+                    <small>{lineDetail(p)}</small>
                     <small>Ref. {p.sku}</small>
                     <div className="cd-qty">
-                      <QtyStepper value={qty} max={p.stock} onChange={n => setCartQty(id, Math.max(1, n || 1))}/>
+                      <QtyStepper value={qty} max={stockFor(p)} onChange={n => setCartQty(id, Math.max(1, n || 1))}/>
                       <button type="button" className="cd-remove" onClick={() => setCartQty(id, 0)} aria-label={`Quitar ${p.name} del carrito`}><Icon name="trash"/></button>
                     </div>
-                    {qty >= p.stock && <small className="cd-stock">Solo hay {p.stock} disponibles</small>}
-                    <b>{money(p.price * qty)}</b>
+                    {tracksStock(p) && qty >= p.stock && <small className="cd-stock">Solo hay {p.stock} disponibles</small>}
+                    <b>{p.price > 0 ? money(p.price * qty) : 'Por confirmar'}</b>
                   </div>
                 </li>
               ))}

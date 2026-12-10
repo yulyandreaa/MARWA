@@ -7,7 +7,7 @@ import {useEffect, useMemo, useRef, useState, type MouseEvent} from 'react';
 import {categories, categoryName, type Product} from '@/data/shopSeed';
 import {categoryPages} from '@/data/catalogRefs';
 import {colorGroupOf, displayName} from '@/data/productColors';
-import {addToCart, isOnOffer, isPricePending, usePilotActive, useProducts, useSessionUser} from '@/lib/shop';
+import {addToCart, isOnOffer, isPricePending, stockFor, tracksStock, usePilotActive, useProducts, useSessionUser} from '@/lib/shop';
 import {useReviews} from '@/lib/reviews';
 import {date, fileSize, money, openFile, priceText} from '@/lib/format';
 import {Icon} from '@/components/premium/Icons';
@@ -33,16 +33,27 @@ export function ProductDetail({product}: {product: Product}) {
   const top = useRef<HTMLElement>(null);
   const cta = useRef<HTMLDivElement>(null);
   const page = categoryPages[product.category];
-  /* Precio 0 = precio por confirmar: no se vende en línea, se cotiza con un asesor. */
+  /* Precio 0 = "Precio por confirmar". 9-dic-2026: igual se puede agregar al carrito y comprar (pedido de la usuaria);
+     sin precio no se lleva stock (stockFor = sin límite). */
   const pilot = usePilotActive();
   const pending = isPricePending(product, pilot);
-  const out = pending || product.stock <= 0;
-  const low = !out && product.stock <= 5;
-  const max = Math.max(1, product.stock);
+  const tracked = tracksStock(product, pilot);
+  const stock = stockFor(product, pilot);
+  const out = stock <= 0;
+  const low = tracked && !out && stock <= 5;
+  const max = Math.max(1, stock);
   const offer = isOnOffer(product);
   const average = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
   const group = colorGroupOf(product.id);
   const color = group?.options.find(o => o.id === product.id);
+  /* 10-dic-2026: los productos con colores comparten las miniaturas (fotos de todos los colores, siempre en el mismo orden);
+     al hacer clic en una foto del otro color se cambia a ese color. */
+  const shared: Slide[] | undefined = group
+    ? group.options.flatMap(o => {
+        const p = o.id === product.id ? product : products.find(x => x.id === o.id);
+        return p ? [p.image, ...(p.gallery ?? [])].filter(Boolean).map(src => ({src, id: o.id})) : [];
+      })
+    : undefined;
   const title = displayName(product);
   const ask = waLink(`Hola MARWA, tengo una pregunta sobre: ${product.name} (Ref. ${product.sku}).`);
 
@@ -71,7 +82,7 @@ export function ProductDetail({product}: {product: Product}) {
     ['Referencia', product.sku],
     ['Línea', categoryName(product.category)],
     ...attributes,
-    ['Disponibilidad', pending ? 'Por cotizar' : out ? 'Agotado' : low ? `Últimas ${product.stock} unidades` : 'Disponible'],
+    ['Disponibilidad', out ? 'Agotado' : low ? `Últimas ${product.stock} unidades` : 'Disponible'],
   ];
   /* "Lo que tienes que saber": datos clave + características, como en Mercado Libre. */
   const mentioned = (v: string) => product.features.some(f => f.toLowerCase().includes(v.toLowerCase()));
@@ -133,7 +144,7 @@ export function ProductDetail({product}: {product: Product}) {
       </nav>
 
       <section className="pc-wrap pp-card pp-top" ref={top}>
-        <Gallery product={product}/>
+        <Gallery key={product.id} product={product} shared={shared} onPick={id => router.replace(`/tienda/producto/${id}`, {scroll: false})}/>
 
         {/* columna central: información */}
         <div className="pp-info">
@@ -153,9 +164,9 @@ export function ProductDetail({product}: {product: Product}) {
           <div className={`pp-price${pending ? ' is-pending' : ''}`}>
             {offer && <s>{money(product.listPrice!)}</s>}
             <p><b>{priceText(product.price)}</b>{offer && <em>{Math.round((1 - product.price / product.listPrice!) * 100)}% OFF</em>}</p>
-            <small>{pending ? 'Escríbenos y un asesor te cotiza' : 'IVA incluido'}</small>
+            <small>{pending ? 'El asesor te confirma el precio de tu pedido' : 'IVA incluido'}</small>
           </div>
-          {!pending && <button className="pp-link" aria-expanded={payOpen} onClick={() => setPayOpen(o => !o)}>Ver los medios de pago</button>}
+          {<button className="pp-link" aria-expanded={payOpen} onClick={() => setPayOpen(o => !o)}>Ver los medios de pago</button>}
           {payOpen && (
             <ul className="pp-pay">
               <li>PSE</li><li>Nequi</li><li>Tarjeta débito</li><li>Tarjeta crédito</li>
@@ -193,9 +204,8 @@ export function ProductDetail({product}: {product: Product}) {
           <div className="pp-box">
             <p className="pp-ship"><b><Icon name="truck"/>Envío a todo Colombia</b><span>Despachamos desde nuestra bodega y ves la guía en Mi cuenta.</span></p>
 
-            <p className={`pp-stock${pending ? ' pending' : out ? ' out' : ''}`}>
-              <b>{pending ? 'Precio por confirmar' : out ? 'Sin stock por ahora' : 'Stock disponible'}</b>
-              {pending && <span>Un asesor te cotiza este producto.</span>}
+            <p className={`pp-stock${out ? ' out' : ''}`}>
+              <b>{out ? 'Sin stock por ahora' : pending ? 'Disponible · precio por confirmar' : 'Stock disponible'}</b>
               {low && <span>¡Últimas {product.stock} unidades!</span>}
             </p>
 
@@ -203,7 +213,7 @@ export function ProductDetail({product}: {product: Product}) {
               <div className="pp-qty">
                 <span>Cantidad:</span>
                 <QtyStepper value={qty} max={max} onChange={n => setQty(Math.max(1, Math.min(max, n || 1)))}/>
-                <small>({product.stock} disponibles)</small>
+                {tracked && <small>({stock} disponibles)</small>}
               </div>
             )}
 
@@ -289,12 +299,12 @@ export function ProductDetail({product}: {product: Product}) {
       <div className={`pp-bar${bar ? ' show' : ''}`} aria-hidden={!bar}>
         <div className="pc-wrap">
           <b>{pending ? priceText(0) : money(product.price * qty)}</b>
-          {pending ? (
+          {out ? (
             <a className="pm-btn" href={ask} target="_blank" rel="noopener" tabIndex={bar ? 0 : -1}>Cotizar con un asesor</a>
           ) : (
             <>
-              <button className="pm-btn soft" disabled={out} onClick={add} tabIndex={bar ? 0 : -1}>Agregar al carrito</button>
-              <button className="pm-btn" disabled={out} onClick={buy} tabIndex={bar ? 0 : -1}>Comprar ahora</button>
+              <button className="pm-btn soft" onClick={add} tabIndex={bar ? 0 : -1}>Agregar al carrito</button>
+              <button className="pm-btn" onClick={buy} tabIndex={bar ? 0 : -1}>Comprar ahora</button>
             </>
           )}
         </div>
@@ -328,8 +338,11 @@ function DatasheetCard({product, large = false}: {product: Product; large?: bool
 }
 
 /* Galería: miniaturas en columna (cambian al pasar el mouse) + imagen grande con zoom al clic. */
-function Gallery({product}: {product: Product}) {
-  const slides = [product.image, ...(product.gallery ?? [])].filter(Boolean);
+type Slide = {src: string; id: string}; // id = producto (color) dueño de la foto
+let pendingSrc = ''; // foto que se abrió al cambiar de color desde la galería
+function Gallery({product, shared, onPick}: {product: Product; shared?: Slide[]; onPick: (id: string) => void}) {
+  const items: Slide[] = shared ?? [product.image, ...(product.gallery ?? [])].filter(Boolean).map(src => ({src, id: product.id}));
+  const slides = items.map(x => x.src);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -337,6 +350,28 @@ function Gallery({product}: {product: Product}) {
   /* 7-dic-2026: en los productos con colores la columna de miniaturas se ve siempre (aunque haya una sola foto),
      para que la ficha de cada color quede igual al cambiar con el selector. */
   const thumbs = many || !!colorGroupOf(product.id);
+
+  /* Arranca en la foto que se eligió o, si no, en la primera del color actual. */
+  useEffect(() => {
+    const own = items.findIndex(x => x.id === product.id && x.src === pendingSrc);
+    const start = own >= 0 ? own : items.findIndex(x => x.id === product.id);
+    const el = track.current;
+    if (el && start > 0) {
+      el.scrollTo({left: (el.children[start] as HTMLElement).offsetLeft, behavior: 'instant'});
+      setIndex(start);
+    }
+    const t = setTimeout(() => { pendingSrc = ''; }, 500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  /* Si la foto es de otro color, cambia el producto a ese color. */
+  const pick = (i: number) => {
+    const it = items[i];
+    if (!it || it.id === product.id) return false;
+    pendingSrc = it.src;
+    onPick(it.id);
+    return true;
+  };
 
   const goTo = (i: number, smooth = true) => {
     const el = track.current;
@@ -364,7 +399,7 @@ function Gallery({product}: {product: Product}) {
           {slides.map((src, i) => (
             <button
               key={src + i} role="tab" aria-selected={i === index} className={i === index ? 'on' : ''}
-              onClick={() => goTo(i)} onMouseEnter={() => goTo(i, false)} aria-label={`Ver foto ${i + 1}`}
+              onClick={() => { goTo(i); pick(i); }} onMouseEnter={() => goTo(i, false)} aria-label={`Ver foto ${i + 1}`}
             >
               <ProductImage src={src} alt="" sizes="80px" quality={85}/>
             </button>
@@ -374,7 +409,7 @@ function Gallery({product}: {product: Product}) {
       <div className={`pp-stage${zoom ? ' zoom' : ''}`} onMouseMove={pan} onMouseLeave={() => setZoom(false)}>
         <div className="pp-slides" ref={track} onScroll={onScroll}>
           {slides.map((src, i) => (
-            <div key={src + i} className={`pp-slide${i === index ? ' on' : ''}`} onClick={() => setZoom(z => !z)}>
+            <div key={src + i} className={`pp-slide${i === index ? ' on' : ''}`} onClick={() => { if (!pick(i)) setZoom(z => !z); }}>
               <ProductImage src={src} alt={`${product.name} — foto ${i + 1}`} sizes="(max-width: 860px) 100vw, 560px" quality={92} priority={i === 0}/>
             </div>
           ))}

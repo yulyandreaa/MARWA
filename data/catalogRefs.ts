@@ -21,7 +21,7 @@ export const categoryPages: Record<CategoryId, CategoryPageInfo> = {
       ],
     },
     faq: [
-      {q: '¿Qué diferencia hay entre Cat. 5E, Cat. 6 y Cat. 6A?', a: 'La categoría define el ancho de banda y la velocidad que soporta el cable. Cat. 5E soporta hasta 1 Gbps, Cat. 6 mejora el desempeño a 1 Gbps con menos interferencia y Cat. 6A soporta 10 Gbps en distancias de hasta 100 m.'},
+      {q: '¿Qué diferencia hay entre Cat. 5E, Cat. 6 y Cat. 6A?', a: 'La categoría define el ancho de banda y la velocidad que soporta el cable. Cat. 5E soporta hasta 1 Gbps, Cat. 6 mejora el desempeño a 1 Gbps con menos interferencia y Cat. 6A soporta 10 Gbps en distancias de hasta 100 mts.'},
       {q: '¿Cuántos metros trae una caja de cable UTP?', a: 'La presentación estándar es una caja de 305 metros (1.000 pies).'},
       {q: '¿Qué es un patch panel y para qué sirve?', a: 'Es el panel donde terminan los cables horizontales de la red. Permite organizar, identificar y cambiar conexiones desde el rack sin tocar el cableado de las paredes.'},
       {q: '¿Cuándo necesito cable apantallado?', a: 'Cuando el cableado pasa cerca de fuentes de interferencia, como motores, iluminación industrial o cables de energía, o cuando el proyecto exige 10 Gbps.'},

@@ -40,6 +40,13 @@ export function BestSellerBannerCard({b}: {b: BestSellerBanner}) {
     return () => io.disconnect();
   }, []);
   const src = `/assets/vendidos/${b.id}`;
+  if (b.image) return (
+    <a ref={ref} className={`vb vb-img${play ? ' play' : ''}`} href={`/tienda/producto/${b.id}`} target="_blank" rel="noopener"
+      aria-label={`${b.kicker}: ${b.title.join(' ')}. Ver producto`}
+      onMouseEnter={() => setPlay(true)} onMouseLeave={() => setPlay(false)}>
+      <img src={b.image} alt={`${b.title.join(' ')}: ${b.text}`} loading="lazy"/>
+    </a>
+  );
   if (b.variant === 'azul') return (
     <a ref={ref} className={`vb vb-azul${play ? ' play' : ''}`} href={`/tienda/producto/${b.id}`} target="_blank" rel="noopener"
       aria-label={`${b.kicker}: ${b.title.join(' ')}. Ver producto`}

@@ -8,9 +8,10 @@ import './video-hero.css';
 import {PmFooter, PmSiteHeader} from '@/components/premium/SiteChrome';
 import {EcoHero} from '@/components/premium/EcoHero';
 import {HomeIntroBanner, VideoHero} from '@/components/premium/VideoHero';
-import {HvAbout, HvBestSellers, HvPolicies, HvBrandVideo, HvCharacter, HvContact, HvService, HvStats} from '@/components/premium/HomeV3';
+import {HvAbout, HvBestSellers, HvPolicies, HvBrandVideo, HvCharacter, HvContact, HvCityStrip} from '@/components/premium/HomeV3';
 import {HomeFX} from '@/components/premium/HomeFX';
 import {WhatsAppButton} from '@/components/WhatsAppButton';
+import {MarbotButton} from '@/components/MarbotButton';
 import {RevealOnScroll} from '@/components/HomeMotion';
 
 /**
@@ -38,9 +39,9 @@ export default function Home({searchParams}: {searchParams?: {portada?: string}}
         {/* "Compra con respaldo": cierre de Quiénes somos, mismo fondo blanco (19-nov-2026) */}
         <HvPolicies/>
         <HvBrandVideo/>
-        <HvStats/>
-        {/* 24-nov-2026: despachos + distribuidores, lado a lado, justo debajo de "Conectamos cada rincón de Colombia" */}
-        <HvService/>
+        {/* 9-dic-2026: la sección de ciudades (HvStats) se quitó; las ciudades van en una franja en movimiento justo debajo de la foto */}
+        <HvCityStrip/>
+        {/* 9-dic-2026: despachos + distribuidores (HvService) ahora rotan dentro de la foto de la ciudad (HvBrandVideo) */}
         {/* Franja de letras grandes "Calidad que no admite fallas / Redes y energía · Una sola conexión" (HvBigType) retirada el 19-nov-2026: rompía la línea gráfica. Sigue guardada en HomeV3.tsx */}
         {/* "Del puerto a tu proyecto" (HvProcess) guardada en HomeV3.tsx; quitada el 10-nov-2026, se puede volver a poner aquí */}
         <HvCharacter/>
@@ -49,6 +50,7 @@ export default function Home({searchParams}: {searchParams?: {portada?: string}}
         <HvContact/>
       </main>
       <PmFooter/>
+      <MarbotButton/>
       <WhatsAppButton/>
       <RevealOnScroll/>
       <HomeFX/>

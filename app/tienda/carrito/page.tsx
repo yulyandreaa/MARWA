@@ -1,8 +1,9 @@
 'use client';
 
+import {displayName, lineDetail} from '@/data/productColors';
 import {shippingCost, shippingText, useSettings} from '@/lib/settings';
 import Link from 'next/link';
-import {detailCart, setCartQty, useCart, useProducts, useSessionUser} from '@/lib/shop';
+import {detailCart, setCartQty, useCart, useProducts, useSessionUser, stockFor, tracksStock} from '@/lib/shop';
 import {useHydrated} from '@/lib/persist';
 import {money} from '@/lib/format';
 import {Icon} from '@/components/premium/Icons';
@@ -16,6 +17,7 @@ export default function CartPage() {
   const user = useSessionUser();
   const hydrated = useHydrated();
   const {lines, subtotal, units} = detailCart(cart, products);
+  const hasPending = lines.some(l => l.product.price <= 0); // 9-dic-2026: productos sin precio, total por confirmar
   const shipping = shippingCost(subtotal, useSettings());
 
   if (!hydrated) return <Loading/>;
@@ -33,7 +35,7 @@ export default function CartPage() {
   const inCart = new Set(lines.map(l => l.id));
   const categories = new Set(lines.map(l => l.product.category));
   const recommended = products
-    .filter(p => p.visible && p.stock > 0 && !inCart.has(p.id))
+    .filter(p => p.visible && stockFor(p) > 0 && !inCart.has(p.id))
     .sort((a, b) => Number(categories.has(b.category)) - Number(categories.has(a.category)))
     .slice(0, 4);
   const label = units === 1 ? 'producto' : 'productos';
@@ -53,20 +55,20 @@ export default function CartPage() {
                   <li key={p.id}>
                     <Link href={`/tienda/producto/${p.id}`} className="ct-img" tabIndex={-1} aria-hidden="true">
                       <ProductImage src={p.image} alt="" sizes="112px"/>
-                      {p.stock <= LOW_STOCK && <small>Quedan {p.stock}</small>}
+                      {tracksStock(p) && p.stock <= LOW_STOCK && <small>Quedan {p.stock}</small>}
                     </Link>
                     <div className="ct-info">
                       <div className="ct-name">
-                        <Link href={`/tienda/producto/${p.id}`}>{p.name}</Link>
+                        <Link href={`/tienda/producto/${p.id}`}>{displayName(p)}</Link>
                         <button type="button" className="ct-remove" onClick={() => setCartQty(p.id, 0)} aria-label={`Quitar ${p.name} del carrito`}><Icon name="trash"/></button>
                       </div>
-                      <small>Ref. {p.sku} · {p.unit}</small>
-                      <QtyStepper value={qty} max={p.stock} onChange={n => setCartQty(p.id, Math.max(1, n))}/>
-                      {qty >= p.stock && <small className="warn">Máximo disponible: {p.stock}</small>}
+                      <small>{lineDetail(p)} · Ref. {p.sku}</small>
+                      <QtyStepper value={qty} max={stockFor(p)} onChange={n => setCartQty(p.id, Math.max(1, n))}/>
+                      {tracksStock(p) && qty >= p.stock && <small className="warn">Máximo disponible: {p.stock}</small>}
                     </div>
                     <div className="ct-price">
-                      <b>{money(p.price * qty)}</b>
-                      {qty > 1 && <small>{money(p.price)} c/u</small>}
+                      <b>{p.price > 0 ? money(p.price * qty) : 'Por confirmar'}</b>
+                      {qty > 1 && p.price > 0 && <small>{money(p.price)} c/u</small>}
                     </div>
                   </li>
                 ))}
@@ -79,9 +81,9 @@ export default function CartPage() {
             <h2>Resumen de compra</h2>
             <div className="ct-sum-body">
               <dl>
-                <div><dt>{units === 1 ? 'Producto' : `Productos (${units})`}</dt><dd>{money(subtotal)}</dd></div>
+                <div><dt>{units === 1 ? 'Producto' : `Productos (${units})`}</dt><dd>{hasPending ? (subtotal > 0 ? `${money(subtotal)} + por confirmar` : 'Por confirmar') : money(subtotal)}</dd></div>
                 <div><dt>Envío</dt><dd className="soft">{shippingText(shipping, money)}</dd></div>
-                <div className="total"><dt>Total</dt><dd>{money(subtotal + (shipping ?? 0))}</dd></div>
+                <div className="total"><dt>Total</dt><dd>{hasPending && !subtotal ? 'Por confirmar' : money(subtotal + (shipping ?? 0))}</dd></div>
               </dl>
               <p>Precios en COP, IVA incluido.</p>
               <Link className="button primary" href={user ? '/tienda/checkout' : '/tienda/ingresar?next=/tienda/checkout'}>

@@ -53,7 +53,10 @@ export type Product = {
  * Catálogo de la tienda = inventario real de MARWA (Excel del 11-nov-2026), en data/inventario.ts.
  * Los productos de ejemplo anteriores quedaron guardados en _backup/inventario-antes-excel-2026-11-11/.
  */
-export const seedProducts: Product[] = inventoryProducts;
+/* 9-dic-2026 · PRECIO PILOTO para las pruebas de compra (pedido de la usuaria): los productos sin precio valen $2.
+   Para quitarlo al terminar las pruebas: PILOT_PRICE = 0 (y en lib/shop.ts subir la versión de PILOT_PRICE_FLAG). */
+export const PILOT_PRICE = 2;
+export const seedProducts: Product[] = inventoryProducts.map(p => (p.price > 0 ? p : {...p, price: PILOT_PRICE}));
 
 export const departments = [
   'Amazonas', 'Antioquia', 'Arauca', 'Atlántico', 'Bogotá D.C.', 'Bolívar', 'Boyacá', 'Caldas', 'Caquetá', 'Casanare',

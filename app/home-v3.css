@@ -307,7 +307,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ===== Portada v4: imagen 4K panorámica (6336x2688) con títulos en código ===== */
 .hv .eh-stage { aspect-ratio: 6336 / 2688; width: min(1720px, calc(100% - 32px), calc((100svh - 130px) * 2.357)); }
-.hv .eh { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(70% 70% at 50% 50%, #e6ebfd 0%, #dde5fc 70%, #dce4fc 100%); }
+.hv .eh { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; background: #dee4fb url(/assets/ecosistema-fondo-luces-v1.jpg) center / cover no-repeat; } /* 9-dic-2026: el cliente lo veía plano; fondo quieto con cintas de luz rosa y estelas cian (opción A) */
 .hv .eh-img { -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); }
 /* títulos */
 .eh-label { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 2px; padding-left: 14px; font-family: Poppins, sans-serif; pointer-events: none; transform: translateY(-50%); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
@@ -1690,3 +1690,79 @@ html.lenis, html.lenis body { height: auto; }
   .pm.hv .hv-best2 .hv-best { padding-bottom: 40px; }
   .pm.hv .hv-ab3.is-video { padding-top: 56px; }
 }
+
+/* 9-dic-2026: copy "Conectamos cada rincón de Colombia" sobre la foto de la ciudad: todo en blanco (pedido del cliente); cifras en negrilla */
+.pm.hv .hv-video h2 em, .pm.hv .hv-video.is-photo h2 em { color: #fff; }
+.hv-video-copy p strong { color: #fff; font-weight: 700; }
+
+/* 9-dic-2026: foto de la ciudad con el texto arriba y las piezas de despachos / distribuidores rotando debajo */
+.hv-video.is-photo { align-items: flex-start; }
+.hv-video.is-photo .hv-video-copy { padding: clamp(110px, 16vh, 150px) 0 56px; }
+.hv-duo-slider { position: relative; width: min(470px, 100%); margin-top: clamp(28px, 5vh, 48px); }
+.hv-duo-stage { position: relative; aspect-ratio: 1.65 / 1; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .6); }
+.hv-duo-slider .hv-duo-card { position: absolute; inset: 0; width: 100%; aspect-ratio: auto; border-radius: 10px; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s .8s; }
+.hv-duo-slider .hv-duo-card.on { opacity: 1; visibility: visible; transition: opacity .8s ease, visibility 0s; z-index: 1; }
+.hv-duo-slider .hv-duo-copy { max-width: 48%; }
+.pm.hv .hv-duo-slider .hv-duo-copy b { font-size: 21px !important; }
+.hv-duo-slider .hv-duo-copy small { font-size: 12.5px; }
+.hv-duo-slider .hv-duo-copy em { margin-top: 14px; padding: 8px 14px; font-size: 12px; }
+.hv-duo-slider .hv-duo-card .duo-mob { display: none; }
+.hv-duo-slider .hv-duo-card .duo-dsk { display: block; }
+.hv-duo-dots { display: flex; gap: 4px; margin-top: 10px; }
+.hv-duo-dots button { width: 40px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.hv-duo-dots i { display: block; width: 100%; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .4); transition: background .3s; }
+.hv-duo-dots button.on i { background: #fff; }
+@media (max-width: 767px) {
+  .hv-video.is-photo .hv-video-copy { padding: 96px 0 40px; }
+  .hv-duo-slider { width: 100%; }
+  .hv-duo-slider .hv-duo-card { align-items: center; }
+  .hv-duo-slider .hv-duo-card::after { background: linear-gradient(90deg, rgba(8, 18, 38, .78) 0%, rgba(8, 18, 38, .5) 45%, rgba(8, 18, 38, 0) 75%); }
+  .hv-duo-slider .hv-duo-copy { max-width: 62%; margin: 0 0 0 18px; }
+  .pm.hv .hv-duo-slider .hv-duo-copy b { font-size: 17px !important; }
+  .hv-duo-slider .hv-duo-copy small { display: none; }
+  .hv-duo-slider .hv-duo-card img, .hv-duo-slider .hv-duo-card.is-dist img { object-position: right center; }
+}
+/* 9-dic-2026: la pieza se perdía con la foto oscura: menos sombra encima de la imagen, borde claro y sombra que la separa */
+.hv-duo-stage { outline: 1px solid rgba(255, 255, 255, .55); outline-offset: 0; box-shadow: 0 0 0 5px rgba(255, 255, 255, .08), 0 28px 60px -18px rgba(0, 0, 0, .85); }
+.hv-duo-slider .hv-duo-card::after { background: linear-gradient(90deg, rgba(8, 18, 38, .5) 0%, rgba(8, 18, 38, .32) 34%, rgba(8, 18, 38, .08) 52%, rgba(8, 18, 38, 0) 64%); }
+.hv-duo-slider .hv-duo-card img { filter: brightness(1.12) saturate(1.08); }
+/* 9-dic-2026: que todo (texto + pieza) quepa en una pantalla y la foto no quede más alta que el alto de la ventana */
+@media (min-width: 768px) {
+  .hv-video.is-photo .hv-video-copy { padding: clamp(92px, 13vh, 130px) 0 28px; }
+  .hv-duo-slider { width: clamp(320px, calc((100svh - 540px) * 1.65), 470px); margin-top: clamp(20px, 3.5vh, 40px); }
+}
+/* 9-dic-2026: la foto de la ciudad mide exactamente el alto de la pantalla (ni más ni menos); el contenido se ajusta adentro */
+@media (min-width: 768px) {
+  .hv-video.is-photo { height: 100vh; height: 100svh; min-height: 0; }
+  .hv-video.is-photo .hv-video-copy { padding: clamp(70px, 9vh, 110px) 0 20px; }
+  .hv-duo-slider { width: clamp(300px, calc((100svh - 470px) * 1.65), 580px); margin-top: 20px; }
+}
+/* 9-dic-2026: textos de la pieza que rota más grandes y con fondo oscuro solo detrás del texto para que se lean */
+@media (min-width: 768px) {
+  .hv-duo-slider .hv-duo-card::after { background: linear-gradient(90deg, rgba(6, 14, 32, .86) 0%, rgba(6, 14, 32, .72) 34%, rgba(6, 14, 32, .3) 54%, rgba(6, 14, 32, 0) 70%); }
+  .hv-duo-slider .hv-duo-copy { max-width: 52%; margin-left: 26px; }
+  .pm.hv .hv-duo-slider .hv-duo-copy b { font-size: clamp(22px, 1.6vw, 28px) !important; line-height: 1.12; }
+  .hv-duo-slider .hv-duo-copy small { margin-top: 10px; font-size: clamp(14px, .95vw, 16px); line-height: 1.45; font-weight: 500; }
+  .hv-duo-slider .hv-duo-copy b, .hv-duo-slider .hv-duo-copy small { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 2px 12px rgba(0, 0, 0, .45); }
+  .hv-duo-slider .hv-duo-copy em { margin-top: 16px; padding: 10px 16px; font-size: 14px; }
+}
+@media (min-width: 768px) {
+  .hv-duo-slider .hv-duo-card.is-dist img.duo-dsk { object-position: 0% 30%; }
+  .hv-duo-slider .hv-duo-card.is-dist .hv-duo-copy { max-width: 46%; }
+}
+/* 9-dic-2026: más aire entre el botón, la pieza y las rayitas */
+@media (min-width: 768px) {
+  .hv-duo-slider { width: clamp(300px, calc((100svh - 510px) * 1.65), 560px); margin-top: clamp(28px, 4.5vh, 48px); }
+  .hv-duo-dots { margin-top: 14px; }
+  .hv-video.is-photo .hv-actions { margin-top: 28px; }
+}
+
+/* 9-dic-2026: franja con los nombres de las ciudades en movimiento, pegada debajo de la foto de la ciudad */
+.hv-citystrip { overflow: hidden; background: #0b1a33; padding: clamp(14px, 1.7vw, 22px) 0; margin-bottom: clamp(48px, 6vw, 96px); }
+.hv-citystrip-track { display: flex; align-items: center; width: max-content; margin: 0; padding: 0; list-style: none; animation: hvCityStrip 60s linear infinite; }
+.hv-citystrip:hover .hv-citystrip-track { animation-play-state: paused; }
+.hv-citystrip-track li { display: flex; align-items: center; font-family: Poppins, sans-serif; font-size: clamp(18px, 1.8vw, 28px); font-weight: 700; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
+.hv-citystrip-track li svg { display: block; flex: none; height: .78em; width: auto; margin: 0 clamp(22px, 2.6vw, 40px); } /* isotipo MARWA como separador */
+@keyframes hvCityStrip { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 767px) { .hv-citystrip-track { animation-duration: 40s; } }
+@media (prefers-reduced-motion: reduce) { .hv-citystrip-track { animation: none; } }

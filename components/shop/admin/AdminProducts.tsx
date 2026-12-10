@@ -313,7 +313,7 @@ function ProductEditor({product, onClose, existingIds}: {product: Product | null
             <div className="form-grid">
               <label>Precio (COP, IVA incluido)<input required type="number" min={0} step={100} value={p.price || ''} onChange={e => set('price', Number(e.target.value))}/></label>
               <label>Stock disponible (unidades)<input required type="number" min={0} step={1} value={p.stock} onChange={e => set('stock', Math.max(0, Math.floor(Number(e.target.value))))}/></label>
-              <label>Presentación<input required value={p.unit} onChange={e => set('unit', e.target.value)} placeholder="unidad, caja x 305 m, bobina…"/></label>
+              <label>Presentación<input required value={p.unit} onChange={e => set('unit', e.target.value)} placeholder="unidad, caja x 305 mts, bobina…"/></label>
             </div>
             <label className="shop-check"><input type="checkbox" checked={p.visible} onChange={e => set('visible', e.target.checked)}/>Visible en la tienda</label>
           </section>

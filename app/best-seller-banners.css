@@ -105,3 +105,7 @@
 .vb-azul.play .vz-seal { animation: vzPop .6s cubic-bezier(.2, .9, .3, 1.4) both; }
 @keyframes vzHero { 0%, 100% { transform: scale(1.02) rotate(0); } 50% { transform: scale(1.035) rotate(-1.2deg) translateY(calc(-6 * var(--u))); } }
 @keyframes vzPop { from { transform: scale(.9); } to { transform: scale(1); } }
+
+/* 9-dic-2026: banners finales del cliente como imagen completa */
+.vb-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.vb-img.play img { transform: scale(1.02); }

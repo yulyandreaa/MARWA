@@ -1,7 +1,7 @@
 'use client';
 
 import {read, usePersisted, write} from './persist';
-import {seedProducts, type Product} from '@/data/shopSeed';
+import {seedProducts, type Product, PILOT_PRICE} from '@/data/shopSeed';
 import {demoSeller} from '@/data/demoAccounts';
 import {colorGroups, hiddenColorIds} from '@/data/productColors';
 import {readSettings, shippingCost} from './settings';
@@ -130,11 +130,12 @@ if (typeof window !== 'undefined') {
 /* 7-dic-2026 · Una sola vez por navegador: fotos que el cliente pidió quitar (2.ª del cable UTP flexible Cat 6,
    carrete azul de lado; 3.ª del plug FTP Cat 6A, repetida con la 1.ª; 2.ª del jack keystone Cat 6 azul, acercamiento). Se quitan también de los productos ya
    guardados en el navegador. Al agregar fotos a la lista, subir la versión del flag. */
-const DROP_PHOTOS_FLAG = 'marwa.catalog-quitar-fotos.v3';
+const DROP_PHOTOS_FLAG = 'marwa.catalog-quitar-fotos.v4';
 const DROP_PHOTOS: Record<string, string[]> = {
   'cable-utp-flexible-cat-6-multifilamento': ['/assets/productos/cable-utp-flexible-cat-6-multifilamento-2.jpg'],
   'plug-rj45-ftp-cat-6a-blindado': ['/assets/productos/plug-rj45-ftp-cat-6a-blindado-3.jpg'],
   'jack-keystone-cat-6-azul': ['/assets/productos/jack-keystone-cat-6-azul-2.jpg'],
+  'amarre-plastico-10-cm-x-2-5-mm-negro': ['/assets/productos/amarre-plastico-10-cm-x-2-5-mm-negro-3.jpg'], // 10-dic-2026: bolsa inclinada
 };
 if (typeof window !== 'undefined') {
   try {
@@ -152,7 +153,7 @@ if (typeof window !== 'undefined') {
 
 /* 7-dic-2026 · Una sola vez por navegador: los colores que se unificaron en un solo producto
    (data/productColors.ts) se ocultan de los listados; se eligen desde el selector de color de la ficha. */
-const COLOR_GROUPS_FLAG = 'marwa.catalog-colores-unificados.v5';
+const COLOR_GROUPS_FLAG = 'marwa.catalog-colores-unificados.v8';
 if (typeof window !== 'undefined') {
   try {
     const raw = localStorage.getItem(K.products);
@@ -162,11 +163,14 @@ if (typeof window !== 'undefined') {
         // v3: fotos del grupo desde el catálogo (cada color con sus fotos; se quitó la foto borrosa del rojo)
         // v4: el rojo viene en bolsa como el azul (solo cambia el color)
         // v5: botas RJ45 unificadas (gris principal, se llama "... gris" para que el carrito diga el color)
+        // v6 (9-dic-2026): amarres plásticos unificados por medida (negro principal, natural en el selector)
+        // v8 (10-dic-2026): espiral 3/4" negro y blanco
+        // v7: el natural se llama «blanco» (también el nombre guardado del producto)
         const seedMain = colorGroups.some(g => g.main === p.id) && seedProducts.find(s => s.id === p.id);
         if (seedMain) return {...p, name: seedMain.name, description: seedMain.description, image: seedMain.image, gallery: seedMain.gallery}; // "Disponible en azul y rojo."
         if (!hiddenColorIds.includes(p.id)) return p;
         const seed = seedProducts.find(s => s.id === p.id);
-        return {...p, visible: false, ...(seed ? {description: seed.description, features: seed.features, image: seed.image, gallery: seed.gallery, unit: seed.unit, specs: seed.specs} : {})};
+        return {...p, visible: false, ...(seed ? {name: seed.name, description: seed.description, features: seed.features, image: seed.image, gallery: seed.gallery, unit: seed.unit, specs: seed.specs} : {})};
       });
       localStorage.setItem(K.products, JSON.stringify(list));
     }
@@ -177,8 +181,9 @@ if (typeof window !== 'undefined') {
 /* 7-dic-2026 · Una sola vez por navegador: productos a los que se les cambió la foto principal
    (splitters 1x8 y 1x16: ahora la de la etiqueta MARWA). Solo si el vendedor no cambió las fotos desde el panel.
    Al agregar productos a la lista, subir la versión del flag. */
-const MAIN_PHOTO_FLAG = 'marwa.catalog-foto-principal.v2';
-const MAIN_PHOTO_IDS = ['splitter-plc-tipo-tubo-1x8-sc-apc', 'splitter-plc-tipo-tubo-1x16-sc-apc'];
+const MAIN_PHOTO_FLAG = 'marwa.catalog-foto-principal.v3';
+// v3 (9-dic-2026): amarres con la foto de la bolsa de primera
+const MAIN_PHOTO_IDS = ['splitter-plc-tipo-tubo-1x8-sc-apc', 'splitter-plc-tipo-tubo-1x16-sc-apc', 'amarre-plastico-10-cm-x-2-5-mm-negro', 'amarre-plastico-15-cm-x-3-5-mm-negro', 'amarre-plastico-55-cm-x-7-6-mm-negro', 'amarre-plastico-70-cm-x-9-0-mm-negro', 'amarre-plastico-70-cm-x-9-0-mm-natural', 'amarre-plastico-81-cm-x-9-0-mm-negro'];
 if (typeof window !== 'undefined') {
   try {
     const raw = localStorage.getItem(K.products);
@@ -193,6 +198,50 @@ if (typeof window !== 'undefined') {
       localStorage.setItem(K.products, JSON.stringify(list));
     }
     localStorage.setItem(MAIN_PHOTO_FLAG, '1');
+  } catch {}
+}
+
+/* 10-dic-2026 · Una sola vez por navegador: productos que vienen en bolsa o caja, con solo dos fotos
+   (primero el empaque con el producto al lado y luego el producto suelto). Solo si no se subieron fotos propias desde el panel. */
+const BAG_FIRST_FLAG = 'marwa.catalog-bolsa-primero.v4';
+const BAG_FIRST_IDS = [
+  'cable-drop-2-hilos-1-km',
+  'cable-utp-flexible-cat-6-multifilamento', // v3: fotos nuevas (carrete y detalle)
+  // v2: los que vienen en caja o blíster
+  'patch-panel-cat-6-de-24-puertos',
+  'patch-panel-cat-6-de-48-puertos',
+  'patch-panel-cat-6a-de-24-puertos',
+  'face-plate-rj-45-tipo-keystone-sencillo',
+  'face-plate-rj-45-tipo-keystone-doble',
+  'plug-rj45-ftp-cat-6a-blindado',
+  'patch-cord-utp-cat-6-de-5-m-rojo',
+  'patch-cord-utp-cat-6a-de-1-m-azul',
+  'patch-cord-utp-cat-6a-de-3-ft-rojo',
+  'patch-cord-fibra-sc-apc-sc-upc-3-m',
+  'patch-cord-fibra-sc-apc-sc-apc-3-m',
+  'patch-cord-fibra-lc-upc-lc-upc-3-m',
+  'patch-cord-fibra-sc-upc-sc-upc-3-m',
+  'jack-keystone-cat-6-azul',
+  'espiral-para-cables-3-4-pulg-negro-5-m',
+  'espiral-para-cables-1-2-pulg-natural-5-m',
+  'amarre-plastico-15-cm-x-3-5-mm-negro',
+  'amarre-plastico-55-cm-x-7-6-mm-negro',
+  'amarre-plastico-70-cm-x-9-0-mm-negro',
+  'amarre-plastico-70-cm-x-9-0-mm-natural',
+  'amarre-plastico-81-cm-x-9-0-mm-negro',
+];
+if (typeof window !== 'undefined') {
+  try {
+    const raw = localStorage.getItem(K.products);
+    if (raw && !localStorage.getItem(BAG_FIRST_FLAG)) {
+      const list = (JSON.parse(raw) as Product[]).map(p => {
+        const seed = BAG_FIRST_IDS.includes(p.id) && seedProducts.find(s => s.id === p.id);
+        const own = [p.image, ...(p.gallery ?? [])].every(x => x.startsWith(`/assets/productos/${p.id}-`));
+        return seed && own ? {...p, image: seed.image, gallery: seed.gallery} : p;
+      });
+      localStorage.setItem(K.products, JSON.stringify(list));
+    }
+    localStorage.setItem(BAG_FIRST_FLAG, '1');
   } catch {}
 }
 
@@ -242,6 +291,42 @@ if (typeof window !== 'undefined') {
   } catch {}
 }
 
+/* 9-dic-2026 · Una sola vez por navegador: las medidas en metros se escriben "mts" (no "m") en nombre, descripción,
+   características, especificaciones y presentación de los productos ya guardados. "mm", "km" y "m²" no cambian. */
+const MTS_FLAG = 'marwa.catalog-metros-mts.v1';
+export const toMts = (t: string) => t.replace(/(\d)\s?m(?![A-Za-z0-9²³/])/g, '$1 mts');
+if (typeof window !== 'undefined') {
+  try {
+    const raw = localStorage.getItem(K.products);
+    if (raw && !localStorage.getItem(MTS_FLAG)) {
+      const list = (JSON.parse(raw) as Product[]).map(p => ({
+        ...p,
+        name: toMts(p.name),
+        description: toMts(p.description),
+        unit: toMts(p.unit),
+        features: p.features.map(toMts),
+        ...(p.specs ? {specs: Object.fromEntries(Object.entries(p.specs).map(([k, v]) => [k, toMts(v)]))} : {}),
+      }));
+      localStorage.setItem(K.products, JSON.stringify(list));
+    }
+    localStorage.setItem(MTS_FLAG, '1');
+  } catch {}
+}
+
+/* 9-dic-2026 · Precio piloto ($2) en los productos guardados sin precio, para las pruebas de compra.
+   Al terminar: PILOT_PRICE = 0 en data/shopSeed.ts y subir esta versión; los que tengan exactamente el precio piloto vuelven a 0. */
+const PILOT_PRICE_FLAG = 'marwa.catalog-precio-piloto.v1';
+if (typeof window !== 'undefined') {
+  try {
+    const raw = localStorage.getItem(K.products);
+    if (raw && !localStorage.getItem(PILOT_PRICE_FLAG)) {
+      const list = (JSON.parse(raw) as Product[]).map(p => (PILOT_PRICE > 0 ? (p.price > 0 ? p : {...p, price: PILOT_PRICE}) : p.price === 2 ? {...p, price: 0} : p));
+      localStorage.setItem(K.products, JSON.stringify(list));
+    }
+    localStorage.setItem(PILOT_PRICE_FLAG, '1');
+  } catch {}
+}
+
 export const useProducts = () => usePersisted<Product[]>(K.products, seedProducts);
 export const readProducts = () => read<Product[]>(K.products, seedProducts);
 
@@ -276,7 +361,7 @@ function logStock(moves: Omit<StockMove, 'id' | 'at'>[]) {
 function restock(orderId: string, items: {id: string; qty: number}[], reason: string) {
   write(K.products, readProducts().map(p => {
     const it = items.find(i => i.id === p.id);
-    return it ? {...p, stock: p.stock + it.qty} : p;
+    return it && tracksStock(p) ? {...p, stock: p.stock + it.qty} : p; // sin precio no se lleva stock (9-dic-2026)
   }));
   logStock(items.map(i => ({productId: i.id, delta: i.qty, reason, ref: orderId})));
 }
@@ -294,8 +379,15 @@ export function resetProducts() {
 type PilotBackup = Record<string, {price: number; stock: number}>;
 export const usePilotActive = () => usePersisted<PilotBackup | null>(K.pilot, null) !== null;
 const pilotOn = () => read<PilotBackup | null>(K.pilot, null) !== null;
-/** Precio "por confirmar": no se puede comprar, salvo en la prueba piloto. */
+/** Precio "por confirmar" (precio 0): solo cambia lo que se muestra ("Precio por confirmar").
+   9-dic-2026: la usuaria pidió que TODOS los productos se puedan agregar al carrito y comprar, aunque no tengan precio. */
 export const isPricePending = (p: {price: number}, pilot: boolean) => p.price <= 0 && !pilot;
+/* 9-dic-2026: sin precio el producto aún no tiene inventario cargado (stock 0 en todo el catálogo), así que se vende
+   sin límite de stock. Cuando el vendedor le pone precio, vuelve a contar su stock real (y en la prueba piloto también). */
+export const UNLIMITED_STOCK = 9999;
+export const tracksStock = (p: {price: number}, pilot = pilotOn()) => (p.price > 0 && !(PILOT_PRICE > 0 && p.price === PILOT_PRICE)) || pilot; // con precio piloto tampoco se lleva stock
+export const stockFor = (p: {price: number; stock: number}, pilot = pilotOn()) => (tracksStock(p, pilot) ? p.stock : UNLIMITED_STOCK);
+export const isSoldOut = (p: {price: number; stock: number}, pilot = pilotOn()) => stockFor(p, pilot) <= 0;
 
 export function loadPilotData() {
   const list = readProducts();
@@ -322,10 +414,10 @@ const EMPTY_CART: CartLine[] = [];
 export const useCart = () => usePersisted<CartLine[]>(K.cart, EMPTY_CART);
 const readCart = () => read<CartLine[]>(K.cart, EMPTY_CART);
 
-/* Sin precio (0 = por confirmar) no se puede comprar: se cotiza con un asesor. */
+/* 9-dic-2026: también se compran los productos sin precio (ver stockFor). */
 function stockOf(id: string) {
   const p = readProducts().find(p => p.id === id);
-  return p && (p.price > 0 || pilotOn()) ? p.stock : 0;
+  return p ? stockFor(p) : 0;
 }
 /** Returns the quantity actually in the cart after adding. */
 export function addToCart(id: string, qty = 1) {
@@ -346,7 +438,8 @@ export type DetailedLine = CartLine & {product: Product};
 export function detailCart(cart: CartLine[], products: Product[]) {
   const lines: DetailedLine[] = cart
     .map(l => ({...l, product: products.find(p => p.id === l.id)!}))
-    .filter(l => l.product && l.product.visible);
+    // 9-dic-2026: los colores secundarios (amarre blanco, bota azul…) están ocultos en los listados pero SÍ se compran
+    .filter(l => l.product && (l.product.visible || hiddenColorIds.includes(l.product.id)));
   const subtotal = lines.reduce((s, l) => s + l.product.price * l.qty, 0);
   const units = lines.reduce((s, l) => s + l.qty, 0);
   return {lines, subtotal, units};
@@ -534,7 +627,7 @@ export function reorder(order: Order) {
   let added = 0;
   for (const item of order.items) {
     const product = products.find(p => p.id === item.id);
-    if (!product?.visible) { short.push(item.name); continue; }
+    if (!product || !(product.visible || hiddenColorIds.includes(product.id))) { short.push(item.name); continue; }
     const before = readCart().find(l => l.id === item.id)?.qty ?? 0;
     const after = addToCart(item.id, item.qty);
     if (after > before) added += 1;
@@ -548,7 +641,7 @@ export function placeOrder(input: {email: string; customer: Profile; notes: stri
   const products = readProducts();
   const {lines, subtotal} = detailCart(readCart(), products);
   if (!lines.length) throw new Error('Tu carrito está vacío.');
-  const short = lines.find(l => l.qty > l.product.stock);
+  const short = lines.find(l => l.qty > stockFor(l.product));
   if (short) throw new Error(`Solo quedan ${short.product.stock} unidades de ${short.product.name}.`);
 
   const orders = readOrders();
@@ -571,9 +664,9 @@ export function placeOrder(input: {email: string; customer: Profile; notes: stri
   write(K.orders, [order, ...orders]);
   write(K.products, products.map(p => {
     const l = lines.find(x => x.id === p.id);
-    return l ? {...p, stock: p.stock - l.qty} : p;
+    return l && tracksStock(p) ? {...p, stock: p.stock - l.qty} : p;
   }));
-  logStock(lines.map(l => ({productId: l.id, delta: -l.qty, reason: 'Venta', ref: order.id})));
+  logStock(lines.filter(l => tracksStock(l.product)).map(l => ({productId: l.id, delta: -l.qty, reason: 'Venta', ref: order.id})));
   clearCart();
   return order;
 }
@@ -670,12 +763,12 @@ function takeStock(order: Order) {
   // Un producto retirado del catálogo no tiene stock que apartar.
   const short = order.items.find(i => {
     const product = products.find(p => p.id === i.id);
-    return product && product.stock < i.qty;
+    return product && stockFor(product) < i.qty;
   });
   if (short) throw new Error(`No hay stock suficiente de ${short.name} para reactivar el pedido.`);
   write(K.products, products.map(p => {
     const it = order.items.find(i => i.id === p.id);
-    return it ? {...p, stock: p.stock - it.qty} : p;
+    return it && tracksStock(p) ? {...p, stock: p.stock - it.qty} : p;
   }));
   logStock(order.items.map(i => ({productId: i.id, delta: -i.qty, reason: 'Pedido reactivado', ref: order.id})));
 }

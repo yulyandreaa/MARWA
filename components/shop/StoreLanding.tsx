@@ -44,9 +44,6 @@ export function StoreLanding() {
 /* 1 · Hero en carrusel: 16:9, alto min(82svh, 768px) */
 /* Fotos de producto sin empaque (Magnific, con fotos reales de MARWA como referencia). theme = color del texto */
 const heroSlides: {image: string; mobile?: string; theme: string; bg: string; pos: string; eyebrow: string; title: string; text: string; cta: string; href: string; layout?: string; chips?: boolean | 'float'; cards?: boolean; titleNode?: 'marwot' | 'aliado'}[] = [
-  {image: '/assets/hero-p-fibra-personaje-v2.jpg', mobile: '/assets/tienda-marwot-movil-v1.jpg', theme: 'dark', bg: 'linear-gradient(180deg, rgb(4,14,44) 0%, rgb(6,20,58) 50%, rgb(8,26,70) 100%)', pos: '70% 50%', eyebrow: '', title: 'MARWOT te conecta con todo lo que necesitas',
-    /* 3-dic-2026: juego tipográfico (referencias del usuario). 3 diseños para escoger: /tienda?tipo=1|2|3 */
-    titleNode: 'marwot', text: 'Cableado, fibra óptica, canalización y más, con despacho a los 32 departamentos.', cta: 'Explorar la tienda', href: '/tienda?vista=todos'},
   /* 24-nov-2026: el bodegón del portafolio pasa a ser banner principal, con más luz (Magnific, productos reales con su marca).
      Los otros 3 banners quedan guardados abajo por si se quieren volver a usar. */
   /* 3-dic-2026: el mismo bodegón v5 (fondo con luces que le gusta al cliente) + el arco con puntos azul → rojo del banner
@@ -54,9 +51,14 @@ const heroSlides: {image: string; mobile?: string; theme: string; bg: string; po
      Hay 4 variantes del arco: hero-p-bodegon-v7-1 … v7-4; la v8 es la v7-4 con el arco más difuminado (pedido del usuario).
      Las categorías alrededor del arco van en código (BodegonChips). La v5 queda de respaldo. */
   {image: '/assets/hero-p-bodegon-v8.jpg', chips: true, mobile: '/assets/tienda-bodegon-movil-v1.jpg', layout: 'shrink', theme: 'light', bg: 'linear-gradient(180deg, rgb(211,223,248) 0%, rgb(218,226,248) 25%, rgb(219,227,249) 50%, rgb(207,215,245) 75%, rgb(218,227,247) 100%)', pos: '70% 50%', eyebrow: '', title: 'Un portafolio.|*Infinitas~conexiones.', text: 'Soluciones en conectividad, infraestructura y energía para proyectos que no se detienen.', cta: 'Explorar portafolio', href: '/tienda?vista=todos'},
+  /* 9-dic-2026: el oscuro (MARWOT con fibra) va en la mitad para intercalar claro / oscuro / claro */
+  {image: '/assets/hero-p-fibra-personaje-v2.jpg', mobile: '/assets/tienda-marwot-movil-v1.jpg', theme: 'dark', bg: 'linear-gradient(180deg, rgb(4,14,44) 0%, rgb(6,20,58) 50%, rgb(8,26,70) 100%)', pos: '70% 50%', eyebrow: '', title: 'MARWOT te conecta con todo lo que necesitas',
+    /* 3-dic-2026: juego tipográfico (referencias del usuario). 3 diseños para escoger: /tienda?tipo=1|2|3 */
+    titleNode: 'marwot', text: 'Cableado, fibra óptica, canalización y más, con despacho a los 32 departamentos.', cta: 'Explorar la tienda', href: '/tienda?vista=todos'},
   /* 3-dic-2026: 3ª propuesta = MARWOT protagonista con pocos productos (Magnific, opción 3) y categorías flotando a su alrededor.
      La v1 (MARWOT montado sobre el bodegón v8) se sintió muy cargada. */
-  {image: '/assets/hero-p-bodegon-marwot-v5.jpg', cards: true, mobile: '/assets/tienda-marwot-categorias-movil-v1.jpg', layout: 'shrink', theme: 'light', bg: 'linear-gradient(180deg, rgb(211,223,248) 0%, rgb(218,226,248) 25%, rgb(219,227,249) 50%, rgb(207,215,245) 75%, rgb(218,227,247) 100%)', pos: '70% 50%', eyebrow: '', title: 'Seis líneas. Un solo aliado.', titleNode: 'aliado', text: 'Todo lo que tu proyecto necesita, con el respaldo y la asesoría de MARWA.', cta: 'Ver categorías', href: '/tienda?vista=todos'},
+  /* 9-dic-2026: v7 = imagen hecha por la usuaria en ChatGPT, con el borde derecho fundido al lavanda del slide con el MARWOT oficial (1536×1024 → 2257×1513); móvil v2 sale de la misma */
+  {image: '/assets/hero-p-bodegon-marwot-v7.jpg', cards: true, mobile: '/assets/tienda-marwot-categorias-movil-v3.jpg', layout: 'shrink', theme: 'light', bg: 'linear-gradient(180deg, rgb(211,223,248) 0%, rgb(218,226,248) 25%, rgb(219,227,249) 50%, rgb(207,215,245) 75%, rgb(218,227,247) 100%)', pos: '70% 50%', eyebrow: '', title: 'Seis líneas. Un solo aliado.', titleNode: 'aliado', text: 'Todo lo que tu proyecto necesita, con el respaldo y la asesoría de MARWA.', cta: 'Ver categorías', href: '/tienda?vista=todos'},
 ];
 /* banners anteriores, guardados (24-nov-2026):
   {image: '/assets/hero-p-patch-cord-v2-hq.jpg', theme: 'light', bg: 'linear-gradient(180deg, rgb(237,246,252) 0%, rgb(240,247,252) 30%, rgb(227,240,250) 55%, rgb(224,237,249) 75%, rgb(228,241,250) 100%)', pos: '70% 50%', eyebrow: 'Cableado estructurado', title: 'Cada punto de tu red, bien conectado', text: 'Cable UTP, patch cord, patch panel y accesorios.', cta: 'Comprar cableado', href: '/tienda?categoria=cableado'},
@@ -289,7 +291,7 @@ function LineTabs() {
 /* Solo se muestran los banners cuyo producto existe en el inventario (11-nov-2026: Cat. 5E interior y rack
    no están en el Excel, quedan guardados por si vuelven). */
 const featured = [
-  {id: 'cable-utp-flexible-cat-6-multifilamento', image: '/assets/destacado-utp-flex-cat6-v4.jpg', mobile: '/assets/destacado-utp-movil-v1.jpg', title: ['Cable UTP flexible', 'Cat. ', '6'], alt: 'Carrete de cable UTP flexible Cat. 6 multifilamento MARWA de 305 m sobre ondas azules y rojas'},
+  {id: 'cable-utp-flexible-cat-6-multifilamento', image: '/assets/destacado-utp-flex-cat6-v4.jpg', mobile: '/assets/destacado-utp-movil-v1.jpg', title: ['Cable UTP flexible', 'Cat. ', '6'], alt: 'Carrete de cable UTP flexible Cat. 6 multifilamento MARWA de 305 mts sobre ondas azules y rojas'},
   /* 20-nov: el Cat. 5E interior (destacado-cable-cat5e-v1.jpg) no está en el inventario; se reemplazó por el UTP flexible Cat. 6 */
 /* 20-nov: la usuaria pidió dejar solo el UTP flexible Cat. 6. DROP y rack quedan guardados:
   {id: 'cable-drop-1-hilo-1-km', image: '/assets/destacado-fibra-drop-v2.jpg', title: ['Cable de fibra óptica', '', 'DROP'], alt: 'Bobina de fibra óptica Drop-Core MARWA sobre ondas azules y rojas'},

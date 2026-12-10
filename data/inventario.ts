@@ -31,8 +31,8 @@ export const inventoryProducts: Product[] = [
       "presentacion": "Carrete",
       "Marca": "MARWA",
       "Color": "Negro",
-      "Medida": "305 m / 1000 ft",
-      "Contenido": "305 m"
+      "Medida": "305 mts / 1000 ft",
+      "Contenido": "305 mts"
     },
     "gallery": [
       "/assets/productos/cable-utp-cat-6a-pe-2.jpg"
@@ -92,7 +92,7 @@ export const inventoryProducts: Product[] = [
       "presentacion": "Carrete",
       "Marca": "MARWA",
       "Color": "Violeta",
-      "Medida": "305 m"
+      "Medida": "305 mts"
     },
     "gallery": [
       "/assets/productos/cable-f-utp-cat-6a-lszh-2.jpg"
@@ -128,8 +128,8 @@ export const inventoryProducts: Product[] = [
       "presentacion": "Caja",
       "Marca": "MARWA",
       "Color": "Azul",
-      "Medida": "305 m / 1000 ft",
-      "Contenido": "305 m"
+      "Medida": "305 mts / 1000 ft",
+      "Contenido": "305 mts"
     },
     "gallery": [
       "/assets/productos/cable-utp-cat-6-lszh-rigido-2.jpg",
@@ -146,13 +146,13 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-005",
     "name": "Cable UTP flexible Cat 6 multifilamento",
     "category": "cableado",
-    "description": "Cable UTP flexible Cat 6 multifilamento de MARWA para la línea de cableado estructurado. Multifilamento 7/0.19 mm, 100% cobre certificado, CE, ISO, RoHS, 305 m.",
+    "description": "Cable UTP flexible Cat 6 multifilamento de MARWA para la línea de cableado estructurado. Multifilamento 7/0.19 mm, 100% cobre certificado, CE, ISO, RoHS, 305 mts.",
     "image": "/assets/productos/cable-utp-flexible-cat-6-multifilamento-1.jpg",
     "features": [
       "Multifilamento 7/0.19 mm",
       "100% cobre certificado",
       "CE, ISO, RoHS",
-      "305 m"
+      "305 mts"
     ],
     "price": 0,
     "unit": "carrete",
@@ -164,9 +164,11 @@ export const inventoryProducts: Product[] = [
       "presentacion": "Carrete",
       "Marca": "MARWA",
       "Color": "Azul",
-      "Medida": "305 m"
+      "Medida": "305 mts"
     },
-    "gallery": [],
+    "gallery": [
+      "/assets/productos/cable-utp-flexible-cat-6-multifilamento-3.jpg"
+    ],
     "datasheet": {
       "name": "MARWA_Ficha_Cable_UTP_Cat6_Multifilar_Flexible.pdf",
       "url": "/fichas/marwa-ficha-utp-cat-6-multifilar-flex.pdf",
@@ -176,10 +178,10 @@ export const inventoryProducts: Product[] = [
   {
     "id": "patch-cord-utp-cat-6-de-5-m-rojo",
     "sku": "MW-006",
-    "name": "Patch cord UTP Cat 6 de 5 m rojo",
+    "name": "Patch cord UTP Cat 6 de 5 mts rojo",
     "category": "cableado",
-    "description": "Patch cord UTP Cat 6 de 5 m rojo de MARWA para la línea de cableado estructurado. Multifilar, 100% cobre, RITEL, cable certificado.",
-    "image": "/assets/productos/patch-cord-utp-cat-6-de-5-m-rojo-1.jpg",
+    "description": "Patch cord UTP Cat 6 de 5 mts rojo de MARWA para la línea de cableado estructurado. Multifilar, 100% cobre, RITEL, cable certificado.",
+    "image": "/assets/productos/patch-cord-utp-cat-6-de-5-m-rojo-2.jpg",
     "features": [
       "Multifilar",
       "100% cobre",
@@ -196,13 +198,11 @@ export const inventoryProducts: Product[] = [
       "presentacion": "Bolsa",
       "Marca": "MARWA",
       "Color": "Rojo",
-      "Medida": "5 m",
+      "Medida": "5 mts",
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-cord-utp-cat-6-de-5-m-rojo-2.jpg",
-      "/assets/productos/patch-cord-utp-cat-6-de-5-m-rojo-3.jpg",
-      "/assets/productos/patch-cord-utp-cat-6-de-5-m-rojo-4.jpg"
+      "/assets/productos/patch-cord-utp-cat-6-de-5-m-rojo-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Patch_Cord_Cat6.pdf",
@@ -213,10 +213,10 @@ export const inventoryProducts: Product[] = [
   {
     "id": "patch-cord-utp-cat-6a-de-1-m-azul",
     "sku": "MW-007",
-    "name": "Patch cord UTP Cat 6A de 1 m azul",
+    "name": "Patch cord UTP Cat 6A de 1 mts azul",
     "category": "cableado",
-    "description": "Patch cord UTP Cat 6A de 1 m azul de MARWA para la línea de cableado estructurado. Multifilar, 100% cobre, RITEL, cable certificado.",
-    "image": "/assets/productos/patch-cord-utp-cat-6a-de-1-m-azul-1.jpg",
+    "description": "Patch cord UTP Cat 6A de 1 mts azul de MARWA para la línea de cableado estructurado. Multifilar, 100% cobre, RITEL, cable certificado.",
+    "image": "/assets/productos/patch-cord-utp-cat-6a-de-1-m-azul-2.jpg",
     "features": [
       "Multifilar",
       "100% cobre",
@@ -233,12 +233,11 @@ export const inventoryProducts: Product[] = [
       "presentacion": "Bolsa",
       "Marca": "MARWA",
       "Color": "Azul",
-      "Medida": "1 m",
+      "Medida": "1 mts",
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-cord-utp-cat-6a-de-1-m-azul-2.jpg",
-      "/assets/productos/patch-cord-utp-cat-6a-de-1-m-azul-3.jpg"
+      "/assets/productos/patch-cord-utp-cat-6a-de-1-m-azul-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Patch_Cord_Cat6A.pdf",
@@ -251,10 +250,10 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-008",
     "name": "Patch cord UTP Cat 6A de 3 ft rojo",
     "category": "cableado",
-    "description": "Patch cord UTP Cat 6A de 3 ft rojo de MARWA para la línea de cableado estructurado. 3 ft (0,9 m), rojo.",
-    "image": "/assets/productos/patch-cord-utp-cat-6a-de-3-ft-rojo-1.jpg",
+    "description": "Patch cord UTP Cat 6A de 3 ft rojo de MARWA para la línea de cableado estructurado. 3 ft (0,9 mts), rojo.",
+    "image": "/assets/productos/patch-cord-utp-cat-6a-de-3-ft-rojo-3.jpg",
     "features": [
-      "3 ft (0,9 m)",
+      "3 ft (0,9 mts)",
       "Rojo"
     ],
     "price": 0,
@@ -267,12 +266,10 @@ export const inventoryProducts: Product[] = [
       "presentacion": "Bolsa",
       "Marca": "MARWA",
       "Color": "Rojo",
-      "Medida": "3 ft (0,9 m)"
+      "Medida": "3 ft (0,9 mts)"
     },
     "gallery": [
-      "/assets/productos/patch-cord-utp-cat-6a-de-3-ft-rojo-2.jpg",
-      "/assets/productos/patch-cord-utp-cat-6a-de-3-ft-rojo-3.jpg",
-      "/assets/productos/patch-cord-utp-cat-6a-de-3-ft-rojo-4.jpg"
+      "/assets/productos/patch-cord-utp-cat-6a-de-3-ft-rojo-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Patch_Cord_Cat6A.pdf",
@@ -286,7 +283,7 @@ export const inventoryProducts: Product[] = [
     "name": "Plug RJ45 FTP Cat 6A blindado",
     "category": "cableado",
     "description": "Plug RJ45 FTP Cat 6A blindado de MARWA para la línea de cableado estructurado. Blindado, incluye guía de hilos, metálico / transparente.",
-    "image": "/assets/productos/plug-rj45-ftp-cat-6a-blindado-1.jpg",
+    "image": "/assets/productos/plug-rj45-ftp-cat-6a-blindado-2.jpg",
     "features": [
       "Blindado",
       "Incluye guía de hilos",
@@ -304,8 +301,7 @@ export const inventoryProducts: Product[] = [
       "Color": "Metálico / transparente"
     },
     "gallery": [
-      "/assets/productos/plug-rj45-ftp-cat-6a-blindado-2.jpg",
-      "/assets/productos/plug-rj45-ftp-cat-6a-blindado-4.jpg"
+      "/assets/productos/plug-rj45-ftp-cat-6a-blindado-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Plug_RJ45_Cat6A_Blindado.pdf",
@@ -319,7 +315,7 @@ export const inventoryProducts: Product[] = [
     "name": "Jack keystone Cat 6 azul",
     "category": "cableado",
     "description": "Jack keystone Cat 6 de MARWA para la línea de cableado estructurado. 1 Gbps, 250 MHz. Disponible en azul y rojo.",
-    "image": "/assets/productos/jack-keystone-cat-6-azul-1.jpg",
+    "image": "/assets/productos/jack-keystone-cat-6-azul-3.jpg",
     "features": [
       "1 Gbps",
       "250 MHz",
@@ -338,8 +334,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/jack-keystone-cat-6-azul-3.jpg",
-      "/assets/productos/jack-keystone-cat-6-azul-4.jpg"
+      "/assets/productos/jack-keystone-cat-6-azul-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Jack_Keystone_Cat6.pdf",
@@ -498,7 +493,7 @@ export const inventoryProducts: Product[] = [
     "name": "Patch panel Cat 6 de 24 puertos",
     "category": "cableado",
     "description": "Patch panel Cat 6 de 24 puertos de MARWA para la línea de cableado estructurado. RITEL, 100% cobre, cable certificado, 24 puertos.",
-    "image": "/assets/productos/patch-panel-cat-6-de-24-puertos-1.jpg",
+    "image": "/assets/productos/patch-panel-cat-6-de-24-puertos-2.jpg",
     "features": [
       "RITEL",
       "100% cobre",
@@ -519,8 +514,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-panel-cat-6-de-24-puertos-2.jpg",
-      "/assets/productos/patch-panel-cat-6-de-24-puertos-3.jpg"
+      "/assets/productos/patch-panel-cat-6-de-24-puertos-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Patch_Panel_24_Puertos_Cat6.pdf",
@@ -534,7 +528,7 @@ export const inventoryProducts: Product[] = [
     "name": "Patch panel Cat 6 de 48 puertos",
     "category": "cableado",
     "description": "Patch panel Cat 6 de 48 puertos de MARWA para la línea de cableado estructurado. RITEL, 100% cobre, cable certificado, incluye Jack keystone negro (MW-012).",
-    "image": "/assets/productos/patch-panel-cat-6-de-48-puertos-1.jpg",
+    "image": "/assets/productos/patch-panel-cat-6-de-48-puertos-2.jpg",
     "features": [
       "RITEL",
       "100% cobre",
@@ -555,8 +549,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-panel-cat-6-de-48-puertos-2.jpg",
-      "/assets/productos/patch-panel-cat-6-de-48-puertos-3.jpg"
+      "/assets/productos/patch-panel-cat-6-de-48-puertos-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Patch_Panel_48_Puertos_Cat6.pdf",
@@ -570,7 +563,7 @@ export const inventoryProducts: Product[] = [
     "name": "Patch panel Cat 6A de 24 puertos",
     "category": "cableado",
     "description": "Patch panel Cat 6A de 24 puertos de MARWA para la línea de cableado estructurado. 500 MHz, 10 Gbps, RITEL, 24 puertos.",
-    "image": "/assets/productos/patch-panel-cat-6a-de-24-puertos-1.jpg",
+    "image": "/assets/productos/patch-panel-cat-6a-de-24-puertos-2.jpg",
     "features": [
       "500 MHz",
       "10 Gbps",
@@ -591,8 +584,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-panel-cat-6a-de-24-puertos-2.jpg",
-      "/assets/productos/patch-panel-cat-6a-de-24-puertos-3.jpg"
+      "/assets/productos/patch-panel-cat-6a-de-24-puertos-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Herraje_24_Puertos_Cat6A.pdf",
@@ -605,10 +597,10 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-020",
     "name": "Fibra óptica 48",
     "category": "fibra",
-    "description": "Fibra óptica 48 de MARWA para la línea de fibra óptica. Vano 100 m, varios tubos de colores con varias fibras cada uno, peso bruto 170 kg, carrete No. 25070002 (a mano).",
+    "description": "Fibra óptica 48 de MARWA para la línea de fibra óptica. Vano 100 mts, varios tubos de colores con varias fibras cada uno, peso bruto 170 kg, carrete No. 25070002 (a mano).",
     "image": "/assets/productos/fibra-optica-48-1.jpg",
     "features": [
-      "Vano 100 m",
+      "Vano 100 mts",
       "Varios tubos de colores con varias fibras cada uno",
       "Peso bruto 170 kg",
       "Carrete No. 25070002 (a mano)"
@@ -622,8 +614,8 @@ export const inventoryProducts: Product[] = [
       "modo": "Monomodo",
       "Marca": "MARWA",
       "Color": "Negro",
-      "Medida": "2000 m en este carrete",
-      "Contenido": "2000 m"
+      "Medida": "2000 mts en este carrete",
+      "Contenido": "2000 mts"
     },
     "gallery": [
       "/assets/productos/fibra-optica-48-2.jpg",
@@ -635,13 +627,13 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-021",
     "name": "Cable DROP 2 hilos 1 km",
     "category": "fibra",
-    "description": "Cable DROP 2 hilos 1 km de MARWA para la línea de fibra óptica. 2 hilos, exterior FTTH, punto verde en el carrete, 1 km (1000 m).",
+    "description": "Cable DROP 2 hilos 1 km de MARWA para la línea de fibra óptica. 2 hilos, exterior FTTH, punto verde en el carrete, 1 km (1000 mts).",
     "image": "/assets/productos/cable-drop-2-hilos-1-km-1.jpg",
     "features": [
       "2 hilos",
       "Exterior FTTH",
       "Punto verde en el carrete",
-      "1 km (1000 m)"
+      "1 km (1000 mts)"
     ],
     "price": 0,
     "unit": "carrete de madera",
@@ -652,12 +644,11 @@ export const inventoryProducts: Product[] = [
       "modo": "Monomodo",
       "Marca": "MARWA",
       "Color": "Negro",
-      "Medida": "1 km (1000 m)",
-      "Contenido": "1000 m"
+      "Medida": "1 km (1000 mts)",
+      "Contenido": "1000 mts"
     },
     "gallery": [
-      "/assets/productos/cable-drop-2-hilos-1-km-2.jpg",
-      "/assets/productos/cable-drop-2-hilos-1-km-3.jpg"
+      "/assets/productos/cable-drop-2-hilos-1-km-2.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Fibra_Optica_DROP_2_Hilos.pdf",
@@ -670,12 +661,12 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-022",
     "name": "Cable DROP 1 hilo 1 km",
     "category": "fibra",
-    "description": "Cable DROP 1 hilo 1 km de MARWA para la línea de fibra óptica. 1 hilo, exterior FTTH, 1 km (1000 m), negro.",
+    "description": "Cable DROP 1 hilo 1 km de MARWA para la línea de fibra óptica. 1 hilo, exterior FTTH, 1 km (1000 mts), negro.",
     "image": "/assets/productos/cable-drop-1-hilo-1-km-1.jpg",
     "features": [
       "1 hilo",
       "Exterior FTTH",
-      "1 km (1000 m)",
+      "1 km (1000 mts)",
       "Negro"
     ],
     "price": 0,
@@ -687,8 +678,8 @@ export const inventoryProducts: Product[] = [
       "modo": "Monomodo",
       "Marca": "MARWA",
       "Color": "Negro",
-      "Medida": "1 km (1000 m)",
-      "Contenido": "1000 m"
+      "Medida": "1 km (1000 mts)",
+      "Contenido": "1000 mts"
     },
     "gallery": [
       "/assets/productos/cable-drop-1-hilo-1-km-2.jpg"
@@ -735,12 +726,12 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-024",
     "name": "Splitter PLC tipo tubo 1x8 SC/APC",
     "category": "fibra",
-    "description": "Splitter PLC tipo tubo 1x8 SC/APC de MARWA para la línea de fibra óptica. Conector SC/APC, cable Φ 0,9 mm SM, 1x8, 1,5 m, blanco / verde.",
+    "description": "Splitter PLC tipo tubo 1x8 SC/APC de MARWA para la línea de fibra óptica. Conector SC/APC, cable Φ 0,9 mm SM, 1x8, 1,5 mts, blanco / verde.",
     "image": "/assets/productos/splitter-plc-tipo-tubo-1x8-sc-apc-2.jpg",
     "features": [
       "Conector SC/APC",
       "Cable Φ 0,9 mm SM",
-      "1x8, 1,5 m",
+      "1x8, 1,5 mts",
       "Blanco / verde"
     ],
     "price": 0,
@@ -752,7 +743,7 @@ export const inventoryProducts: Product[] = [
       "conector": "SC/APC",
       "Marca": "MARWA",
       "Color": "Blanco / verde",
-      "Medida": "1x8, 1,5 m",
+      "Medida": "1x8, 1,5 mts",
       "Contenido": "1"
     },
     "gallery": [
@@ -764,12 +755,12 @@ export const inventoryProducts: Product[] = [
     "sku": "MW-025",
     "name": "Splitter PLC tipo tubo 1x16 SC/APC",
     "category": "fibra",
-    "description": "Splitter PLC tipo tubo 1x16 SC/APC de MARWA para la línea de fibra óptica. Conector SC/APC, cable Φ 0,9 mm SM, 1x16, 1,5 m, blanco / verde.",
+    "description": "Splitter PLC tipo tubo 1x16 SC/APC de MARWA para la línea de fibra óptica. Conector SC/APC, cable Φ 0,9 mm SM, 1x16, 1,5 mts, blanco / verde.",
     "image": "/assets/productos/splitter-plc-tipo-tubo-1x16-sc-apc-2.jpg",
     "features": [
       "Conector SC/APC",
       "Cable Φ 0,9 mm SM",
-      "1x16, 1,5 m",
+      "1x16, 1,5 mts",
       "Blanco / verde"
     ],
     "price": 0,
@@ -781,7 +772,7 @@ export const inventoryProducts: Product[] = [
       "conector": "SC/APC",
       "Marca": "MARWA",
       "Color": "Blanco / verde",
-      "Medida": "1x16, 1,5 m",
+      "Medida": "1x16, 1,5 mts",
       "Contenido": "1"
     },
     "gallery": [
@@ -791,10 +782,10 @@ export const inventoryProducts: Product[] = [
   {
     "id": "patch-cord-fibra-sc-apc-sc-upc-3-m",
     "sku": "MW-026",
-    "name": "Patch cord fibra SC/APC-SC/UPC 3 m",
+    "name": "Patch cord fibra SC/APC-SC/UPC 3 mts",
     "category": "fibra",
-    "description": "Patch cord fibra SC/APC-SC/UPC 3 m de MARWA para la línea de fibra óptica. Monomodo, G657A2, RITEL, cable certificado.",
-    "image": "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-1.jpg",
+    "description": "Patch cord fibra SC/APC-SC/UPC 3 mts de MARWA para la línea de fibra óptica. Monomodo, G657A2, RITEL, cable certificado.",
+    "image": "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-3.jpg",
     "features": [
       "Monomodo",
       "G657A2",
@@ -810,22 +801,20 @@ export const inventoryProducts: Product[] = [
       "conector": "SC/APC – SC/UPC",
       "Marca": "MARWA",
       "Color": "Amarillo",
-      "Medida": "3 m, 3,0 mm",
+      "Medida": "3 mts, 3,0 mm",
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-2.jpg",
-      "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-3.jpg",
-      "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-4.jpg"
+      "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-1.jpg"
     ]
   },
   {
     "id": "patch-cord-fibra-sc-apc-sc-apc-3-m",
     "sku": "MW-027",
-    "name": "Patch cord fibra SC/APC-SC/APC 3 m",
+    "name": "Patch cord fibra SC/APC-SC/APC 3 mts",
     "category": "fibra",
-    "description": "Patch cord fibra SC/APC-SC/APC 3 m de MARWA para la línea de fibra óptica. Monomodo, G657A2, RITEL, cable certificado.",
-    "image": "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-1.jpg",
+    "description": "Patch cord fibra SC/APC-SC/APC 3 mts de MARWA para la línea de fibra óptica. Monomodo, G657A2, RITEL, cable certificado.",
+    "image": "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-3.jpg",
     "features": [
       "Monomodo",
       "G657A2",
@@ -841,22 +830,20 @@ export const inventoryProducts: Product[] = [
       "conector": "SC/APC",
       "Marca": "MARWA",
       "Color": "Amarillo",
-      "Medida": "3 m, 3,0 mm",
+      "Medida": "3 mts, 3,0 mm",
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-2.jpg",
-      "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-3.jpg",
-      "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-4.jpg"
+      "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-1.jpg"
     ]
   },
   {
     "id": "patch-cord-fibra-lc-upc-lc-upc-3-m",
     "sku": "MW-028",
-    "name": "Patch cord fibra LC/UPC-LC/UPC 3 m",
+    "name": "Patch cord fibra LC/UPC-LC/UPC 3 mts",
     "category": "fibra",
-    "description": "Patch cord fibra LC/UPC-LC/UPC 3 m de MARWA para la línea de fibra óptica. Monomodo, G657A2, RITEL, cable certificado.",
-    "image": "/assets/productos/patch-cord-fibra-lc-upc-lc-upc-3-m-1.jpg",
+    "description": "Patch cord fibra LC/UPC-LC/UPC 3 mts de MARWA para la línea de fibra óptica. Monomodo, G657A2, RITEL, cable certificado.",
+    "image": "/assets/productos/patch-cord-fibra-lc-upc-lc-upc-3-m-3.jpg",
     "features": [
       "Monomodo",
       "G657A2",
@@ -872,22 +859,20 @@ export const inventoryProducts: Product[] = [
       "conector": "LC/UPC",
       "Marca": "MARWA",
       "Color": "Amarillo",
-      "Medida": "3 m, 3,0 mm",
+      "Medida": "3 mts, 3,0 mm",
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-cord-fibra-lc-upc-lc-upc-3-m-2.jpg",
-      "/assets/productos/patch-cord-fibra-lc-upc-lc-upc-3-m-3.jpg",
-      "/assets/productos/patch-cord-fibra-lc-upc-lc-upc-3-m-4.jpg"
+      "/assets/productos/patch-cord-fibra-lc-upc-lc-upc-3-m-1.jpg"
     ]
   },
   {
     "id": "patch-cord-fibra-sc-upc-sc-upc-3-m",
     "sku": "MW-029",
-    "name": "Patch cord fibra SC/UPC-SC/UPC 3 m",
+    "name": "Patch cord fibra SC/UPC-SC/UPC 3 mts",
     "category": "fibra",
-    "description": "Patch cord fibra SC/UPC-SC/UPC 3 m de MARWA para la línea de fibra óptica. Monomodo, G657A2, RITEL, cable certificado.",
-    "image": "/assets/productos/patch-cord-fibra-sc-upc-sc-upc-3-m-1.jpg",
+    "description": "Patch cord fibra SC/UPC-SC/UPC 3 mts de MARWA para la línea de fibra óptica. Monomodo, G657A2, RITEL, cable certificado.",
+    "image": "/assets/productos/patch-cord-fibra-sc-upc-sc-upc-3-m-2.jpg",
     "features": [
       "Monomodo",
       "G657A2",
@@ -903,13 +888,11 @@ export const inventoryProducts: Product[] = [
       "conector": "SC/UPC",
       "Marca": "MARWA",
       "Color": "Amarillo",
-      "Medida": "3 m, 3,0 mm",
+      "Medida": "3 mts, 3,0 mm",
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-cord-fibra-sc-upc-sc-upc-3-m-2.jpg",
-      "/assets/productos/patch-cord-fibra-sc-upc-sc-upc-3-m-3.jpg",
-      "/assets/productos/patch-cord-fibra-sc-upc-sc-upc-3-m-4.jpg"
+      "/assets/productos/patch-cord-fibra-sc-upc-sc-upc-3-m-1.jpg"
     ]
   },
   {
@@ -918,7 +901,7 @@ export const inventoryProducts: Product[] = [
     "name": "Amarre plástico 10 cm x 2,5 mm negro",
     "category": "plastica",
     "description": "Amarre plástico 10 cm x 2,5 mm negro de MARWA para la línea de línea plástica. Resiste 18 lb, 10 cm x 2,5 mm, negro.",
-    "image": "/assets/productos/amarre-plastico-10-cm-x-2-5-mm-negro-1.jpg",
+    "image": "/assets/productos/amarre-plastico-10-cm-x-2-5-mm-negro-2.jpg",
     "features": [
       "Resiste 18 lb",
       "10 cm x 2,5 mm",
@@ -936,8 +919,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "100 unidades"
     },
     "gallery": [
-      "/assets/productos/amarre-plastico-10-cm-x-2-5-mm-negro-2.jpg",
-      "/assets/productos/amarre-plastico-10-cm-x-2-5-mm-negro-3.jpg"
+      "/assets/productos/amarre-plastico-10-cm-x-2-5-mm-negro-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Amarres_Plasticos_Nylon.pdf",
@@ -948,23 +930,23 @@ export const inventoryProducts: Product[] = [
   {
     "id": "amarre-plastico-10-cm-x-2-5-mm-natural",
     "sku": "MW-031",
-    "name": "Amarre plástico 10 cm x 2,5 mm natural",
+    "name": "Amarre plástico 10 cm x 2,5 mm blanco",
     "category": "plastica",
-    "description": "Amarre plástico 10 cm x 2,5 mm natural de MARWA para la línea de línea plástica. Resiste 18 lb, 10 cm x 2,5 mm, natural.",
+    "description": "Amarre plástico 10 cm x 2,5 mm blanco de MARWA para la línea de línea plástica. Resiste 18 lb, 10 cm x 2,5 mm, blanco.",
     "image": "/assets/productos/amarre-plastico-10-cm-x-2-5-mm-natural-1.jpg",
     "features": [
       "Resiste 18 lb",
       "10 cm x 2,5 mm",
-      "Natural"
+      "Blanco"
     ],
     "price": 0,
     "unit": "bolsa",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Amarres plásticos",
       "medida": "10 cm x 2,5 mm",
-      "color": "Natural",
+      "color": "Blanco",
       "Marca": "MARWA",
       "Contenido": "100 unidades"
     },
@@ -980,7 +962,7 @@ export const inventoryProducts: Product[] = [
     "name": "Amarre plástico 15 cm x 3,5 mm negro",
     "category": "plastica",
     "description": "Amarre plástico 15 cm x 3,5 mm negro de MARWA para la línea de línea plástica. Resiste 40 lb, 15 cm x 3,5 mm, negro.",
-    "image": "/assets/productos/amarre-plastico-15-cm-x-3-5-mm-negro-1.jpg",
+    "image": "/assets/productos/amarre-plastico-15-cm-x-3-5-mm-negro-2.jpg",
     "features": [
       "Resiste 40 lb",
       "15 cm x 3,5 mm",
@@ -998,8 +980,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "100 unidades"
     },
     "gallery": [
-      "/assets/productos/amarre-plastico-15-cm-x-3-5-mm-negro-2.jpg",
-      "/assets/productos/amarre-plastico-15-cm-x-3-5-mm-negro-3.jpg"
+      "/assets/productos/amarre-plastico-15-cm-x-3-5-mm-negro-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Amarres_Plasticos_Nylon.pdf",
@@ -1010,23 +991,23 @@ export const inventoryProducts: Product[] = [
   {
     "id": "amarre-plastico-15-cm-x-3-5-mm-natural",
     "sku": "MW-033",
-    "name": "Amarre plástico 15 cm x 3,5 mm natural",
+    "name": "Amarre plástico 15 cm x 3,5 mm blanco",
     "category": "plastica",
-    "description": "Amarre plástico 15 cm x 3,5 mm natural de MARWA para la línea de línea plástica. Resiste 40 lb, 15 cm x 3,5 mm, natural.",
+    "description": "Amarre plástico 15 cm x 3,5 mm blanco de MARWA para la línea de línea plástica. Resiste 40 lb, 15 cm x 3,5 mm, blanco.",
     "image": "/assets/productos/amarre-plastico-15-cm-x-3-5-mm-natural-1.jpg",
     "features": [
       "Resiste 40 lb",
       "15 cm x 3,5 mm",
-      "Natural"
+      "Blanco"
     ],
     "price": 0,
     "unit": "bolsa",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Amarres plásticos",
       "medida": "15 cm x 3,5 mm",
-      "color": "Natural",
+      "color": "Blanco",
       "Marca": "MARWA",
       "Contenido": "100 unidades"
     },
@@ -1071,23 +1052,23 @@ export const inventoryProducts: Product[] = [
   {
     "id": "amarre-plastico-20-cm-x-4-8-mm-natural",
     "sku": "MW-035",
-    "name": "Amarre plástico 20 cm x 4,8 mm natural",
+    "name": "Amarre plástico 20 cm x 4,8 mm blanco",
     "category": "plastica",
-    "description": "Amarre plástico 20 cm x 4,8 mm natural de MARWA para la línea de línea plástica. Resiste 50 lb, 20 cm x 4,8 mm, natural.",
+    "description": "Amarre plástico 20 cm x 4,8 mm blanco de MARWA para la línea de línea plástica. Resiste 50 lb, 20 cm x 4,8 mm, blanco.",
     "image": "/assets/productos/amarre-plastico-20-cm-x-4-8-mm-natural-1.jpg",
     "features": [
       "Resiste 50 lb",
       "20 cm x 4,8 mm",
-      "Natural"
+      "Blanco"
     ],
     "price": 0,
     "unit": "bolsa",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Amarres plásticos",
       "medida": "20 cm x 4,8 mm",
-      "color": "Natural",
+      "color": "Blanco",
       "Marca": "MARWA",
       "Contenido": "100 unidades"
     },
@@ -1132,23 +1113,23 @@ export const inventoryProducts: Product[] = [
   {
     "id": "amarre-plastico-25-cm-x-4-8-mm-natural",
     "sku": "MW-039",
-    "name": "Amarre plástico 25 cm x 4,8 mm natural",
+    "name": "Amarre plástico 25 cm x 4,8 mm blanco",
     "category": "plastica",
-    "description": "Amarre plástico 25 cm x 4,8 mm natural de MARWA para la línea de línea plástica. Resiste 50 lb, 25 cm x 4,8 mm, natural.",
+    "description": "Amarre plástico 25 cm x 4,8 mm blanco de MARWA para la línea de línea plástica. Resiste 50 lb, 25 cm x 4,8 mm, blanco.",
     "image": "/assets/productos/amarre-plastico-25-cm-x-4-8-mm-natural-1.jpg",
     "features": [
       "Resiste 50 lb",
       "25 cm x 4,8 mm",
-      "Natural"
+      "Blanco"
     ],
     "price": 0,
     "unit": "bolsa",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Amarres plásticos",
       "medida": "25 cm x 4,8 mm",
-      "color": "Natural",
+      "color": "Blanco",
       "Marca": "MARWA",
       "Contenido": "100 unidades"
     },
@@ -1193,23 +1174,23 @@ export const inventoryProducts: Product[] = [
   {
     "id": "amarre-plastico-30-cm-x-4-8-mm-natural",
     "sku": "MW-041",
-    "name": "Amarre plástico 30 cm x 4,8 mm natural",
+    "name": "Amarre plástico 30 cm x 4,8 mm blanco",
     "category": "plastica",
-    "description": "Amarre plástico 30 cm x 4,8 mm natural de MARWA para la línea de línea plástica. Resiste 50 lb, 30 cm x 4,8 mm, natural.",
+    "description": "Amarre plástico 30 cm x 4,8 mm blanco de MARWA para la línea de línea plástica. Resiste 50 lb, 30 cm x 4,8 mm, blanco.",
     "image": "/assets/productos/amarre-plastico-30-cm-x-4-8-mm-natural-1.jpg",
     "features": [
       "Resiste 50 lb",
       "30 cm x 4,8 mm",
-      "Natural"
+      "Blanco"
     ],
     "price": 0,
     "unit": "bolsa",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Amarres plásticos",
       "medida": "30 cm x 4,8 mm",
-      "color": "Natural",
+      "color": "Blanco",
       "Marca": "MARWA",
       "Contenido": "100 unidades"
     },
@@ -1254,24 +1235,24 @@ export const inventoryProducts: Product[] = [
   {
     "id": "amarre-plastico-40-cm-x-7-6-mm-natural",
     "sku": "MW-043",
-    "name": "Amarre plástico 40 cm x 7,6 mm natural",
+    "name": "Amarre plástico 40 cm x 7,6 mm blanco",
     "category": "plastica",
-    "description": "Amarre plástico 40 cm x 7,6 mm natural de MARWA para la línea de línea plástica. 100% nylon, tensión máx. 120 lb, 40 cm x 7,6 mm, natural.",
+    "description": "Amarre plástico 40 cm x 7,6 mm blanco de MARWA para la línea de línea plástica. 100% nylon, tensión máx. 120 lb, 40 cm x 7,6 mm, blanco.",
     "image": "/assets/productos/amarre-plastico-40-cm-x-7-6-mm-natural-1.jpg",
     "features": [
       "100% nylon",
       "Tensión máx. 120 lb",
       "40 cm x 7,6 mm",
-      "Natural"
+      "Blanco"
     ],
     "price": 0,
     "unit": "bolsa",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Amarres plásticos",
       "medida": "40 cm x 7,6 mm",
-      "color": "Natural",
+      "color": "Blanco",
       "Marca": "MARWA"
     },
     "datasheet": {
@@ -1286,7 +1267,7 @@ export const inventoryProducts: Product[] = [
     "name": "Amarre plástico 55 cm x 7,6 mm negro",
     "category": "plastica",
     "description": "Amarre plástico 55 cm x 7,6 mm negro de MARWA para la línea de línea plástica. 100% nylon, tensión máx. 120 lb, 55 cm x 7,6 mm, negro.",
-    "image": "/assets/productos/amarre-plastico-55-cm-x-7-6-mm-negro-1.jpg",
+    "image": "/assets/productos/amarre-plastico-55-cm-x-7-6-mm-negro-2.jpg",
     "features": [
       "100% nylon",
       "Tensión máx. 120 lb",
@@ -1304,9 +1285,7 @@ export const inventoryProducts: Product[] = [
       "Marca": "MARWA"
     },
     "gallery": [
-      "/assets/productos/amarre-plastico-55-cm-x-7-6-mm-negro-2.jpg",
-      "/assets/productos/amarre-plastico-55-cm-x-7-6-mm-negro-3.jpg",
-      "/assets/productos/amarre-plastico-55-cm-x-7-6-mm-negro-4.jpg"
+      "/assets/productos/amarre-plastico-55-cm-x-7-6-mm-negro-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Amarres_Plasticos_Nylon.pdf",
@@ -1320,7 +1299,7 @@ export const inventoryProducts: Product[] = [
     "name": "Amarre plástico 70 cm x 9,0 mm negro",
     "category": "plastica",
     "description": "Amarre plástico 70 cm x 9,0 mm negro de MARWA para la línea de línea plástica. 100% nylon, tensión máx. 175 lb, 70 cm x 9,0 mm, negro.",
-    "image": "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-negro-1.jpg",
+    "image": "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-negro-2.jpg",
     "features": [
       "100% nylon",
       "Tensión máx. 175 lb",
@@ -1338,8 +1317,7 @@ export const inventoryProducts: Product[] = [
       "Marca": "MARWA"
     },
     "gallery": [
-      "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-negro-2.jpg",
-      "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-negro-3.jpg"
+      "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-negro-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Amarres_Plasticos_Nylon.pdf",
@@ -1350,29 +1328,28 @@ export const inventoryProducts: Product[] = [
   {
     "id": "amarre-plastico-70-cm-x-9-0-mm-natural",
     "sku": "MW-046",
-    "name": "Amarre plástico 70 cm x 9,0 mm natural",
+    "name": "Amarre plástico 70 cm x 9,0 mm blanco",
     "category": "plastica",
-    "description": "Amarre plástico 70 cm x 9,0 mm natural de MARWA para la línea de línea plástica. 100% nylon, tensión máx. 175 lb, 70 cm x 9,0 mm, natural.",
-    "image": "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-natural-1.jpg",
+    "description": "Amarre plástico 70 cm x 9,0 mm blanco de MARWA para la línea de línea plástica. 100% nylon, tensión máx. 175 lb, 70 cm x 9,0 mm, blanco.",
+    "image": "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-natural-2.jpg",
     "features": [
       "100% nylon",
       "Tensión máx. 175 lb",
       "70 cm x 9,0 mm",
-      "Natural"
+      "Blanco"
     ],
     "price": 0,
     "unit": "bolsa",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Amarres plásticos",
       "medida": "70 cm x 9,0 mm",
-      "color": "Natural",
+      "color": "Blanco",
       "Marca": "MARWA"
     },
     "gallery": [
-      "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-natural-2.jpg",
-      "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-natural-3.jpg"
+      "/assets/productos/amarre-plastico-70-cm-x-9-0-mm-natural-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Amarres_Plasticos_Nylon.pdf",
@@ -1386,7 +1363,7 @@ export const inventoryProducts: Product[] = [
     "name": "Amarre plástico 81 cm x 9,0 mm negro",
     "category": "plastica",
     "description": "Amarre plástico 81 cm x 9,0 mm negro de MARWA para la línea de línea plástica. 100% nylon, tensión máx. 175 lb, 81 cm x 9,0 mm, negro.",
-    "image": "/assets/productos/amarre-plastico-81-cm-x-9-0-mm-negro-1.jpg",
+    "image": "/assets/productos/amarre-plastico-81-cm-x-9-0-mm-negro-2.jpg",
     "features": [
       "100% nylon",
       "Tensión máx. 175 lb",
@@ -1404,8 +1381,7 @@ export const inventoryProducts: Product[] = [
       "Marca": "MARWA"
     },
     "gallery": [
-      "/assets/productos/amarre-plastico-81-cm-x-9-0-mm-negro-2.jpg",
-      "/assets/productos/amarre-plastico-81-cm-x-9-0-mm-negro-3.jpg"
+      "/assets/productos/amarre-plastico-81-cm-x-9-0-mm-negro-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Amarres_Plasticos_Nylon.pdf",
@@ -1416,12 +1392,12 @@ export const inventoryProducts: Product[] = [
   {
     "id": "espiral-para-cables-3-4-pulg-negro-5-m",
     "sku": "MW-048",
-    "name": "Espiral para cables 3/4\" negro 5 m",
+    "name": "Espiral para cables 3/4\" negro 5 mts",
     "category": "plastica",
-    "description": "Espiral para cables 3/4\" negro 5 m de MARWA para la línea de línea plástica. 3/4\", 5 m, negro.",
-    "image": "/assets/productos/espiral-para-cables-3-4-pulg-negro-5-m-1.jpg",
+    "description": "Espiral para cables 3/4\" negro 5 mts de MARWA para la línea de línea plástica. 3/4\", 5 mts, negro.",
+    "image": "/assets/productos/espiral-para-cables-3-4-pulg-negro-5-m-2.jpg",
     "features": [
-      "3/4\", 5 m",
+      "3/4\", 5 mts",
       "Negro"
     ],
     "price": 0,
@@ -1430,15 +1406,13 @@ export const inventoryProducts: Product[] = [
     "visible": true,
     "specs": {
       "tipo": "Espirales plásticas",
-      "medida": "3/4\", 5 m",
+      "medida": "3/4\", 5 mts",
       "color": "Negro",
       "Marca": "MARWA",
-      "Contenido": "5 m"
+      "Contenido": "5 mts"
     },
     "gallery": [
-      "/assets/productos/espiral-para-cables-3-4-pulg-negro-5-m-2.jpg",
-      "/assets/productos/espiral-para-cables-3-4-pulg-negro-5-m-3.jpg",
-      "/assets/productos/espiral-para-cables-3-4-pulg-negro-5-m-4.jpg"
+      "/assets/productos/espiral-para-cables-3-4-pulg-negro-5-m-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Espirales_Plasticos.pdf",
@@ -1449,12 +1423,12 @@ export const inventoryProducts: Product[] = [
   {
     "id": "espiral-para-cables-1-2-pulg-natural-5-m",
     "sku": "MW-049",
-    "name": "Espiral para cables 1/2\" natural 5 m",
+    "name": "Espiral para cables 1/2\" natural 5 mts",
     "category": "plastica",
-    "description": "Espiral para cables 1/2\" natural 5 m de MARWA para la línea de línea plástica. 1/2\", 5 m, natural.",
-    "image": "/assets/productos/espiral-para-cables-1-2-pulg-natural-5-m-1.jpg",
+    "description": "Espiral para cables 1/2\" natural 5 mts de MARWA para la línea de línea plástica. 1/2\", 5 mts, natural.",
+    "image": "/assets/productos/espiral-para-cables-1-2-pulg-natural-5-m-3.jpg",
     "features": [
-      "1/2\", 5 m",
+      "1/2\", 5 mts",
       "Natural"
     ],
     "price": 0,
@@ -1463,15 +1437,13 @@ export const inventoryProducts: Product[] = [
     "visible": true,
     "specs": {
       "tipo": "Espirales plásticas",
-      "medida": "1/2\", 5 m",
+      "medida": "1/2\", 5 mts",
       "color": "Natural",
       "Marca": "MARWA",
-      "Contenido": "5 m"
+      "Contenido": "5 mts"
     },
     "gallery": [
-      "/assets/productos/espiral-para-cables-1-2-pulg-natural-5-m-2.jpg",
-      "/assets/productos/espiral-para-cables-1-2-pulg-natural-5-m-3.jpg",
-      "/assets/productos/espiral-para-cables-1-2-pulg-natural-5-m-4.jpg"
+      "/assets/productos/espiral-para-cables-1-2-pulg-natural-5-m-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Espirales_Plasticos.pdf",
@@ -1482,25 +1454,23 @@ export const inventoryProducts: Product[] = [
   {
     "id": "espiral-para-cables-natural-posible-3-4-pulg",
     "sku": "MW-050",
-    "name": "Espiral para cables natural (posible 3/4\")",
+    "name": "Espiral para cables 3/4\" blanco",
     "category": "plastica",
-    "description": "Espiral para cables natural (posible 3/4\") de MARWA para la línea de línea plástica. Natural.",
+    "description": "Espiral para cables 3/4\" blanco de MARWA para la línea de línea plástica. Blanco.",
     "image": "/assets/productos/espiral-para-cables-natural-posible-3-4-pulg-1.jpg",
     "features": [
-      "Natural"
+      "Blanco"
     ],
     "price": 0,
     "unit": "unidad",
     "stock": 0,
-    "visible": true,
+    "visible": false,
     "specs": {
       "tipo": "Espirales plásticas",
-      "color": "Natural",
+      "color": "Blanco",
       "Marca": "MARWA"
     },
-    "gallery": [
-      "/assets/productos/espiral-para-cables-natural-posible-3-4-pulg-2.jpg"
-    ],
+    "gallery": [],
     "datasheet": {
       "name": "MARWA_Ficha_Espirales_Plasticos.pdf",
       "url": "/fichas/marwa-ficha-espirales.pdf",
@@ -1608,7 +1578,7 @@ export const inventoryProducts: Product[] = [
     "name": "Face plate RJ-45 tipo keystone sencillo",
     "category": "plastica",
     "description": "Face plate RJ-45 tipo keystone sencillo de MARWA para la línea de línea plástica. 1 puerto, blanco.",
-    "image": "/assets/productos/face-plate-rj-45-tipo-keystone-sencillo-1.jpg",
+    "image": "/assets/productos/face-plate-rj-45-tipo-keystone-sencillo-2.jpg",
     "features": [
       "1 puerto",
       "Blanco"
@@ -1625,8 +1595,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/face-plate-rj-45-tipo-keystone-sencillo-2.jpg",
-      "/assets/productos/face-plate-rj-45-tipo-keystone-sencillo-3.jpg"
+      "/assets/productos/face-plate-rj-45-tipo-keystone-sencillo-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Face_Plate_1_y_2_Puertos.pdf",
@@ -1640,7 +1609,7 @@ export const inventoryProducts: Product[] = [
     "name": "Face plate RJ-45 tipo keystone doble",
     "category": "plastica",
     "description": "Face plate RJ-45 tipo keystone doble de MARWA para la línea de línea plástica. 2 puertos, blanco.",
-    "image": "/assets/productos/face-plate-rj-45-tipo-keystone-doble-1.jpg",
+    "image": "/assets/productos/face-plate-rj-45-tipo-keystone-doble-2.jpg",
     "features": [
       "2 puertos",
       "Blanco"
@@ -1657,8 +1626,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/face-plate-rj-45-tipo-keystone-doble-2.jpg",
-      "/assets/productos/face-plate-rj-45-tipo-keystone-doble-3.jpg"
+      "/assets/productos/face-plate-rj-45-tipo-keystone-doble-1.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Face_Plate_1_y_2_Puertos.pdf",

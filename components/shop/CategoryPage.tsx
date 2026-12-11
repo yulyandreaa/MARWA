@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import {useEffect, useMemo, useRef, useState, type MouseEvent} from 'react';
+import {useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent} from 'react';
+
+const useIsoLayout = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 import {categories, categoryName, type CategoryId, type Product} from '@/data/shopSeed';
 import {allCatalogPage, categoryPages, type CategoryPageInfo} from '@/data/catalogRefs';
 import {isOnOffer, useProducts} from '@/lib/shop';
@@ -208,7 +210,10 @@ function Listing({cat, list, search, sub}: {cat: Scope; list: Product[]; search:
   const [restoreY, setRestoreY] = useState<number | null>(null);
   const remember = (e: MouseEvent<HTMLDivElement>) => {
     if (!(e.target as HTMLElement).closest('a[href^="/tienda/producto/"]')) return;
-    try { sessionStorage.setItem(memoKey, JSON.stringify({tipo, checked, sort, limit, y: window.scrollY})); } catch {}
+    try {
+      sessionStorage.setItem(memoKey, JSON.stringify({tipo, checked, sort, limit, y: window.scrollY}));
+      sessionStorage.setItem('marwa.volver', location.pathname + location.search); // lo lee el script del <head> (app/layout.tsx)
+    } catch {}
   };
   useEffect(() => {
     if (restored.current || !list.length) return;
@@ -221,12 +226,28 @@ function Listing({cat, list, search, sub}: {cat: Scope; list: Product[]; search:
       setTipo(m.tipo); setChecked(m.checked ?? {}); setSort(m.sort); setLimit(Math.max(PAGE, m.limit)); setRestoreY(m.y);
     } catch {}
   }, [list.length, memoKey]);
-  useEffect(() => {
+  /* 11-dic-2026: al volver de un producto la página se pintaba arriba y luego saltaba. Ahora queda invisible
+     (html.mw-volviendo, CSS en premium.css) mientras se ubica y aparece ya en su sitio con un fundido corto. */
+  useIsoLayout(() => {
+    let hay = false;
+    try { hay = !!sessionStorage.getItem(memoKey); } catch {}
+    if (!hay) return;
+    const html = document.documentElement;
+    html.classList.add('mw-volviendo');
+    const seguro = window.setTimeout(() => html.classList.remove('mw-volviendo'), 1500);
+    return () => { clearTimeout(seguro); html.classList.remove('mw-volviendo'); };
+  }, [memoKey]);
+  useIsoLayout(() => {
     if (restoreY === null) return;
-    const go = () => window.scrollTo({top: restoreY, behavior: 'auto'});
+    const html = document.documentElement;
+    html.style.scrollBehavior = 'auto';
+    const go = () => window.scrollTo({top: restoreY, behavior: 'instant'});
+    go();
     /* se repite mientras cargan las fotos para que la altura de la página ya sea la final */
-    const timers = [0, 120, 400, 900].map(t => window.setTimeout(go, t));
-    return () => timers.forEach(clearTimeout);
+    const timers = [60, 200, 450, 900].map(t => window.setTimeout(go, t));
+    const ver = window.setTimeout(() => { html.classList.remove('mw-volviendo'); try { sessionStorage.removeItem('marwa.volver'); } catch {} }, 480);
+    const fin = window.setTimeout(() => { html.style.scrollBehavior = ''; }, 1000);
+    return () => { timers.forEach(clearTimeout); clearTimeout(ver); clearTimeout(fin); html.style.scrollBehavior = ''; html.classList.remove('mw-volviendo'); };
   }, [restoreY]);
 
   useEffect(() => {

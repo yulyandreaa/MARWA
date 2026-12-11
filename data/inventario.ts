@@ -132,8 +132,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "305 mts"
     },
     "gallery": [
-      "/assets/productos/cable-utp-cat-6-lszh-rigido-2.jpg",
-      "/assets/productos/cable-utp-cat-6-lszh-rigido-3.jpg"
+      "/assets/productos/cable-utp-cat-6-lszh-rigido-2.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Cable_UTP_Cat6_LSZH.pdf",
@@ -421,8 +420,7 @@ export const inventoryProducts: Product[] = [
     },
     "gallery": [
       "/assets/productos/jack-keystone-blindado-cat-6a-2.jpg",
-      "/assets/productos/jack-keystone-blindado-cat-6a-3.jpg",
-      "/assets/productos/jack-keystone-blindado-cat-6a-4.jpg"
+      "/assets/productos/jack-keystone-blindado-cat-6a-3.jpg"
     ],
     "datasheet": {
       "name": "MARWA_Ficha_Jack_Keystone_Cat6A_Blindado.pdf",
@@ -618,8 +616,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "2000 mts"
     },
     "gallery": [
-      "/assets/productos/fibra-optica-48-2.jpg",
-      "/assets/productos/fibra-optica-48-3.jpg"
+      "/assets/productos/fibra-optica-48-2.jpg"
     ]
   },
   {
@@ -716,9 +713,7 @@ export const inventoryProducts: Product[] = [
       "Contenido": "10 por blíster, 100 por caja"
     },
     "gallery": [
-      "/assets/productos/conector-rapido-de-fibra-sc-apc-60-mm-2.jpg",
-      "/assets/productos/conector-rapido-de-fibra-sc-apc-60-mm-3.jpg",
-      "/assets/productos/conector-rapido-de-fibra-sc-apc-60-mm-4.jpg"
+      "/assets/productos/conector-rapido-de-fibra-sc-apc-60-mm-2.jpg"
     ]
   },
   {
@@ -805,7 +800,8 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-1.jpg"
+      "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-1.jpg",
+      "/assets/productos/patch-cord-fibra-sc-apc-sc-upc-3-m-5.jpg"
     ]
   },
   {
@@ -834,7 +830,8 @@ export const inventoryProducts: Product[] = [
       "Contenido": "1"
     },
     "gallery": [
-      "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-1.jpg"
+      "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-1.jpg",
+      "/assets/productos/patch-cord-fibra-sc-apc-sc-apc-3-m-5.jpg"
     ]
   },
   {
@@ -1568,8 +1565,7 @@ export const inventoryProducts: Product[] = [
       "color": "Gris claro"
     },
     "gallery": [
-      "/assets/productos/caja-de-paso-plastica-grande-b-2.jpg",
-      "/assets/productos/caja-de-paso-plastica-grande-b-3.jpg"
+      "/assets/productos/caja-de-paso-plastica-grande-b-2.jpg"
     ]
   },
   {
@@ -1724,8 +1720,7 @@ export const inventoryProducts: Product[] = [
     },
     "gallery": [
       "/assets/productos/dobladora-para-tubo-3-4-pulgada-2.jpg",
-      "/assets/productos/dobladora-para-tubo-3-4-pulgada-3.jpg",
-      "/assets/productos/dobladora-para-tubo-3-4-pulgada-4.jpg"
+      "/assets/productos/dobladora-para-tubo-3-4-pulgada-3.jpg"
     ]
   },
   {

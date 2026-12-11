@@ -203,8 +203,11 @@ if (typeof window !== 'undefined') {
 
 /* 10-dic-2026 · Una sola vez por navegador: productos que vienen en bolsa o caja, con solo dos fotos
    (primero el empaque con el producto al lado y luego el producto suelto). Solo si no se subieron fotos propias desde el panel. */
-const BAG_FIRST_FLAG = 'marwa.catalog-bolsa-primero.v4';
+const BAG_FIRST_FLAG = 'marwa.catalog-bolsa-primero.v7';
 const BAG_FIRST_IDS = [
+  'caja-de-paso-plastica-grande-b', 'dobladora-para-tubo-3-4-pulgada', // v7 (11-dic-2026): fotos nuevas, cambia la cantidad
+  'jack-keystone-blindado-cat-6a', 'fibra-optica-48', 'conector-rapido-de-fibra-sc-apc-60-mm', // v6: fotos nuevas
+  'cable-utp-cat-6-lszh-rigido', // v5: fotos nuevas (caja y corte)
   'cable-drop-2-hilos-1-km',
   'cable-utp-flexible-cat-6-multifilamento', // v3: fotos nuevas (carrete y detalle)
   // v2: los que vienen en caja o blíster
